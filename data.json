@@ -1,6 +1,138 @@
 {
- "updatedAt": "2026-11-29 18:35",
+ "updatedAt": "2026-11-29 21:16",
  "news": [
+  {
+   "id": "a1312",
+   "title": "Claude一句话就能锁定匿名审稿人：你的代码注释也在泄露身份",
+   "summary": "研究发现大模型可通过写作风格、引用习惯等文本指纹识别匿名作者，学术双盲评审面临失效。",
+   "content": "这条新闻表面是学术八卦，对信息安全专业的同学却是活教材：所谓「匿名」在LLM面前基本不成立。模型能从用词频率、句式偏好、标点习惯里提取风格指纹，做作者归属（authorship attribution）。这和你课上学的内容高度重合——数据泄露不只发生在数据库，文本本身也是元数据。动手建议：拿班级匿名问卷或GitHub上匿名issue做小实验，用开源embedding算文本相似度做聚类，看能不能把同一作者的多条文本聚到一起；再想想你写的代码注释、commit message、周报，是不是也在持续输出可被关联的指纹。工业软件场景里，外包代码与内部代码的归属审计同样用得上这套思路。",
+   "source": "量子位",
+   "date": "2026-11-29",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "LLM"
+   ],
+   "value": "**匿名不是安全属性，文本风格就是可被挖掘的元数据——这是数据泄露防护的新边界。**",
+   "courses": "《信息安全导论》《数据安全》课上做文本指纹与隐私泄露案例分析",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "LLM可通过写作风格指纹识别匿名文本作者",
+    "本质是文本作者归属（authorship attribution）问题",
+    "可用开源embedding+聚类做小规模复现实验",
+    "提醒：commit message、注释、周报都是身份指纹"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/11/513627.html"
+  },
+  {
+   "id": "a1313",
+   "title": "与Werner聊2027技术趋势：技术没按时改变世界，但有些事正在发生",
+   "summary": "InfoQ与Werner Vogels对谈，复盘技术预期与落地之间的落差，讨论未来一两年的真实技术走向。",
+   "content": "这类访谈的价值不在结论，而在它给出的判断框架：哪些技术是被资本叙事推着走，哪些是真的在工程里落地。对软件工程学生来说，最实用的是拿它当「技术选型雷达」——你课设选框架、实习选方向、简历写技术栈，都需要判断某个东西是三年后还在，还是一年后消失。建议带着问题看：分布式与云原生的边界在哪、AI辅助编码改变了哪些工程环节、工业软件这类长周期领域为何难被快速颠覆。看完写一段200字的判断，放进你的技术笔记，比刷十条短视频有用。",
+   "source": "InfoQ中文",
+   "date": "2026-11-28",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [],
+   "value": "**帮你分辨哪些技术是真趋势、哪些只是叙事，直接影响你的选型和求职方向。**",
+   "courses": "《软件工程》课程中用于技术选型与趋势分析讨论",
+   "tags": [
+    "通用开发",
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "对谈聚焦技术预期与工程落地之间的落差",
+    "可用来建立个人技术选型判断框架",
+    "关注云原生、AI辅助编码、长周期工业软件",
+    "建议输出自己的技术判断笔记"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/FBXHYmfe2kQm7gTAu4yK?utm_source=rss&utm_medium=article",
+   "cover": "img/a1313.webp"
+  },
+  {
+   "id": "a1314",
+   "title": "腾讯AI赛马WorkBuddy落地：办公Agent的产品化路径",
+   "summary": "腾讯内部AI产品赛马机制下WorkBuddy跑出，反映大厂把Agent做成办公工具的思路。",
+   "content": "别把它当公司八卦看，重点是一个信号：办公场景的Agent正在从Demo走向产品化，而产品化意味着工程问题——权限、审计、上下文管理、失败回滚。这些恰好是软件工程和信息安全两个专业都能切入的地方。给学生的具体用法：做课设时别只做「调API的聊天框」，试着加三样东西——操作日志、权限分级、失败重试与人工确认。这三样就是企业级Agent和玩具的分界线，写进简历也讲得清。信息安全方向的同学可以再想一层：Agent能读你的文档、发你的邮件，越权与数据外泄怎么防。",
+   "source": "量子位",
+   "date": "2026-11-29",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Agent"
+   ],
+   "value": "**办公Agent的产品化把权限、审计、回滚变成刚需，这正是你能写进简历的工程能力。**",
+   "courses": "《软件工程》《Web应用开发》课设中实践带日志与权限的Agent功能",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "办公Agent进入产品化阶段，工程问题成关键",
+    "企业级Agent必备：操作日志、权限分级、人工确认",
+    "课设可从「调API聊天框」升级为带审计的Agent",
+    "安全视角：Agent的越权与数据外泄防护"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/11/513721.html"
+  },
+  {
+   "id": "a1315",
+   "title": "何小鹏谈人形机器人明年1月量产：车企的软件工程与嵌入式机会",
+   "summary": "小鹏披露人形机器人量产时间表，讨论车企在数据、量产与场景上的复用优势。",
+   "content": "抛开估值和口号，这条对工业软件实验班的同学有实际参考价值：车企做机器人，靠的是已有的实时控制、传感器融合、仿真测试和量产供应链能力，这些全是工业软件栈的东西。你可以顺着往下查三件事——机器人控制用什么中间件（ROS 2的实时性怎么解决）、仿真验证用什么工具链、量产阶段的测试与版本管理怎么做。哪怕只是把ROS 2跑通一个简单节点，在课设里加一个「仿真环境下的控制逻辑验证」，都比空谈具身智能强。注意：这是行业方向参考，不是让你现在转行做机器人。",
+   "source": "InfoQ中文",
+   "date": "2026-11-29",
+   "cat": "industry",
+   "tracks": [
+    "工业软件",
+    "通用开发"
+   ],
+   "stack": [
+    "ROS 2"
+   ],
+   "value": "**机器人量产的瓶颈是工业软件工程能力，这条给你一个可延伸的技术地图。**",
+   "courses": "《嵌入式系统》《工业软件》课程中结合实时控制与仿真验证讨论",
+   "tags": [
+    "工业软件",
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 50,
+   "brief": [
+    "车企做机器人的优势在实时控制、仿真与量产工程能力",
+    "可延伸了解ROS 2实时性、仿真工具链、版本管理",
+    "课设可加「仿真环境下的控制逻辑验证」模块",
+    "定位为方向参考，不必盲目转赛道"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/yBW8DMsxTdqOzpmqJCCZ?utm_source=rss&utm_medium=article",
+   "cover": "img/a1315.webp"
+  },
   {
    "id": "a1308",
    "title": "生产级 SRE Agent 怎么落地？AICon 北京实战拆解",
@@ -24,7 +156,7 @@
     "通用开发",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "核心是把 LLM 当编排器，执行交给受权限约束的工具",
@@ -3967,140 +4099,6 @@
    "lang": "en",
    "origTitle": "Muru – AI-assisted Rust server for Python apps by mod_WSGI's creator",
    "link": "https://simonwillison.net/2026/Nov/21/muru/"
-  },
-  {
-   "id": "a1194",
-   "title": "用 React 做可点击户型图：点房间看面积，附完整实现",
-   "summary": "一篇前端实战教程，用 React 实现带热点的交互式户型图，点击房间高亮并显示面积等信息。",
-   "content": "需求很具体：一张户型图，鼠标悬停高亮房间，点击弹出面积、朝向等信息。实现上通常是 SVG 叠加可交互图层，用 React 管理选中状态，配合 CSS transition 做高亮动画，热点坐标用百分比定位以适配不同屏幕。这类「图片 + 热点 + 详情面板」的模式不只用于房产页，实验室设备图、校园导览、工业设备面板都能套。前端方向的同学可以拿它当组件练习：把热点数据抽成 JSON 配置，组件做成可复用，再补上键盘可访问性和移动端适配，就是一个能放进作品集的完整组件。",
-   "source": "DEV Community",
-   "date": "2026-11-22",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React"
-   ],
-   "diff": 1,
-   "scene": "课设/练手/简历加分",
-   "value": "**一个能直接复用的「图片热点交互」组件范式，作品集可用**",
-   "courses": "《Web 前端开发》组件化与事件处理章节的实战案例",
-   "tags": [
-    "前端开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "SVG 图层 + React 状态管理实现图片热点交互",
-    "热点坐标用百分比，适配不同分辨率",
-    "模式可迁移到设备图、导览图等场景",
-    "补上无障碍与移动端适配即可进作品集"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Interactive floor plan with hotspots in React",
-   "link": "https://dev.to/marcoschulz123/interactive-floor-plan-with-hotspots-in-react-mb6",
-   "cover": "img/a1194.webp"
-  },
-  {
-   "id": "a1195",
-   "title": "Meta Muse 把消费级 Agent 关进安全虚拟机：每次联网动作都要 Sentinel 审批",
-   "summary": "Meta 的 Muse 个人 Agent 跑在独立安全 VM 中，凭据存入安全存储，所有对外网络操作由一个独立的 Sentinel Agent 审批并留审计日志。",
-   "content": "这条对信息安全专业的同学是很好的架构样本。Muse 的设计把「Agent 能干什么」和「Agent 被允许干什么」拆开：主 Agent 在隔离 VM 里跑，凭据不落地到模型上下文，任何要访问外网的 action 先交给 Sentinel 审批，全过程对用户可审计。这正好对应我们课上的几个核心概念——最小权限、职责分离、不可否认性。做安全课设时，可以照着画一张威胁模型图：如果主 Agent 被提示注入攻破，攻击面被限制在哪一层？答案就是这套架构的价值所在。写进报告里比空谈「加强安全意识」扎实。",
-   "source": "DEV Community",
-   "date": "2026-11-22",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**一份可直接用于威胁建模的 Agent 安全架构范本**",
-   "courses": "《信息安全导论》《系统安全》中最小权限与审计机制的案例",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "主 Agent 与审批 Agent 分离，职责隔离",
-    "凭据存安全存储，不进模型上下文",
-    "所有外网动作留可审计日志",
-    "可作为安全课设的威胁建模与架构分析样本"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Meta's Muse Tries to Make the Consumer Agent a Secure Computer",
-   "link": "https://dev.to/neticslabs/metas-muse-tries-to-make-the-consumer-agent-a-secure-computer-3a1n",
-   "cover": "img/a1195.webp"
-  },
-  {
-   "id": "a1196",
-   "title": "给 Cursor / Claude Desktop 配本地记忆：Ambient Memory 零配置上手",
-   "summary": "一个本地记忆工具，让编码 Agent 记住你打开过的文件、看过的文档，跨会话自动带回上下文，无需手动粘贴。",
-   "content": "用编码 Agent 的人都有这个痛点：换个会话，它就不记得你之前在改哪个文件、读过哪份文档，只能反复贴上下文。Ambient Memory 的做法是把这些本地上下文存下来，下次自动检索注入，且数据留在本机。对经常用 Cursor 写课设的同学，实际收益是减少重复解释、降低上下文丢失导致的改错文件。上手成本低，装完基本零配置。需要注意的是它属于本地记忆，涉及项目敏感信息时仍要看清存储位置和权限，别把不该记的东西记进去。",
-   "source": "DEV Community",
-   "date": "2026-11-22",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 1,
-   "scene": "练手/课设",
-   "value": "**让编码 Agent 记住你的项目上下文，少贴一半的重复内容**",
-   "courses": "《软件工程》课程设计中配合 AI 编码工具使用，提升迭代效率",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "跨会话记住打开过的文件与文档，减少重复贴上下文",
-    "本地存储，数据不出本机",
-    "零配置，装完即用",
-    "注意检查存储位置与权限，避免敏感信息被记录"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Zero-config local memory for Cursor and Claude Desktop: a walkthrough of Ambient Memory",
-   "link": "https://dev.to/jarvisosorio/zero-config-local-memory-for-cursor-and-claude-desktop-a-walkthrough-of-ambient-memory-44i0",
-   "cover": "img/a1196.webp"
-  },
-  {
-   "id": "a1197",
-   "title": "腾讯元宝×KCL 发布首个群聊 Agent 记忆基准，8 万条群聊消息当考卷",
-   "summary": "双方用 8 万条真实群聊消息构建 Agent 记忆评测基准，考察模型在长对话中记住、检索和使用历史信息的能力。",
-   "content": "做过多轮对话应用的同学知道，Agent 记不住前面说过什么，是落地时最烦的问题之一。这个基准的价值在于把「记忆」变成了可量化评测：用真实群聊数据构造考题，看模型能否在长上下文中准确召回关键信息、区分谁说了什么、什么时候说的。对软件工程方向，如果你在做带对话功能的项目（客服、助教、实验助手），可以借鉴它的评测思路设计自己的测试集——别只测「回答对不对」，要测「记不记得住」。数据集和评测方法公开后，也是毕设选题的一个现成切入点。",
-   "source": "量子位",
-   "date": "2026-11-21",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「Agent 记性好不好」变成可量化评测，做对话项目必看**",
-   "courses": "《人工智能导论》《软件工程》中对话系统测试与评测环节参考",
-   "tags": [
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 48,
-   "brief": [
-    "用 8 万条真实群聊消息构建记忆评测基准",
-    "考察长对话中的信息召回、说话人区分与时效判断",
-    "可借鉴其思路为自研对话项目设计测试集",
-    "适合作为毕设或课程项目的选题方向"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/11/511841.html"
   }
  ],
  "jobs": [
