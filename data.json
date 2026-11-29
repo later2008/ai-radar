@@ -1,6 +1,149 @@
 {
- "updatedAt": "2026-11-29 23:05",
+ "updatedAt": "2026-11-29 18:35",
  "news": [
+  {
+   "id": "a1308",
+   "title": "生产级 SRE Agent 怎么落地？AICon 北京实战拆解",
+   "summary": "InfoQ 的 AICon 议题聚焦如何构建并实践生产级 SRE Agent，讲的是把 LLM 接入运维告警、根因分析、自动处置的工程路径。",
+   "content": "SRE Agent 不是「让大模型聊两句日志」，而是把告警聚合、指标查询、变更记录、Runbook 串成一条可审计的工具调用链：模型只负责决策与编排，执行交给受权限约束的脚本，每一步都要留痕、可回滚、有兜底人工确认。对信安专业同学，这正好是「最小权限 + 审计日志 + 提示注入防护」的实战题；对软件工程同学，则是一次把 API 编排、状态机、重试幂等写进真实系统的练习。建议课设直接做一个「告警→检索知识库→给出处置建议→人工确认执行」的小闭环，比背概念有用得多。",
+   "source": "InfoQ中文",
+   "date": "2026-11-29",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "LLM Agent",
+    "SRE"
+   ],
+   "value": "**把 Agent 从 demo 做到生产，考的是权限、审计和兜底，不是模型多聪明。**",
+   "courses": "《信息安全工程》《软件项目管理》：可作课程设计选题，练工具编排与安全边界设计。",
+   "tags": [
+    "信息安全",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "核心是把 LLM 当编排器，执行交给受权限约束的工具",
+    "必须设计审计日志、回滚与人工确认三道闸",
+    "信安方向重点：最小权限、提示注入、越权调用",
+    "课设可做「告警→检索→建议→确认执行」小闭环"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/0vENa5PmrC00iIImGgI6?utm_source=rss&utm_medium=article",
+   "cover": "img/a1308.webp"
+  },
+  {
+   "id": "a1309",
+   "title": "别再一行正则糊弄了：JS slugify 正确处理重音、Emoji 和撇号",
+   "summary": "大多数 slug 函数就是一行 replace 正则，遇到 é、emoji、中文撇号就翻车，这篇讲怎么用 Unicode 规范化 + 分词做对。",
+   "content": "正确姿势是三步：先用 String.prototype.normalize('NFKD') 把 é 拆成 e + 组合符，再用正则剥掉 \\p{M} 类组合标记，最后对 emoji 和标点做白名单过滤（可用 \\p{Emoji} 或 Intl.Segmenter 按字素切分，避免把家庭 emoji 拆成碎片）。撇号要区分直角引号和 U+2019，别一律删成空。这类细节在做博客系统、CMS、商品详情页 URL 时天天遇到，也是面试里「你写过工具函数吗」的经典追问。建议写一组含中文、德语变音、emoji 的测试用例，用 Vitest 跑通再提交。",
+   "source": "DEV Community",
+   "date": "2026-11-29",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "JavaScript",
+    "Unicode"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**一个 slug 函数写对，能同时体现你对 Unicode、正则和测试的掌握。**",
+   "courses": "《Web 前端开发》：作为工具函数练习，顺带练单元测试写法。",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "NFKD 规范化 + 剥离组合标记是处理重音的关键",
+    "emoji 用 Intl.Segmenter 按字素切，别按码点拆",
+    "撇号、引号要分类型处理，不能一律删",
+    "配一组多语言测试用例，Vitest 跑通"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Slugify Strings in JavaScript Without Breaking on Accents, Emoji, or Apostrophes",
+   "link": "https://dev.to/snappy_tools/slugify-strings-in-javascript-without-breaking-on-accents-emoji-or-apostrophes-3np5",
+   "cover": "img/a1309.webp"
+  },
+  {
+   "id": "a1310",
+   "title": "提示词里加一句话，Claude Code 的表现会变吗？有人复现了实验",
+   "summary": "作者复现了「任务框架是否影响 Claude Code 行为」的小型研究，结论比 HN 上的标题党说法克制得多。",
+   "content": "值得学的不是结论，而是方法：固定任务、只改提示词中的一句框架语、多次重复跑、记录 diff 和失败率，再判断差异是否超出随机波动。这恰恰是我们用 AI 编码工具时最缺的习惯——很多人改一次提示词觉得「好像变强了」就写进笔记。你可以拿自己的课设仓库做同样实验：同一 bug 修复任务，分别用「请修复」和「请先分析根因再修复」两种提示，各跑 5 次，统计通过率和改动行数。这套流程写进简历，比「熟练使用 Cursor」有说服力得多。",
+   "source": "DEV Community",
+   "date": "2026-11-29",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Claude Code",
+    "Prompt"
+   ],
+   "diff": 1,
+   "scene": "练手/简历加分",
+   "value": "**学会用实验方法评估 AI 工具，比迷信提示词模板更值钱。**",
+   "courses": "《软件工程》：可作为「工具评估与质量度量」小实践。",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "重点是实验方法：控制变量、重复多次、量化结果",
+    "别被 HN 标题党结论带跑，看原始数据",
+    "可拿自己课设仓库做提示词 A/B 实验",
+    "产出可写成简历里的「AI 编码工具评估」经历"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Does a note in the prompt change how Claude Code works? I reran a small version of the study",
+   "link": "https://dev.to/ahmad_dogar_7d098f5e48f72/does-a-note-in-the-prompt-change-how-claude-code-works-i-reran-a-small-version-of-the-study-3ikp",
+   "cover": "img/a1310.webp"
+  },
+  {
+   "id": "a1311",
+   "title": "谷歌新一代 TPU 发布，开发者却说：真正重要的不是芯片",
+   "summary": "InfoQ 报道谷歌新 TPU，开发者视角的关注点落在软件栈、编译器和推理框架的适配，而非硬件参数。",
+   "content": "对软件工程和信息安全学生，这条的价值在于提醒：算力新闻的落点是软件生态。新硬件能不能用，取决于 XLA/JAX 编译支持、推理框架的算子覆盖、量化格式兼容，以及你现有代码要不要改。工业软件方向尤其相关——很多仿真和 CAE 软件的性能瓶颈在数值库和内存布局，换硬件前先看有没有对应后端。建议关注官方发布里的「框架支持矩阵」而不是峰值算力，这决定了你实验室那台机器能不能跑起来。",
+   "source": "InfoQ中文",
+   "date": "2026-11-28",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "TPU",
+    "JAX"
+   ],
+   "value": "**新硬件能不能用，看的是软件栈适配，不是跑分。**",
+   "courses": "《高性能计算》《编译原理》：理解后端适配与算子覆盖的实际约束。",
+   "tags": [
+    "行业动态",
+    "工业软件"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "看硬件新闻先找框架/编译器支持矩阵",
+    "推理框架算子覆盖决定能不能真用上",
+    "工业软件性能瓶颈常在数值库而非芯片",
+    "别被峰值算力数字带偏"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/MrxlyksI1KxvEKLuCg5P?utm_source=rss&utm_medium=article",
+   "cover": "img/a1311.webp"
+  },
   {
    "id": "a1304",
    "title": "AI Agent 评测：一次跑通不算数，怎么量化性能与可靠性",
@@ -24,7 +167,7 @@
     "通用开发",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "单次成功≠评测，需固定用例集+多轮重复",
@@ -3958,188 +4101,6 @@
    ],
    "buzz": [],
    "link": "https://www.qbitai.com/2026/11/511841.html"
-  },
-  {
-   "id": "a1187",
-   "title": "Pinterest 联合英特尔把性能分析开源工具推到互联网级规模",
-   "summary": "Pinterest 与英特尔合作，将开源性能分析方案扩展到超大规模生产环境，覆盖海量服务实例的持续采样与归因。",
-   "content": "性能分析不只是本地跑个 profiler。Pinterest 这套方案的核心是把采样、聚合、可视化做成可横向扩展的流水线：海量实例上低开销采集，集中存储后按服务/接口维度下钻，定位慢查询和热点函数。对软件工程同学来说，这是「可观测性」的完整工程案例——你会看到采样率、开销预算、数据倾斜这些真实取舍。建议对照课程里的性能测试章节，用 Pyroscope 或 async-profiler 在自己课设的 Java 服务上做一次持续 profiling，把火焰图接进 Grafana，简历上就是一条实打实的性能优化经历。",
-   "source": "InfoQ中文",
-   "date": "2026-11-22",
-   "cat": "stack",
-   "tracks": [
-    "通用开发",
-    "Java"
-   ],
-   "stack": [
-    "async-profiler",
-    "Grafana"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「性能优化」从口头说说变成可展示的工程能力**",
-   "courses": "《软件性能测试》《软件工程》课程设计里做服务端性能剖析与优化报告",
-   "tags": [
-    "通用开发",
-    "求职就业",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "大规模持续 profiling 的工程化落地路径",
-    "低开销采样 + 集中聚合 + 火焰图下钻",
-    "可直接复刻到课设项目的性能优化链路"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/fs4IuBTjwIwR1xUgdjqt?utm_source=rss&utm_medium=article",
-   "cover": "img/a1187.webp"
-  },
-  {
-   "id": "a1188",
-   "title": "AWS 推出 TorchNeuron：PyTorch 模型零改动跑上 Trainium",
-   "summary": "亚马逊云科技发布 TorchNeuron，让标准 PyTorch 代码无需修改即可在自研 Trainium 芯片上训练推理。",
-   "content": "这件事的技术含义是「后端可插拔」：框架层把算子映射、编译和内存管理下沉，上层 PyTorch 代码保持原样。对软件工程和工业软件方向的同学，这是理解抽象层设计的好样本——同一份模型代码，换后端就能换硬件，靠的是中间表示和算子覆盖度。实操建议：在课程实验里用 torch.compile 对比 CPU/GPU 的图优化差异，理解「编译期优化 vs 运行时调度」。如果你以后做工业仿真或边缘推理，这种硬件无关的部署思路会反复出现。",
-   "source": "InfoQ中文",
-   "date": "2026-11-22",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "PyTorch"
-   ],
-   "value": "**看懂「框架—编译器—硬件」三层解耦，部署选型不再被绑死**",
-   "courses": "《机器学习》《编译原理》里对照图优化与后端代码生成",
-   "tags": [
-    "通用开发",
-    "工业软件",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "PyTorch 代码零改动切换自研加速芯片",
-    "核心是算子映射与编译后端抽象",
-    "可类比理解 torch.compile 的图优化机制"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/XhtWUmaolJECUhPX2jzY?utm_source=rss&utm_medium=article",
-   "cover": "img/a1188.webp"
-  },
-  {
-   "id": "a1189",
-   "title": "智能体身份国际标准化的体系布局与研制实践",
-   "summary": "AICon 北京议题，讲 AI Agent 身份标识的国际标准制定思路与工程落地实践。",
-   "content": "Agent 要调用系统、访问数据、代表用户执行操作，就必须回答「你是谁、你能干什么、谁授权」。这正是信息安全与管理专业的核心命题：身份认证、最小权限、审计追溯。标准化的方向通常包括可验证身份凭证、能力声明、委托授权链。建议把它和课程里的 OAuth 2.0 / OIDC 对照学习——先在自己写的 Agent 小工具里实现「令牌 + 作用域 + 调用日志」三件套，再去看标准草案，理解为什么需要跨域信任。这类议题在安全岗面试里属于加分项。",
-   "source": "InfoQ中文",
-   "date": "2026-11-22",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "OAuth 2.0"
-   ],
-   "value": "**把 AI Agent 安全从概念落到认证授权的具体实现**",
-   "courses": "《信息安全技术》《身份认证与访问控制》课程案例",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "Agent 身份认证、能力声明与委托授权链",
-    "与 OAuth/OIDC 的最小权限模型一脉相承",
-    "可落地为个人项目的令牌+作用域+审计日志"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/721YPdyIZ1D8xz20D22C?utm_source=rss&utm_medium=article",
-   "cover": "img/a1189.webp"
-  },
-  {
-   "id": "a1190",
-   "title": "Pandex：用 MCP 把欧盟法规做成 AI Agent 可调用的接口",
-   "summary": "Pandex 将欧盟法律条文通过 MCP 协议暴露给 AI Agent，让智能体可检索并引用合规条款。",
-   "content": "MCP（Model Context Protocol）正在成为 Agent 接外部数据的通用接口，这个项目把它用在法规检索上：把结构化法条封装成工具，Agent 按需调用并给出出处。对信息安全和工业软件同学都有用——前者关心 GDPR 类合规要求怎么被机器读取，后者关心标准/规范文档如何接入工程流程。动手建议：用官方 MCP SDK 写一个最简单的 server，把学校课程大纲或某份国标文档做成可查询工具，接进 Claude 或本地模型，两天能跑通，是很好的简历小项目。",
-   "source": "Hacker News",
-   "date": "2026-11-21",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "MCP"
-   ],
-   "diff": 2,
-   "scene": "练手/简历加分",
-   "value": "**掌握 MCP 就等于拿到给 Agent 接数据的手艺**",
-   "courses": "《软件工程》综合实践里做工具化数据接入模块",
-   "tags": [
-    "AI工具",
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "MCP 协议作为 Agent 接外部数据的标准接口",
-    "法规/标准文档结构化后变成可调用工具",
-    "用 MCP SDK 两天可做出可演示的小项目"
-   ],
-   "buzz": [],
-   "link": "https://www.pandex.io",
-   "cover": "img/a1190.webp"
-  },
-  {
-   "id": "wk-20261123",
-   "title": "【AI风向标周报】第1期（11.23-11.29）",
-   "summary": "本周精选：TypeScript 编译器改用 G、3小时、200美元：AI挖出Java等 5 条资讯；佰聆数据等 1 个岗位；3 个实用工具，一文看完本周重点。",
-   "content": "本周共精选 5 条行业资讯、1 个岗位、3 个实用工具。\n\n【本周精选资讯】\n1. TypeScript 编译器改用 Go、Angular 拥抱 Rust：前端工具链为何越来越「多语言」\n   看懂前端工具链「上层 JS、底层 Go/Rust」的分层逻辑，排查构建性能问题时有据可依\n   原文：https://www.infoq.cn/article/7qFCpLgFvMpScsxyX2fF?utm_source=rss&utm_medium=article\n2. 3小时、200美元：AI挖出Java致命0day，你的Spring项目可能中招\n   AI代码审计已从「加分项」变成安全岗的准入门槛，现在不练，面试时讲不出一个完整漏洞链。\n   原文：https://www.anquanke.com/post/id/316568\n3. Spring AI 2.0 只支持 Boot 4：JDK 21 + Boot 4.1 + Spring AI 2.0.1 是当前唯一正式组合\n   帮你避开 Spring AI 版本踩坑，一次配对环境\n   原文：https://juejin.cn/post/7711225699184689206\n4. Claude Code 工程最佳实践与主数据平台 1.8.0 发布：编码规则、单号生成、单点登录\n   工业软件方向少见的真实业务组件拆解，编码规则与单号生成可直接进课设。\n   原文：https://www.oschina.net/news/503775\n5. Oracle 11月补丁更新：640个CVE与「Java4Shell」，Java后端必须自查\n   640个CVE里只要有一个命中你的项目依赖，你的课设就是别人练手的靶机。\n   原文：https://dev.to/mango7777/oracle-november-2026-critical-security-patch-update-640-cves-and-java4shell-1na2\n\n【本周精选岗位】\n1. 佰聆数据 · 润才计划实习（广州）\n   实习 ｜ 广州\n   投递：https://github.com/xixicc186/xixicc2027\n\n【本周实用工具】\n1. 15个可直接安装的AI Agent Skills：按场景挑，别一次装满\n   用现成Skills把AI接进你的日常开发流程，而不是只当聊天框用\n   获取：https://juejin.cn/post/7711527711516950564\n2. Java 21→25、Spring Boot 3→4 迁移踩坑实录：Flyway 静默不跑、Jackson 3 契约变更\n   Java 后端升级必踩的坑一次讲清，面试聊版本迁移有实料可讲\n   获取：https://juejin.cn/post/7712321591590436898\n3. AI Agent 评测：一次跑通不算数，怎么量化性能与可靠性\n   教你用软件测试的思维给 AI Agent 做可量化评测，避免「一次跑通就交差」。\n   获取：https://dev.to/kami_butt_69b922ade8de012/ai-agent-evaluation-how-to-measure-performance-and-reliability-149c\n\n完整内容可在站内按标签筛选查看；周报自动归档于「周报汇总」分类。",
-   "source": "AI风向标·编辑部",
-   "date": "2026-11-29",
-   "cat": "weekly",
-   "tags": [
-    "周报汇总",
-    "求职就业",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 99,
-   "brief": [
-    "精选资讯 Top5：TypeScript 编译器改用 Go、Angular 拥抱 Rust：前端工具链为何越来越「多语言」",
-    "精选岗位 Top1：佰聆数据 · 润才计划实习（广州）",
-    "实用工具 Top3：15个可直接安装的AI Agent Skills：按场景挑，别一次装满"
-   ],
-   "link": "",
-   "cover": "img/a1304.webp",
-   "weekly": {
-    "issue": 1,
-    "start": "2026-11-23",
-    "end": "2026-11-29",
-    "news": [
-     "a1253",
-     "a1273",
-     "a1210",
-     "a1232",
-     "a1274"
-    ],
-    "jobs": [
-     "j42"
-    ],
-    "tools": [
-     "a1224",
-     "a1263",
-     "a1304"
-    ]
-   },
-   "pinned": true
   }
  ],
  "jobs": [
