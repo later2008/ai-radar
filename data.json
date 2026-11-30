@@ -1,6 +1,256 @@
 {
- "updatedAt": "2026-11-30 05:17",
+ "updatedAt": "2026-11-30 18:21",
  "news": [
+  {
+   "id": "a1323",
+   "title": "GitHub Copilot 代码评审改用多 Agent 并行：误报更少、漏检更少",
+   "summary": "GitHub 详解 Copilot code review 如何用多个独立 AI 评审员并行审查同一份 PR，再汇总去噪，从而在减少误报的同时提高缺陷发现率。",
+   "content": "Copilot 代码评审不再让单个模型“一次看完”，而是拆成多个独立 Agent，各自带不同提示词和关注点（安全、逻辑、可维护性）并行审查，最后合并去重。对你们的意义：一是写课设和毕业设计时，PR 里挂上 AI 评审能提前抓出空指针、资源未关闭这类低级错误；二是这套“多评审员+去噪”的思路本身就是可复用的工程模式，做软件工程课的小组项目时，可以照着设计自己的 CI 检查流水线。注意 AI 评审不能替代人，它擅长模式化缺陷，业务逻辑对不对还得自己看。",
+   "source": "GitHub Blog",
+   "date": "2026-11-30",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "GitHub Copilot",
+    "CI"
+   ],
+   "diff": 1,
+   "scene": "课设/练手/求职准备",
+   "value": "**把 AI 评审接进自己的 PR 流程，课设代码质量与求职时的工程习惯双收益。**",
+   "courses": "《软件工程》课程项目的代码评审环节，可直接演示多 Agent 评审流程",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "多 Agent 并行评审，各自负责安全/逻辑/可维护性等维度",
+    "汇总阶段做去重与置信度过滤，降低噪音",
+    "适合接入 PR 流程做自动化门禁",
+    "AI 评审抓模式化 bug，业务逻辑仍需人工判断"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+   "link": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+   "cover": "img/a1323.webp"
+  },
+  {
+   "id": "a1324",
+   "title": "给 AI Agent 写数据可视化的 15 条设计规则与实战经验",
+   "summary": "InfoQ 技术实践总结让 Agent 自动生成图表时的 15 条设计规则，覆盖图表选型、配色、坐标轴与可读性，附实战踩坑。",
+   "content": "让大模型直接吐 ECharts 配置，最常见的翻车是：饼图塞 20 个分类、Y 轴不从零开始、颜色对比度不够。这篇文章把规则沉淀成可校验的清单，比如按数据关系选图表类型、限制分类数量、统一色板、标注单位和数据来源。对软件工程和信息安全专业都实用：做课程设计的数据看板、给实验报告做可视化、写管理系统的统计页，都可以把这些规则做成 prompt 模板或前端校验函数，让 AI 生成的图表一次就能用。建议动手把规则写成一份可复用的 prompt 或 lint 脚本。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "tut",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "ECharts",
+    "LLM"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**把 15 条规则变成 prompt 模板，AI 生成图表从“能看”到“能用”。**",
+   "courses": "《Web 前端开发》《数据可视化》课程作业的图表生成环节",
+   "tags": [
+    "前端开发",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 78,
+   "brief": [
+    "按数据关系选图表类型，避免饼图分类过多",
+    "坐标轴、单位、数据来源必须显式标注",
+    "把规则固化成 prompt 模板或前端校验",
+    "适合数据看板、统计页、实验报告可视化"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/Xaz0JDCXJEyAdoCu2ahF?utm_source=rss&utm_medium=article",
+   "cover": "img/a1324.webp"
+  },
+  {
+   "id": "a1325",
+   "title": "年烧百万美元后拆掉多 Agent 工厂：一个架构师的撤退复盘",
+   "summary": "前谷歌架构师年初鼓吹 AI 替代 50% 人力，年底却亲手拆掉多 Agent 系统，复盘成本、可靠性与维护复杂度三重失控。",
+   "content": "这篇复盘的价值不在八卦，而在它把多 Agent 系统的真实成本摊开了：token 费用年烧百万美元、Agent 之间互相调用导致故障定位困难、提示词与工具链的维护量随 Agent 数量非线性增长。对准备在毕设或实习项目里上多 Agent 的同学，这是一份反向清单——先问清楚单 Agent 加确定性代码能不能解决，再考虑拆分；拆分后必须有可观测性（日志、trace、每步成本统计）。工业软件场景尤其如此，流程确定性高，过度 Agent 化反而降低可靠性。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "Agent",
+    "LLM"
+   ],
+   "value": "**上多 Agent 前先算清成本与可观测性，避免毕设项目烂尾。**",
+   "courses": "《软件体系结构》《人工智能导论》中讨论系统选型与成本权衡",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "多 Agent 的 token 成本与维护成本随数量非线性上升",
+    "Agent 间调用让故障定位变难，需 trace 与日志",
+    "先评估单 Agent + 确定性代码是否够用",
+    "工业软件等高确定性场景慎用多 Agent"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/mlLu4wpVJpdb2YYXL84r?utm_source=rss&utm_medium=article",
+   "cover": "img/a1325.webp"
+  },
+  {
+   "id": "a1326",
+   "title": "Agent 如何跨 Session 持续工作？JiuwenAgentOS Hyper-Agent 实测",
+   "summary": "实测 JiuwenAgentOS 的 Hyper-Agent 方案，解决 Agent 在会话结束后丢失上下文、无法长期接续任务的问题。",
+   "content": "普通 Agent 一次会话结束就“失忆”，做长任务（比如持续跟踪一个漏洞修复、分多天写一个模块）就得反复喂上下文。这篇实测讲的是把记忆外置：任务状态、中间产物、决策记录落到持久化存储，新会话按需检索恢复。对软件工程学生，这对应你们做课程项目时最痛的点——AI 助手每次都要重新解释项目结构。可以照着思路给自己的练手项目做一个简单的项目记忆文件（结构说明+约定+待办），让 AI 每次先读它。信息安全方向可用于持续性的日志分析与告警跟踪。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Agent",
+    "LLM"
+   ],
+   "diff": 2,
+   "scene": "练手/简历加分",
+   "value": "**学会给 Agent 做外部记忆，长任务不再每次从零解释。**",
+   "courses": "《人工智能导论》《软件工程》课程项目中的 AI 辅助开发实践",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "记忆外置：任务状态与中间产物持久化",
+    "新会话按需检索恢复上下文",
+    "可先用“项目记忆文件”低成本模仿",
+    "适合长周期任务与持续分析场景"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/RAa7xcRsVBzcQhxEMIVi?utm_source=rss&utm_medium=article",
+   "cover": "img/a1326.webp"
+  },
+  {
+   "id": "a1327",
+   "title": "亚马逊云每个 Pod 一台虚拟机：用密度换隔离，安全账怎么算",
+   "summary": "AWS 把容器 Pod 跑在独立微虚拟机里，牺牲部署密度换取更强的工作负载隔离，InfoQ 分析这笔安全与成本的权衡。",
+   "content": "容器共享内核，一旦逃逸就是整机沦陷；给每个 Pod 套一层轻量虚拟机，等于把爆炸半径压到单个 Pod。代价是启动开销和密度下降。对信息安全专业的同学，这是一个标准的隔离模型案例：安全边界画在哪里、威胁模型怎么建、残余风险如何评估，都能拿来写进课程报告。对软件工程方向，理解这层隔离有助于你设计多租户系统时判断哪些数据不能混跑。建议结合容器逃逸的公开案例一起读，把“共享内核风险”讲清楚。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "容器",
+    "虚拟化"
+   ],
+   "value": "**理解隔离边界怎么画，是安全课报告和多租户设计的好素材。**",
+   "courses": "《操作系统》《网络与系统安全》中的虚拟化与隔离章节",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "容器共享内核，逃逸影响面大",
+    "每 Pod 一虚拟机把爆炸半径压到单 Pod",
+    "代价是启动开销与部署密度下降",
+    "典型的安全边界与威胁建模案例"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/Oeojp7DL2UKxZQAvl450?utm_source=rss&utm_medium=article",
+   "cover": "img/a1327.webp"
+  },
+  {
+   "id": "a1328",
+   "title": "Google AI 编程工具封号与涨价风波：依赖单一平台的代价",
+   "summary": "Google AI 编程服务出现封号申诉靠大 V 转发、涨价靠用户抓包发现的情况，引发开发者对平台依赖的讨论。",
+   "content": "事件本身是运营问题，但对学生有实打实的提醒：把课设、毕设的代码生成、补全全押在一个免费额度上，额度一改、账号一封，进度直接停摆。可行做法是——关键代码和提示词本地留档；至少准备两个可切换的模型入口（本地小模型或另一家 API）；把 AI 生成的部分当成草稿，自己过一遍再提交。信息安全方向还要注意：不要把含密钥、内网地址的代码贴进外部 AI 工具，这是真实发生过的泄露路径。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "AI 编程工具"
+   ],
+   "value": "**别把项目进度押在单一 AI 平台的免费额度上，留好备份与退路。**",
+   "courses": "《信息安全导论》中的数据泄露防范，以及日常开发工具选型",
+   "tags": [
+    "AI工具",
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "免费额度与账号策略随时可能变，别单点依赖",
+    "关键代码与提示词本地留档，准备备用模型入口",
+    "AI 生成代码必须自己审一遍再提交",
+    "切勿把密钥、内网信息贴进外部 AI 工具"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/vVGey0MX14ae87Yev4Pk?utm_source=rss&utm_medium=article",
+   "cover": "img/a1328.webp"
+  },
+  {
+   "id": "a1329",
+   "title": "Shopify 推出 Remote Dev：用 AI 协调移动应用开发流程",
+   "summary": "Shopify 发布 Remote Dev，把 AI 引入移动应用开发的协作与协调环节，面向多端并行开发的工程管理。",
+   "content": "Remote Dev 的定位不是写代码，而是协调：把任务拆分、环境准备、多端联调这些琐碎环节交给 AI 编排。对软件工程专业，这提供了一个观察点——AI 在开发中的价值正从“补全代码”转向“编排流程”。你们做小组课设时其实可以低成本模仿：用脚本或简单 Agent 自动跑构建、跑测试、汇总失败原因，减少组内沟通成本。移动端方向的同学可以关注它如何处理多端环境一致性问题，这是实际项目里最容易踩坑的地方。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "AI 编排",
+    "移动开发"
+   ],
+   "value": "**看清 AI 在开发中的新角色是流程编排，课设里就能低成本实践。**",
+   "courses": "《软件工程》课程项目中的构建与协作流程设计",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "AI 从代码补全转向开发流程编排",
+    "覆盖任务拆分、环境准备、多端联调",
+    "小组课设可用脚本模仿自动化构建与测试汇总",
+    "多端环境一致性是移动开发的实际痛点"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/p1T4GMO9EiC6Lz1AKswu?utm_source=rss&utm_medium=article",
+   "cover": "img/a1329.webp"
+  },
   {
    "id": "a1316",
    "title": "OpenSSH 高危漏洞已遭实际利用：禁密码登录也挡不住",
@@ -24,7 +274,7 @@
     "信息安全",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 88,
    "brief": [
     "漏洞已被实际利用，关闭密码登录不等于安全",
@@ -3859,243 +4109,6 @@
    "origTitle": "Claude Code Is Great. It Also Forgets Everything.",
    "link": "https://dev.to/icegaming/claude-code-is-great-it-also-forgets-everything-3hd8",
    "cover": "img/a1217.webp"
-  },
-  {
-   "id": "a1205",
-   "title": "JDK 24 之后虚拟线程进生产：Java 并发写法该改了",
-   "summary": "InfoQ 复盘 JDK 24 后虚拟线程在生产环境的真实表现：吞吐、内存占用、与线程池/同步阻塞代码的兼容坑。",
-   "content": "虚拟线程不是「换个 API」那么简单。文章讲的是上线后踩到的实际问题：synchronized 块导致的 pinning、连接池和线程池配置要重算、监控指标口径变化。对你的直接意义是——课程里的多线程/并发编程作业如果还在用 new Thread 或固定线程池跑 IO 密集任务，可以改成 Executors.newVirtualThreadPerTaskExecutor() 对比压测，把 QPS 和内存数据写进实验报告。面试被问「虚拟线程和平台线程区别」时，能讲出 pinning 和池化失效这两个点，比背定义强得多。",
-   "source": "InfoQ中文",
-   "date": "2026-11-23",
-   "cat": "stack",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Java",
-    "虚拟线程"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**把虚拟线程写进你的并发实验和面试答案，是 Java 方向最低成本的加分项**",
-   "courses": "《Java 程序设计》《操作系统》并发章节——用作线程模型对比实验",
-   "tags": [
-    "Java全栈",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "虚拟线程适合 IO 密集场景，CPU 密集仍用平台线程",
-    "注意 synchronized 引起的 pinning 问题",
-    "线程池/连接池参数需重新评估",
-    "可作为并发编程课设的性能对比实验"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/JSf8dl9laEVQLb7dCROQ?utm_source=rss&utm_medium=article",
-   "cover": "img/a1205.webp"
-  },
-  {
-   "id": "a1206",
-   "title": "开源终端 uniTerm 1.12.4：34 种协议合一，Wails+Go+Vue3 写的",
-   "summary": "一个不到 20MB 的跨平台终端工具，集成 SSH、文件传输、远程桌面、数据库、K8s 管理和 AI Agent。",
-   "content": "对软工学生来说，这项目的价值有两层。第一层是当工具用：一台机器上 SSH、SFTP、数据库、K8s 面板全在一个窗口，做课设部署、连实验室服务器、管 Docker 容器都省事，比装五六个客户端清爽。第二层更值钱——它本身是 Wails v3 + Go + Vue 3 的桌面端工程，前端用 Vue、后端用 Go，正好对上你学的 Web 前端和一门后端语言。想找「桌面端 + 前端技术栈」的简历项目，可以扒它的源码看进程通信和协议适配层怎么组织。",
-   "source": "开源中国",
-   "date": "2026-11-22",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "Go",
-    "Vue"
-   ],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**既是省事的运维工具，也是「Vue+Go 桌面端」的现成学习样本**",
-   "courses": "《Web 前端开发》《软件工程》课程设计——桌面端项目参考与服务器管理",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "34 种网络协议、五大平台，单包不到 20MB",
-    "技术栈 Wails v3 + Go + Vue 3，前端技能可直接复用",
-    "适合管理实验室服务器、Docker、K8s",
-    "源码可作桌面端跨栈项目参考"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503723"
-  },
-  {
-   "id": "a1207",
-   "title": "AI 编程 Agent 跑分很高，真实办公任务完成率不到 8%",
-   "summary": "一篇拆解指出：AI 编码 Agent 在基准测试上表现优异，但在模拟真实工作流时完成率极低，差距在工程上下文和任务拆解。",
-   "content": "这条对你不是「AI 不行」的结论，而是使用方法的提醒。跑分高是因为题目边界清晰；真实任务要读既有代码、改配置、跑测试、处理依赖冲突，Agent 常常卡在中途。实操建议：用 Copilot/Claude 写代码时，把任务切成「单文件、单函数、有明确输入输出」的小块，先让它写测试再写实现，改完必须自己跑一遍。另外这也说明一件事——能被 Agent 替代的是「写样板代码」，不能被替代的是定位问题和验证结果的能力，这恰好是你做课设时该练的。",
-   "source": "DEV Community",
-   "date": "2026-11-23",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**决定你竞争力的不是会不会用 AI 写代码，而是会不会把任务拆到 AI 能接住**",
-   "courses": "《软件工程》需求拆解与测试环节——用作 AI 辅助开发的规范讨论",
-   "tags": [
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "基准测试与真实工程任务之间存在巨大落差",
-    "把任务拆小、给足上下文，Agent 才靠谱",
-    "先写测试再让 AI 写实现，便于验证",
-    "重点练定位问题与结果验证能力"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "AI Coding Agents Ace Benchmarks but Finish Under 8% of Simulated Workplace Tasks — Here's the Gap Nobody Talks About",
-   "link": "https://dev.to/shakeelahmed/ai-coding-agents-ace-benchmarks-but-finish-under-8-of-simulated-workplace-tasks-heres-the-gap-l2f",
-   "cover": "img/a1207.webp"
-  },
-  {
-   "id": "a1208",
-   "title": "Agent 上生产，七成的账不在模型上",
-   "summary": "安全视角分析：Agent 落地生产环境，大部分成本和风险来自权限、数据边界、审计与运维，而非模型本身。",
-   "content": "信息安全方向的同学重点看这条。Agent 要调工具、读数据、发请求，等于给系统开了一堆新的权限入口：提示注入让 Agent 越权读文件、工具调用链被劫持、日志里泄露密钥，这些都不是模型能力问题，是工程与安全问题。对应到你的课：做 Web 安全实验时，可以把「LLM Agent 的提示注入」当成一个新增的攻击面来练——构造恶意文档让 Agent 执行非预期工具调用，再设计输入过滤和最小权限的工具白名单。这类题在安全岗面试里已经出现。",
-   "source": "安全客",
-   "date": "2026-11-23",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**把「Agent 安全」当成一个新攻击面来练，是信安方向现在最稀缺的实操经验**",
-   "courses": "《Web 安全》《网络攻防》——提示注入与权限控制实验",
-   "tags": [
-    "信息安全",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "Agent 生产化的主要成本在权限、审计、运维",
-    "提示注入是新的攻击面，可做实验复现",
-    "防御思路：最小权限工具白名单 + 输入过滤",
-    "适合作为 Web 安全课设的拓展题目"
-   ],
-   "buzz": [],
-   "link": "https://www.anquanke.com/post/id/316523"
-  },
-  {
-   "id": "a1209",
-   "title": "智慧党支部 v1.3：Flask+SQLite 16 个模块，Docker 一条命令起服务",
-   "summary": "一个 MIT 协议的开源管理系统，16 个业务模块、五档权限、自动预警，单容器部署，数据全本地。",
-   "content": "这是个非常适合当「完整业务系统」参考模板的项目。技术栈是 Flask + SQLite，轻量、能一条 docker 命令跑起来，你可以在本机起一份，直接读它的权限模型怎么设计（五档权限）、预警规则怎么配、报表怎么生成。对软件工程课设来说，它示范了一个真实系统该有的东西：模块划分、权限、日志、部署脚本，而不是只有增删改查。想练手可以试着给它加一个模块或把 SQLite 换成 MySQL，都是能写进简历的改动。",
-   "source": "开源中国",
-   "date": "2026-11-22",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Flask",
-    "Docker"
-   ],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**想做出「像个真系统」的课设，先读一遍它的权限和部署设计**",
-   "courses": "《数据库原理》《软件工程》课程设计——权限模型与部署实践",
-   "tags": [
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "Flask + SQLite 单容器，本地一条命令启动",
-    "16 个业务模块 + 五档权限，可读权限设计",
-    "适合作为软件工程课设的完整系统参考",
-    "练手方向：加模块、换数据库、补测试"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503721"
-  },
-  {
-   "id": "a1202",
-   "title": "纳斯达克单日暴跌5%：自动交易Agent在流动性枯竭时如何失控",
-   "summary": "Anthropic IPO受挫引发美股单日抹平2026年全部涨幅，文章从工程视角拆解自动交易Agent在波动率飙升时的协调失效问题。",
-   "content": "一次5%的暴跌，把「多Agent协同」这个平时只出现在论文里的词，变成了真金白银的教训。文章指出：当波动率骤升、流动性蒸发时，多个自动交易Agent会基于相似信号同时抛售，形成正反馈踩踏——本质是缺乏限流、熔断与共识退让机制。对信息安全与管理专业的同学，这是「系统韧性设计」的活教材：如何给Agent加速率限制、如何设计降级策略、如何做异常行为审计。对软件工程同学，可以对照《分布式系统》里的雪崩效应来理解。建议读完后自己写一个简易多线程模拟：N个Agent共享一个价格信号，观察不同熔断阈值下的系统表现。",
-   "source": "DEV Community",
-   "date": "2026-11-22",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Python"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「多Agent失控」当成分布式系统韧性设计的真实案例来学，比背概念有用。**",
-   "courses": "《分布式系统》《信息安全导论》——用于讲解雪崩效应、熔断降级与审计日志设计",
-   "tags": [
-    "信息安全",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "多Agent同质化决策会放大市场波动，本质是缺乏熔断与限流",
-    "可类比分布式系统中的雪崩效应与降级策略",
-    "适合做多线程/多Agent仿真课设",
-    "安全视角：异常行为审计与速率限制设计"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/mech_app_ai/ai-sell-off-infrastructure-what-nasdaqs-2026-wipeout-reveals-about-automated-trading-agent-5375",
-   "cover": "img/a1202.webp"
-  },
-  {
-   "id": "a1203",
-   "title": "Claude的黎曼猜想证明获Lean官方认证：形式化验证到底在验什么",
-   "summary": "Claude给出的证明通过Lean证明助手官方认证，马斯克公开评价。对软件工程学生而言，真正值得看的是「形式化验证」这条工程链路。",
-   "content": "新闻本身是数学圈的，但工程价值在Lean。Lean是一个交互式定理证明器，用依赖类型把「证明」写成可被机器逐行检查的代码——这和工业软件里的形式化验证（如芯片RTL验证、安全关键系统的模型检验）是同一套思路：不靠人眼看对不对，靠工具保证「不存在反例」。工业软件实验班的同学尤其值得关注：国产EDA、航空航天控制软件都在往形式化方向走。建议动手路径：装Lean 4 + Mathlib，跑通官方教程前几章，感受「证明即程序」的类型论思想。哪怕只做到能读懂一个定理的证明结构，简历上写「了解形式化验证」也比空谈AI靠谱。",
-   "source": "爱范儿",
-   "date": "2026-11-22",
-   "cat": "industry",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "Lean"
-   ],
-   "diff": 3,
-   "scene": "简历加分",
-   "value": "**别只围观AI证明数学难题，去学它背后的形式化验证工具链，这才是工业软件方向的硬通货。**",
-   "courses": "《离散数学》《软件工程》——把类型论与形式化验证引入课程设计",
-   "tags": [
-    "工业软件",
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "Lean是交互式定理证明器，证明可被机器逐行检查",
-    "形式化验证与工业软件（EDA、安全关键系统）同源",
-    "入门路径：Lean 4 + Mathlib官方教程",
-    "工业软件实验班可作为差异化技能点"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1690820?utm_source=rss&utm_medium=rss&utm_campaign=",
-   "cover": "img/a1203.webp"
   }
  ],
  "jobs": [
