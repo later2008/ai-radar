@@ -1,6 +1,251 @@
 {
- "updatedAt": "2026-11-29 21:16",
+ "updatedAt": "2026-11-30 05:17",
  "news": [
+  {
+   "id": "a1316",
+   "title": "OpenSSH 高危漏洞已遭实际利用：禁密码登录也挡不住",
+   "summary": "InfoQ 报道 OpenSSH 曝出已被在野利用的漏洞，即便服务器关闭密码登录、只开密钥认证，仍可能被绕过或提权。",
+   "content": "很多人以为 sshd_config 里把 PasswordAuthentication 设成 no 就安全了，这次事件正好打脸：攻击面在协议实现本身，不在认证方式。对信息安全与管理专业的同学，这是一次现成的实验素材——在虚拟机里搭两台 Linux，用 vulhub 或官方补丁对比复现，抓包看握手阶段的异常字段，再写一份「漏洞成因—影响面—修复建议」的应急响应报告。软件工程方向的同学则要记住运维底线：订阅发行版安全公告、用 ssh -V 核对版本、生产机禁止 root 直连、上 fail2ban 加日志告警。别只停留在「升级就完事」，能讲清攻击链才是加分项。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "OpenSSH",
+    "Linux"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**把「配了密钥就安全」的错觉换成一次真实的漏洞复现与应急响应练习。**",
+   "courses": "对应《网络安全技术》《操作系统安全》，可作漏洞复现实验与安全运维报告素材",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 88,
+   "brief": [
+    "漏洞已被实际利用，关闭密码登录不等于安全",
+    "复现实验可做漏洞分析+应急响应报告",
+    "运维侧：核对版本、禁 root 直连、日志告警"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/b0LGQxtxjwT0PQ2ETaCu?utm_source=rss&utm_medium=article",
+   "cover": "img/a1316.webp"
+  },
+  {
+   "id": "a1317",
+   "title": "上线前用这个 Skill 给项目做一次安全自查：别让大模型泛泛列 OWASP",
+   "summary": "掘金作者分享一个面向独立开发者的安全自查 Skill，解决通用大模型「只背 OWASP Top 10、报一堆假漏洞」的问题。",
+   "content": "自己写的课设、毕设、副业小站上线前，最怕的不是没功能，是 SQL 注入、越权、密钥硬编码。直接问大模型，它给你抄一遍 OWASP Top 10，或者报「缺少 CSP 响应头」这种噪音。这篇给的是可操作的 Skill 思路：把检查项结构化——输入校验、鉴权粒度、依赖版本、环境变量泄露、日志脱敏，逐项让模型对着代码给出「文件+行号+可利用路径」，而不是泛泛而谈。建议你拿自己的 Spring Boot 或 Node 项目跑一遍，把误报和真问题分开记录，形成一份个人 checklist。面试聊到安全开发时，这份清单比背概念有用得多。",
+   "source": "掘金",
+   "date": "2026-11-30",
+   "cat": "tool",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "LLM",
+    "OWASP"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**把「AI 帮我查漏洞」从空话变成一份可复用的上线前安全自查清单。**",
+   "courses": "对应《Web 安全》《软件工程》，可作为课程项目上线前的安全检查环节",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 82,
+   "brief": [
+    "解决大模型安全扫描假阳性高的问题",
+    "检查项结构化：输入校验/鉴权/依赖/密钥/日志",
+    "拿自己的课设项目实测并沉淀 checklist"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7713668099799400474"
+  },
+  {
+   "id": "a1318",
+   "title": "JeeSite AI 智枢开源：基于 Spring AI 2.x，模型/工具/智能体全后台配置",
+   "summary": "开源中国推荐 JeeSite AI 智枢，基于 Spring AI 2.x 实现，模型、工具、MCP 服务、向量库、智能体均在管理界面配置，业务侧通过对话或接口调用。",
+   "content": "对 Java 方向的同学，这个项目最大的价值是「可读的 AI 集成范式」：不用把 prompt 和模型调用写死在业务代码里，而是在后台维护模型、工具、知识库和智能体，业务系统通过统一接口消费。结构清晰、代码简洁，适合当 Spring AI 的入门源码来读——重点看它怎么做工具注册、怎么做多模型切换、怎么把 RAG 的向量库抽象出来。建议做法：拉下来本地跑通，然后把你课程设计里的「智能问答」模块替换成它的配置化方案，对比改造前后的代码量。工业软件实验班的同学可以想想：产线知识库问答能不能套这个架子。",
+   "source": "开源中国",
+   "date": "2026-11-30",
+   "cat": "stack",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring AI",
+    "RAG"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**给你一个能读懂的 Spring AI 工程样板，把「AI 功能」从硬编码改成可配置。**",
+   "courses": "对应《Java Web 开发》《软件体系结构》，可作为 Spring AI 集成与 RAG 的参考实现",
+   "tags": [
+    "Java全栈",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "Spring AI 2.x 实战参考，代码简洁可读",
+    "模型/工具/向量库/智能体后台配置，不写死在业务里",
+    "可替换课设中的智能问答模块做对比"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/503888"
+  },
+  {
+   "id": "a1319",
+   "title": "RocketMQ-Rust 1.1.0 发布：26 项跨主机基准对比 Apache RocketMQ 5.5.0",
+   "summary": "RocketMQ 的独立 Rust 实现发布 1.1.0，改进存储路径、复制、gRPC Proxy 与客户端 API，并给出 26 项跨主机压测数据。",
+   "content": "消息队列是后端面试和工业软件数据采集都绕不开的组件。这个项目的看点不在「Rust 重写」本身，而在它公开的基准方法：26 项跨主机对比，覆盖吞吐、延迟、复制开销——这正是你写性能报告该学的姿势。建议两条路：一是把它当 RocketMQ 的学习材料，对照 Java 版理解存储与复制模型；二是拿它的 benchmark 脚本改造，在自己的两台云主机上跑一遍你课设里的消息中间件选型对比。工业软件方向尤其值得看：产线数据采集对消息可靠性和延迟敏感，能说清「为什么选这个、压测怎么做的」比会调 API 值钱。",
+   "source": "DEV Community",
+   "date": "2026-11-30",
+   "cat": "stack",
+   "tracks": [
+    "Java",
+    "工业软件"
+   ],
+   "stack": [
+    "RocketMQ",
+    "Rust"
+   ],
+   "diff": 3,
+   "scene": "课设/简历加分",
+   "value": "**借一份公开的跨主机压测，学会给消息中间件做选型对比而不是只会调 API。**",
+   "courses": "对应《分布式系统》《工业数据采集》，可作消息中间件选型与性能测试案例",
+   "tags": [
+    "Java全栈",
+    "工业软件",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "独立 Rust 实现，Apache-2.0 许可",
+    "26 项跨主机基准，可学性能测试方法",
+    "对照 Java 版理解存储/复制/gRPC Proxy"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "RocketMQ-Rust 1.1.0 Released: 26 Cross-Host Benchmarks Against Apache RocketMQ 5.5.0",
+   "link": "https://dev.to/mxsm/rocketmq-rust-110-released-26-cross-host-benchmarks-against-apache-rocketmq-550-1ib3",
+   "cover": "img/a1319.webp"
+  },
+  {
+   "id": "a1320",
+   "title": "Uno Platform 7.0 转向统一渲染：引入 WebGPU，原生渲染退场",
+   "summary": "Uno Platform 7.0 押注统一渲染架构，用 WebGPU 取代各平台原生渲染后端，一套代码覆盖多端的思路再次调整。",
+   "content": "跨端框架的架构选择，是前端方向最值得琢磨的工程决策之一。Uno 这次把渲染统一到 WebGPU，意味着同一套 UI 描述在不同平台上走同一条渲染管线，代价是对 GPU 能力和驱动兼容性的依赖变高。对你的实际用处：如果你在做「一套代码上 Web + 桌面 + 移动」的课设，可以拿 Uno 和 Flutter、Tauri 做一次架构对比，重点写清渲染层差异带来的性能与兼容性取舍。别只看「支持 WebGPU」这个卖点，去看它的迁移说明里哪些原生渲染能力被砍了——这种「技术选型的代价」正是答辩和面试里能讲出深度的地方。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "industry",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "WebGPU",
+    "Uno Platform"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**通过一次框架架构转向，理解跨端方案里「统一渲染」的收益与代价。**",
+   "courses": "对应《跨平台应用开发》《人机交互》，可作跨端框架选型对比报告素材",
+   "tags": [
+    "前端开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "统一渲染：WebGPU 取代各平台原生后端",
+    "跨端课设可做 Uno/Flutter/Tauri 架构对比",
+    "关注迁移说明中被砍掉的原生渲染能力"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/xA1EeJY3z43WGUUWNKDW?utm_source=rss&utm_medium=article",
+   "cover": "img/a1320.webp"
+  },
+  {
+   "id": "a1321",
+   "title": "为什么别盲目上多 Agent：上下文工程的两条黄金原则",
+   "summary": "掘金文章讨论多 Agent 系统的常见失败模式：孤立并发的子 Agent 天然脆弱，应围绕共享完整轨迹与上下文压缩来设计长周期架构。",
+   "content": "现在到处都在教人搭多 Agent，但真跑起来经常是「三个 Agent 互相甩锅、上下文越滚越乱」。这篇的核心观点很实用：子 Agent 之间如果各自持有割裂的上下文，结果必然不一致；正确做法是共享完整轨迹，并在长周期里做上下文压缩。落到你的项目上——如果你在做带 AI 的课设（比如自动生成测试用例、代码审查助手），先别急着拆成多个角色，用单 Agent + 明确工具边界跑通，再考虑拆分。把「为什么拆、拆完怎么共享状态」写进设计文档，比堆概念更能体现工程判断。",
+   "source": "掘金",
+   "date": "2026-11-30",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "LLM",
+    "Agent"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**在动手拆多 Agent 之前，先搞清上下文共享这个决定成败的设计点。**",
+   "courses": "对应《软件工程》《人工智能导论》，可作 AI 功能模块的架构设计参考",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 54,
+   "brief": [
+    "孤立并发的子 Agent 上下文割裂，结果不可靠",
+    "先单 Agent + 工具边界跑通，再考虑拆分",
+    "共享完整轨迹 + 上下文压缩是长周期关键"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7713307070557437987"
+  },
+  {
+   "id": "a1322",
+   "title": "AI Agent 访问企业资源的身份、权限与审计实践（AICon 北京）",
+   "summary": "InfoQ 分享 AICon 议题：从可信身份到可控访问，讲 AI Agent 访问企业系统时的身份认证、权限收敛与审计落地。",
+   "content": "这个议题对信息安全与管理专业很对口：Agent 一旦能调企业内部接口，它就是一个新的「非人类身份」，需要独立的凭证管理、最小权限和全链路审计。文章给出的实践路径值得拆成你的课程设计题目——给一个模拟的工单系统加 Agent 接入层，设计三件事：Agent 用什么身份（服务账号还是短期令牌）、权限怎么收敛到只读某几张表、每次调用怎么留可追溯日志。软件工程方向的同学也该看：以后你写的接口，调用方可能不是人。把「非人类身份」写进需求文档，是能拉开差距的细节。",
+   "source": "InfoQ中文",
+   "date": "2026-11-30",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "IAM",
+    "Agent"
+   ],
+   "diff": 3,
+   "scene": "课设/求职准备",
+   "value": "**提前理解「非人类身份」的权限与审计设计，这是 Agent 落地绕不开的安全底座。**",
+   "courses": "对应《信息安全导论》《访问控制技术》，可作 Agent 接入权限设计的课设选题",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 50,
+   "brief": [
+    "Agent 是新的非人类身份，需独立凭证与最小权限",
+    "三件事：身份选型、权限收敛、全链路审计",
+    "可做成「Agent 接入层」课程设计题目"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/YUzfNZZD8CZQqfJAGBl6?utm_source=rss&utm_medium=article",
+   "cover": "img/a1322.webp"
+  },
   {
    "id": "a1312",
    "title": "Claude一句话就能锁定匿名审稿人：你的代码注释也在泄露身份",
@@ -23,7 +268,7 @@
     "AI工具",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "LLM可通过写作风格指纹识别匿名文本作者",
@@ -3851,254 +4096,6 @@
    "buzz": [],
    "link": "https://www.ifanr.com/1690820?utm_source=rss&utm_medium=rss&utm_campaign=",
    "cover": "img/a1203.webp"
-  },
-  {
-   "id": "a1204",
-   "title": "苹果入局AI Agent：最后一个巨头的架构选择透露了什么",
-   "summary": "苹果成为最后一家推出AI Agent的巨头，文章梳理其产品定位与生态整合思路。",
-   "content": "这条新闻的价值不在「苹果终于做了」，而在于观察一个后来者如何做Agent架构取舍：是走端侧小模型+系统级权限，还是走云端大模型+隐私代理。对软件工程同学，Agent开发已经是绕不开的技能栈——工具调用（Function Calling）、上下文管理、多轮状态机，这些和你们课设里写的CRUD后端是两套思维。建议把它当行业风向读，然后立刻动手：用任意一家大模型API写一个能调用本地函数（比如查课表、算GPA）的最小Agent，体会「模型决定调用哪个函数」的控制反转。信息安全方向则要盯住Agent的权限边界：它能读什么、能写什么、日志留不留。",
-   "source": "爱范儿",
-   "date": "2026-11-20",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "练手/求职准备",
-   "value": "**把「Agent」从热词变成你手上一个能调用函数的最小可运行demo。**",
-   "courses": "《软件工程》《Web开发》——作为综合课设的AI模块选题",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "关注后来者的Agent架构取舍：端侧vs云端、权限边界",
-    "Agent开发核心是工具调用与上下文状态管理",
-    "练手：用API写一个能调用本地函数的最小Agent",
-    "安全视角：Agent权限最小化与操作审计"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1690510?utm_source=rss&utm_medium=rss&utm_campaign=",
-   "cover": "img/a1204.webp"
-  },
-  {
-   "id": "a1198",
-   "title": "浏览器 Agent 开源实战：Karpo 新作如何做到速度与效果双赢",
-   "summary": "Karpo 团队在反超 Gemini 后开源了一款浏览器 Agent，主打执行速度与任务成功率的平衡。",
-   "content": "浏览器 Agent 是当前最能落地的 AI 应用形态之一：它要解析 DOM、规划步骤、调用工具、处理失败重试。Karpo 这次开源的实现值得你直接拉下来跑一遍，重点看三件事——它怎么把页面结构压缩成模型能吃的上下文、怎么做动作校验避免点错按钮、失败后怎么回滚重试。这些正是你在《Web 前端开发》里学的 DOM 操作和事件机制，只不过调用方从人变成了模型。建议用 Playwright 起个本地环境，把它的 prompt 和工具定义抄进自己的小项目，改一个「自动填课设表单」的 demo，比空看论文有用得多。",
-   "source": "量子位",
-   "date": "2026-11-21",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "Playwright",
-    "Agent"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**把浏览器 Agent 从概念变成你能改的代码，前端能力直接变现**",
-   "courses": "《Web 前端开发》：DOM 解析与事件机制的真实应用场景",
-   "tags": [
-    "前端开发",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "开源浏览器 Agent，可本地跑通",
-    "重点看 DOM 压缩、动作校验、失败重试三处设计",
-    "用 Playwright 搭环境改造成自己的小工具"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/11/511791.html"
-  },
-  {
-   "id": "a1199",
-   "title": "别被 Agent 概念忽悠：一线开发者总结的 Agentic AI 真实边界",
-   "summary": "一篇 DEV 热文复盘了 Agentic AI 在实际工程中的能力边界与常见踩坑。",
-   "content": "这篇不是营销稿，是开发者踩坑后的复盘。核心结论对你有直接价值：Agent 擅长的是「有明确工具、可验证结果」的任务，一旦需要长链条推理或模糊判断，失败率陡增。文中提到的工程实践——工具描述要写清楚输入输出、给 Agent 加显式状态机而不是让它自由发挥、用确定性代码兜底关键步骤——这些思路你在做《软件工程》课程设计时就能用上。建议读完后对照自己的项目问一句：这个环节真的需要模型决策吗？很多地方一个 if-else 比 Agent 靠谱。",
-   "source": "DEV Community",
-   "date": "2026-11-22",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Agent"
-   ],
-   "diff": 1,
-   "scene": "课设/求职准备",
-   "value": "**帮你判断什么该用 Agent、什么该写死代码，少走弯路**",
-   "courses": "《软件工程》：需求分析与架构设计中的人机分工判断",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "Agent 适合工具明确、结果可验证的任务",
-    "用状态机约束流程，关键步骤用确定性代码兜底",
-    "工具描述质量直接决定成功率"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "What I Learnt About Agentic AI, Beyond the Hype",
-   "link": "https://dev.to/alexdesi/what-i-learnt-about-agentic-ai-beyond-the-hype-2o54",
-   "cover": "img/a1199.webp"
-  },
-  {
-   "id": "a1200",
-   "title": "React Native 接入客服聊天：2026 完整实现指南",
-   "summary": "手把手教你为 React Native 应用集成第三方客服聊天 SDK，含选型与接入步骤。",
-   "content": "移动端项目里「加个在线客服」是典型的小需求大坑：WebSocket 断线重连、消息已读状态、图片上传、多端同步，自己写要两周，接 SDK 半天。这篇指南的价值在于它先讲选型维度——是否封装原生、是否支持离线消息、鉴权怎么做——再给接入代码。对软件工程专业的你来说，这是《移动应用开发》课程设计里能直接复用的模块，也是简历上「独立完成 IM 功能」的素材。注意重点看鉴权部分：token 怎么下发、会话怎么隔离，这块做不好就是安全事故。",
-   "source": "DEV Community",
-   "date": "2026-11-22",
-   "cat": "tut",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "React Native"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**半天接完客服聊天模块，课设直接多一个完整功能点**",
-   "courses": "《移动应用开发》：第三方 SDK 集成与鉴权设计",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "先讲 SDK 选型维度再给接入代码",
-    "覆盖 WebSocket 重连、消息状态、鉴权",
-    "可直接用于课设的 IM 模块"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "How to add customer support chat to a React Native app (2026 guide)",
-   "link": "https://dev.to/vidur_saini/how-to-add-customer-support-chat-to-a-react-native-app-2026-guide-3lj6",
-   "cover": "img/a1200.webp"
-  },
-  {
-   "id": "a1201",
-   "title": "月提交 3000 个 PR 的工程方法：AI 辅助代码审查的流水线拆解",
-   "summary": "Grok 团队工程师分享如何用 AI 把代码提交与审查流程做到极高吞吐。",
-   "content": "3000 个 PR 听着夸张，但拆开看是工程化问题：小步提交、自动化检查前置、AI 做首轮 review 过滤低级问题、人只看设计决策。这套流水线对你有两个用处：一是现在就用——GitHub Actions 配 lint + 单测 + AI 初审，你的课设仓库也能跑起来，团队协作时冲突少一半；二是面试能讲——「我搭过 CI 流水线并接入自动化审查」比「我会 Git」有分量得多。重点学它的分支策略和 review 分级，别只盯着数字。",
-   "source": "量子位",
-   "date": "2026-11-21",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Git",
-    "CI"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**把 AI 代码审查接进自己的仓库，团队协作和面试都用得上**",
-   "courses": "《软件工程》：版本控制、代码审查与持续集成实践",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "小步提交 + 自动化检查前置是吞吐关键",
-    "AI 做首轮 review，人只看设计决策",
-    "课设仓库即可实践 CI + 自动审查"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/11/511830.html",
-   "cover": "img/a1201.webp"
-  },
-  {
-   "id": "a1192",
-   "title": "Fast-Anything：别用 Rust 重写整个项目，只重写慢的那 5%",
-   "summary": "一个开源方法论仓库，主张性能优化时先做 profiling，只把热点路径用 Rust 重写，其余保留原语言，避免全量重写的高成本。",
-   "content": "很多同学一遇到性能问题就想「整个项目换 Rust/Go」，结果工期翻倍、bug 翻倍。Fast-Anything 的思路很务实：先用 profiler 找出真正耗时的 5%，把这部分抽成独立模块用 Rust 实现，通过 FFI 或子进程被原系统调用，剩下的 95% 一行不动。仓库给了从定位热点、划定边界、设计接口到回归测试的完整流程。做课设或实习项目时，这套方法可以直接写进技术方案：先量化，再优化，最后用压测数据证明收益。面试被问「你怎么做性能优化」时，这比空谈「用了缓存」有说服力得多。",
-   "source": "Hacker News",
-   "date": "2026-11-22",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**教你用最小改动拿到最大性能收益，而不是盲目重写**",
-   "courses": "《程序设计》《软件工程》课程设计中的性能优化环节可直接套用",
-   "tags": [
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "先 profiling 定位热点，只重写最慢的 5%",
-    "用 FFI/子进程把 Rust 模块嵌回原系统",
-    "配套压测与回归测试流程，可写进技术方案",
-    "面试讲性能优化时是现成的高质量案例"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Fast-Anything: Don't rewrite it in Rust. Rewrite the 5% that's slow",
-   "link": "https://github.com/EL4CTEO/fast-anything",
-   "cover": "img/a1192.webp"
-  },
-  {
-   "id": "a1193",
-   "title": "Muru：mod_WSGI 作者用 AI 辅助写的 Rust 服务器，直接跑 Python 应用",
-   "summary": "把 Python Web 应用托管到 Rust 运行时上，作者是 mod_WSGI 的创造者，文章讲了他如何借助 AI 完成 Rust 侧实现。",
-   "content": "Muru 的定位是「Python 应用、Rust 底座」：业务代码继续用 Python 写，HTTP 解析、并发调度这些吃性能的部分交给 Rust。对我们最有价值的不是这个产品本身，而是作者公开的 AI 辅助开发过程——一个 Python 老手如何在 AI 帮助下跨语言写 Rust，包括怎么拆任务、怎么让 AI 生成可编译的骨架、怎么用测试兜底。软件工程和工业软件实验班的同学做跨语言项目时，可以照着这个模式练：先定接口契约，再让 AI 补实现，最后自己写测试验证。这比让 AI 一把梭生成整个项目靠谱得多。",
-   "source": "Hacker News",
-   "date": "2026-11-22",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Rust",
-    "Python"
-   ],
-   "diff": 3,
-   "scene": "练手/简历加分",
-   "value": "**看老手怎么用 AI 跨语言写 Rust，学的是协作方法不是产品**",
-   "courses": "《程序设计》《软件工程》跨语言项目实践可参考其分层与测试策略",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "Python 业务代码 + Rust 运行时的混合架构",
-    "作者公开了 AI 辅助跨语言开发的真实流程",
-    "重点学「接口先定、AI 补实现、测试兜底」的协作方式",
-    "适合作为跨语言项目的参考范式"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Muru – AI-assisted Rust server for Python apps by mod_WSGI's creator",
-   "link": "https://simonwillison.net/2026/Nov/21/muru/"
   }
  ],
  "jobs": [
