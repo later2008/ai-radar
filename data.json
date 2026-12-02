@@ -1,6 +1,304 @@
 {
- "updatedAt": "2026-12-02 01:11",
+ "updatedAt": "2026-12-02 07:38",
  "news": [
+  {
+   "id": "a1350",
+   "title": "Spring Boot 4 + Spring AI 2.0 迁移实战：先算清版本债再动手",
+   "summary": "一篇从真实项目出发的迁移复盘：Boot 3.5/Jackson 2 老工程升到 Spring Boot 4 + Spring AI 2.0 时，依赖冲突、配置变更和隐性债务怎么排查。",
+   "content": "业务方催着上智能客服，你打开 pom.xml 才发现欠了一堆债：Jackson 版本被传递依赖锁死、自动配置类改名、Spring AI 的 ChatClient 接口与旧版不兼容。文章给出的路径是「先盘点再升级」——用 mvn dependency:tree 找出所有被 Spring 传递引入的旧版本，把 Jackson、Reactor 等基础件先对齐，再逐模块替换 Spring AI 的调用点，最后补一组回归测试兜底。对正在做课设或实习项目的同学，这篇能让你少踩「改个版本号全崩」的坑，也是面试里讲工程化迁移的好素材。",
+   "source": "掘金",
+   "date": "2026-12-02",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring Boot",
+    "Spring AI"
+   ],
+   "diff": 3,
+   "scene": "课设/求职准备",
+   "value": "**教你用工程化方法完成一次真实框架大版本迁移，而不是盲目改版本号。**",
+   "courses": "《Java Web 开发》《软件工程》——课程项目升级框架时按此文流程走一遍",
+   "tags": [
+    "Java全栈",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "先跑依赖树盘点传递依赖，别直接改版本号",
+    "Spring AI 2.0 的 ChatClient/Advisor 接口与 1.x 有破坏性变更",
+    "升级后必须补回归测试，尤其是序列化相关用例"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7714514203587264575"
+  },
+  {
+   "id": "a1351",
+   "title": "ty 1.0 发布：Rust 写的 Python 类型检查器，已被 OpenAI 广泛部署",
+   "summary": "Astral（uv、Ruff 团队）推出 ty 1.0，Rust 实现的 Python 类型检查器兼语言服务器，定位替代 mypy/Pyright，已在 OpenAI 内部大规模使用。",
+   "content": "ty 用 Rust 重写类型检查，速度是卖点，但对你更实际的意义是：它同时是 LSP，能直接接进 VS Code、Neovim 做实时类型提示。安装只需 uv tool install ty 或 pipx，然后在项目里跑 ty check 就能看到和 mypy 类似的报错，配置走 pyproject.toml。如果你写过 Python 脚本做数据处理、爬虫或 AI 调用，加一层类型标注再用 ty 检查，能提前抓出 None 传参、返回值类型不符这类低级 bug。顺带一提，Astral 已被 OpenAI 收购整合进 Codex，说明「工具链 + AI」是当前明确的就业方向。",
+   "source": "开源中国",
+   "date": "2026-12-02",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Python",
+    "Rust"
+   ],
+   "diff": 1,
+   "scene": "练手/课设",
+   "value": "**给你的 Python 项目加一道静态类型防线，顺便认识现代工具链的工程思路。**",
+   "courses": "《Python 程序设计》——课程作业加类型标注并用 ty 检查",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "Rust 实现，检查速度显著快于 mypy",
+    "自带 LSP，可直接接入编辑器做实时提示",
+    "配置写在 pyproject.toml，迁移成本低"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/503991/astral-ty-1-0"
+  },
+  {
+   "id": "a1352",
+   "title": "Claude Code hooks 静默失败的 7 个常见坑",
+   "summary": "hooks 是 agent 在长会话里唯一不会「忘记」的规则，但配置错了不会报错，只会悄悄失效——文章列出 .claude/settings 里最常见的七类错误。",
+   "content": "很多人给 Claude Code 配了 hook 想拦住危险命令，结果 agent 照做不误，因为 hook 根本没触发，而且没有任何报错。文章总结的坑包括：事件名大小写或拼写不符、matcher 正则没匹配到实际工具名、脚本没有可执行权限、脚本输出格式不符合约定导致判定被忽略、路径用了相对路径而工作目录不对、超时设置过短被静默跳过、以及多个 hook 冲突时后者覆盖前者。排查方法很土但有效：在脚本第一行加日志输出，确认到底有没有被调用。对已经在用 AI 编程工具写课设的同学，这是把「看起来安全」变成「真的安全」的必要一步。",
+   "source": "DEV Community",
+   "date": "2026-12-02",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Claude Code"
+   ],
+   "diff": 2,
+   "scene": "练手/求职准备",
+   "value": "**让你给 AI 编程工具设的护栏真正生效，而不是自我安慰。**",
+   "courses": "《信息安全导论》——讲访问控制与策略落地时作为案例",
+   "tags": [
+    "AI工具",
+    "信息安全",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "hook 失效不报错，必须靠日志确认是否被调用",
+    "重点检查事件名、matcher 正则、脚本权限三项",
+    "多 hook 并存时注意覆盖与执行顺序"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "7 mistakes that make Claude Code hooks fail silently",
+   "link": "https://dev.to/yeogreenji/7-mistakes-that-make-claude-code-hooks-fail-silently-9kn",
+   "cover": "img/a1352.webp"
+  },
+  {
+   "id": "a1353",
+   "title": "Discord 用 Rust 重写桌面与移动客户端，采用 Zed 的 GPU 加速渲染框架",
+   "summary": "Discord 放弃 Electron 路线，基于 Zed 的 GPUI 框架用 Rust 重写全平台客户端，换取更低内存占用与更高渲染帧率。",
+   "content": "这条对前端和通用开发方向的同学有直接参考价值：Electron 打包的桌面应用内存高、启动慢是老问题，Discord 的选择是换成 Rust + GPU 直接渲染的 GPUI。文章讲到的关键取舍是——UI 层从 Web 技术栈迁到自绘框架，意味着组件、布局、文本渲染都要重做，但换来的是滚动和动画不再掉帧。你不必照搬，但要知道这个趋势：桌面端「Web 套壳」正在被原生渲染方案分流。如果你在做毕业设计里的桌面工具，可以对比 Tauri（Rust + 系统 WebView）和 GPUI 两条路，前者迁移成本低得多，后者性能上限更高。",
+   "source": "InfoQ中文",
+   "date": "2026-12-02",
+   "cat": "industry",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "value": "**理解桌面客户端从 Web 套壳转向原生渲染的架构趋势，为技术选型提供依据。**",
+   "courses": "《人机交互界面设计》《Web 前端开发》——桌面应用技术选型讨论",
+   "tags": [
+    "前端开发",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "Electron 套壳 vs 原生 GPU 渲染的架构取舍",
+    "GPUI 是 Zed 开源的 Rust UI 框架",
+    "个人项目更现实的折中是 Tauri"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/9uzbbB9UVpvkRs5wgKXc?utm_source=rss&utm_medium=article",
+   "cover": "img/a1353.webp"
+  },
+  {
+   "id": "a1354",
+   "title": "JetBrains 把代码智能交给 Agent：走出 IDE 窗口",
+   "summary": "JetBrains 推进代码智能能力从 IDE 内部走向可被 Agent 调用的服务形态，改变「编辑器即入口」的既有格局。",
+   "content": "过去代码补全、重构、跳转定义都锁在 IDE 窗口里，JetBrains 的新方向是把这些能力做成 Agent 可调用的接口，让外部 agent 也能拿到语义级的代码理解。对学生的实际影响是：你未来写代码的入口可能不再只是打开 IDEA，而是一个能读你整个工程、按指令改多文件的 agent。这意味着基本功的重心在转移——读懂调用链、判断改动影响面、写好可被机器理解的注释与测试，比记快捷键更值钱。建议现在就在 IDEA 里练习用结构化方式组织代码（清晰的包结构、单一职责的类），因为 agent 越强，代码结构越乱的项目越难被正确修改。",
+   "source": "InfoQ中文",
+   "date": "2026-12-02",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "Java"
+   ],
+   "stack": [],
+   "value": "**看清 IDE 与 Agent 的边界正在消融，提前调整自己的编码习惯与能力重心。**",
+   "courses": "《软件工程》——讨论开发工具演进对工程规范的影响",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "代码智能从 IDE 内置能力变成可被 Agent 调用的服务",
+    "入口变化意味着工程结构清晰度更重要",
+    "多文件改动的审查能力成为核心竞争力"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/AMagQR0OG5ktWENMNg1R?utm_source=rss&utm_medium=article",
+   "cover": "img/a1354.webp"
+  },
+  {
+   "id": "a1355",
+   "title": "VS Code 1.143 把 Agent 设为默认，第一天该改的五个设置",
+   "summary": "新版 VS Code 默认开启 agent 能力，作者给出上手首日建议调整的五项配置，避免 agent 越权操作工作区。",
+   "content": "默认开启意味着你没主动同意，agent 就已经能读你的文件、跑命令了。文章建议第一天就改的五项大致围绕：把自动执行命令的权限收回到手动确认、限制 agent 可访问的目录范围、关闭不需要的自动上下文收集、明确哪些文件类型禁止修改、以及给敏感项目单独配一份工作区级设置。做法是在 settings.json 里逐项覆盖，而不是靠 UI 点选，这样配置能随项目走、进版本库。对正在用 AI 辅助写课设的同学，这是最省事的风险控制：五分钟配置，避免 agent 误删或误改你还没提交的代码。",
+   "source": "DEV Community",
+   "date": "2026-12-02",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "VS Code"
+   ],
+   "diff": 1,
+   "scene": "练手/课设",
+   "value": "**五分钟配置，把 AI 编程助手的权限关进笼子里。**",
+   "courses": "《程序设计基础》——课程项目配置开发环境时顺手完成",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "默认开启不等于默认安全，先收紧命令执行权限",
+    "用工作区级 settings.json 让配置随项目走",
+    "限制可访问目录，避免误改无关文件"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "VS Code 1.143 Makes Agents the Default. Five Settings I'd Change on Day One",
+   "link": "https://dev.to/mango7777/vs-code-1143-makes-agents-the-default-five-settings-id-change-on-day-one-574b",
+   "cover": "img/a1355.webp"
+  },
+  {
+   "id": "a1356",
+   "title": "Verre 0.5.1：14MB 原生 Rust 的 AI 编程 CLI 统一客户端",
+   "summary": "基于 Rust 与 Tauri 2 的轻量客户端，把本机已登录的 Claude Code、Codex、Cursor、Gemini CLI 等二十余种 AI 编程工具统一到一个界面。",
+   "content": "主程序约 14MB，不打包 Electron 也不带 Node 运行时，靠系统原生 WebView 渲染——这本身就是个值得学的技术选型案例。功能上它扫描你本机已安装并登录的各类 AI 编程 CLI，在一个窗口里切换调用，省去开一堆终端。对同时用多个免费额度工具的学生比较实用：哪个额度用完就切下一个。安装走 GitHub Release 下载对应平台包即可。注意它只是前端壳，实际调用仍走你本机已配置的 CLI 和密钥，所以安全性取决于你原本的配置。想学 Tauri 的同学也可以直接读它的源码，是个体量适中的实战样本。",
+   "source": "开源中国",
+   "date": "2026-12-01",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Rust",
+    "Tauri"
+   ],
+   "diff": 1,
+   "scene": "练手/课设",
+   "value": "**一个轻量壳把多个 AI 编程工具收进一个窗口，同时是 Tauri 的现成教材。**",
+   "courses": "《移动应用开发》《桌面应用开发》——Tauri 架构案例参考",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 54,
+   "brief": [
+    "14MB 体积，Tauri 2 + 系统 WebView，无 Electron",
+    "统一调度本机已登录的二十余种 AI 编程 CLI",
+    "源码可作为 Tauri 桌面开发的学习样本"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/503963"
+  },
+  {
+   "id": "a1357",
+   "title": "给 1088 个工具页批量注入 FAQ 与结构化数据：一次幂等的 SEO 工程",
+   "summary": "站点上千个内容单薄的工具页，通过批量生成 FAQ 区块与 JSON-LD 结构化数据提升可索引语义，关键是整个流程可重复执行不产生脏数据。",
+   "content": "这个案例的技术点不在 SEO 本身，而在「幂等批处理」：1088 个页面要注入内容，跑第二遍不能重复插入、不能覆盖人工修改。做法是给每个页面算内容指纹，已注入且未变更的跳过，变更过的走更新分支，并记录批次日志便于回滚。对软件工程专业的同学，这是把课堂上的幂等性、可重入概念落到真实脚本里的好例子——用 Python 或 Node 写个脚本，读页面、判断状态、写入、记录，四步走。工业软件实验班的同学也可以类比：批量改配置、批量刷固件参数，本质是同一套幂等设计。",
+   "source": "掘金",
+   "date": "2026-12-02",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**用一个真实批处理案例，把「幂等」从课本概念变成能写出来的代码。**",
+   "courses": "《软件工程》《Web 开发》——批处理脚本与数据一致性练习",
+   "tags": [
+    "通用开发",
+    "前端开发"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "核心是幂等：重复执行不产生重复数据",
+    "用内容指纹判断跳过还是更新",
+    "批次日志是回滚的前提"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7714298092368314377"
+  },
+  {
+   "id": "a1358",
+   "title": "Tiny Context：给 Coding Agent 做带体积约束的轻量项目记忆",
+   "summary": "对比 Obsidian、Spec 框架与 IDE 规则后，作者实现了一套 L0–L3 分层、带大小上限的轻量读写方案，用来记录选型理由与设计边界。",
+   "content": "代码只记录「现在是什么样」，不记录「为什么这样」。作者把项目记忆分成 L0–L3 四层：L0 是当前任务的一句话目标，L1 是关键决策与理由，L2 是模块边界与接口约定，L3 是历史归档，每层都有字数上限，超了就往下一层压。这样 agent 每次只需读最上面两层就能接上上下文，不会把整个仓库塞进 prompt。实现上就是几个 Markdown 文件加一个读写脚本。对做课程设计或团队项目的同学，这套方法能解决「换个人接手就看不懂」的老问题，也顺便训练你把设计决策写清楚的能力。",
+   "source": "掘金",
+   "date": "2026-12-02",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**用分层加限额的方式管理项目上下文，人和 agent 都受益。**",
+   "courses": "《软件工程》——需求与设计文档的轻量化实践",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 44,
+   "brief": [
+    "L0–L3 分层记忆，每层设体积上限防止膨胀",
+    "只记录决策理由与边界，不重复代码本身",
+    "实现成本低，几个 Markdown 文件即可"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7714259524266115087"
+  },
   {
    "id": "a1344",
    "title": "纯 TypeScript 把 3D STL 网格切成 AutoCAD R12 DXF 闭合多段线",
@@ -24,7 +322,7 @@
     "工业软件",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "STL 三角网格按高度求交 → 截面环 → 闭合多段线，是 CAM 切片的核心算法",
@@ -3790,326 +4088,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/lVQK4fTxIJYZL2sZee2O?utm_source=rss&utm_medium=article",
    "cover": "img/a1241.webp"
-  },
-  {
-   "id": "a1242",
-   "title": "Sashay：受 WebOS Enyo 启发的 React 滑动面板 UI 库",
-   "summary": "一个开源的 React 组件库，用滑动面板（sliding panes）组织多屏导航，适合移动端与多任务界面。",
-   "content": "移动端多屏导航一直是前端里比较烦的部分：路由、手势、返回栈、动画状态要自己拼。Sashay 把 WebOS Enyo 那套「卡片堆叠 + 滑动切换」的交互抽象成 React 组件，你只需要声明面板层级，滑动与返回栈由库处理。对前端方向的同学，这是练手组件设计与手势交互的好素材：读它的源码能学到如何用 React 状态管理维护导航栈、如何处理触摸事件与动画冲突。课设做移动端 H5 或小程序替代方案时可以直接用，也适合作为简历里的开源贡献对象。",
-   "source": "Hacker News",
-   "date": "2026-11-25",
-   "cat": "tool",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**想练手势交互与组件抽象，读一个导航库的源码比写十个 Todo 有用。**",
-   "courses": "《Web 前端开发》——作为移动端导航组件的实践案例",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 48,
-   "brief": [
-    "声明式面板层级，库负责滑动与返回栈",
-    "适合移动端多屏导航与手势交互",
-    "源码可学习 React 导航状态管理"
-   ],
-   "buzz": [],
-   "link": "https://vcarl.com/sashay/",
-   "cover": "img/a1242.webp"
-  },
-  {
-   "id": "a1234",
-   "title": "AI Agent 11分钟自主挖出0-day：Cairn开源渗透框架实战复盘",
-   "summary": "Amazon威胁情报团队发现一台无认证服务器上跑着开源AI渗透测试Agent Cairn，仅凭一句「拿Shell」的指令，11分钟内自主完成侦察、利用链构造并挖出0-day。",
-   "content": "这件事对信息安全与管理专业的同学价值在于：它把「渗透测试流程」拆成了可被Agent复现的工程链路——信息收集、指纹识别、漏洞假设、PoC验证。你可以把Cairn当作一个可读源码的靶场工具，在授权的实验环境里跑一遍，对照日志看它每一步调用了什么工具、怎么决策。重点不是「AI会不会取代安全岗」，而是你要能审计Agent的行为边界：它会不会越权、日志是否可追溯、误报如何判定。这些正是《渗透测试》《网络攻防》课程里最该练的判断力。",
-   "source": "掘金",
-   "date": "2026-11-24",
-   "cat": "tool",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "AI Agent"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**把AI渗透Agent当靶场工具读源码，练的是安全审计与边界判断，不是脚本小子操作。**",
-   "courses": "对应《渗透测试》《网络攻防》，可作为综合实验的自动化侦察环节案例。",
-   "tags": [
-    "信息安全",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 88,
-   "brief": [
-    "Cairn是开源AI渗透Agent，可本地部署研究",
-    "11分钟完成从侦察到0-day验证的完整链路",
-    "重点学习Agent的决策日志与权限边界审计",
-    "仅在授权靶场环境使用，勿碰公网资产"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7711645731828924456"
-  },
-  {
-   "id": "a1235",
-   "title": "LibreCAD：6.6k星C++跨平台2D CAD，读DXF/DWG写PDF/SVG",
-   "summary": "LibreCAD是成熟的开源跨平台2D CAD程序，支持DXF/DWG读写与PDF/SVG导出，涵盖点线圆椭圆抛物线双曲线样条等几何图元，GUI高度可定制。",
-   "content": "工业软件实验班的同学注意：这是一个可以直接拿来读源码的CAD内核级项目。它用C++实现几何图元（直线、圆、样条、圆锥曲线）的建模与DXF序列化，正好对应《计算机图形学》《CAD技术基础》里的图元表示与文件格式章节。建议路径：先编译跑通，再用它导出一个DXF，自己写脚本解析实体段，理解组码结构；进阶可以尝试给某个图元加一种编辑操作并提PR。这类贡献在工业软件方向求职时比刷题更有说服力。",
-   "source": "GitHub",
-   "date": "2026-11-24",
-   "cat": "tool",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "C++",
-    "Qt"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**想进工业软件方向，读一个真实CAD项目的图元与文件格式实现，比背八股有用得多。**",
-   "courses": "对应《计算机图形学》《CAD技术基础》，用DXF解析做课程设计的数据层。",
-   "tags": [
-    "工业软件",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "C++跨平台2D CAD，支持DXF/DWG读写",
-    "覆盖圆锥曲线、样条等完整几何图元",
-    "可对照学习DXF组码与图形学图元表示",
-    "适合作为工业软件方向的开源贡献起点"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "LibreCAD/LibreCAD",
-   "link": "https://github.com/LibreCAD/LibreCAD",
-   "cover": "img/a1235.webp"
-  },
-  {
-   "id": "a1236",
-   "title": "OpenBot：13k星开源自托管AI Bot框架，任意Agent/模型/工具可插拔",
-   "summary": "CopilotKit出品的OpenBot是闭源AI Bot的开源自托管替代方案，TypeScript实现，生产可用，支持接入任意Agent、任意模型与任意工具。",
-   "content": "前端和Java全栈都能用得上。它的核心价值是「自托管+可插拔」：你不用被某家云厂商锁死，可以把Agent接到自己的后端服务上。对软件工程同学来说，这是一个很好的全栈练手底座——前端用React接它的对话组件，后端写一个工具函数注册进去，就能跑通「模型调用→工具执行→结果回填」的完整链路。建议做一个校园场景的小Bot（比如课表查询、实验室设备预约），把工具调用和权限校验写清楚，这比做一个纯聊天Demo更能体现工程能力。",
-   "source": "GitHub",
-   "date": "2026-11-24",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "TypeScript",
-    "React"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**用OpenBot搭一个带真实工具调用的校园Bot，是全栈能力最直观的证明。**",
-   "courses": "对应《Web前端开发》《软件工程》，可作为课程设计的前后端联调项目。",
-   "tags": [
-    "前端开发",
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "TypeScript实现，可自托管，避免厂商锁定",
-    "支持任意Agent、模型、工具插拔",
-    "适合做「模型+工具调用」的全栈练手项目",
-    "注意自托管部署的鉴权与密钥管理"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "CopilotKit/OpenBot",
-   "link": "https://github.com/CopilotKit/OpenBot",
-   "cover": "img/a1236.webp"
-  },
-  {
-   "id": "a1237",
-   "title": "OceanBase发布AI数据平台OceanLake：多模态数据栈的工程取舍",
-   "summary": "OceanBase发布AI数据平台OceanLake，CEO杨冰称押注多模态「就像当年赌分布式一样」，面向AI应用的数据存储与检索场景。",
-   "content": "这条对软件工程同学的意义在「数据层选型」而非发布会本身。做AI应用时，向量检索、结构化查询、多模态存储往往要拼好几套系统，OceanLake这类产品试图把它们收敛到一个平台。你不需要现在就用它，但要知道这类技术栈的存在：在《数据库原理》里学的关系模型之外，向量索引、混合检索是当前应用开发的常见需求。建议动手对比一次：用PostgreSQL+pgvector和这类平台各搭一个小检索Demo，记录写入延迟与召回效果，形成自己的选型笔记。",
-   "source": "InfoQ中文",
-   "date": "2026-11-24",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "数据库"
-   ],
-   "diff": 2,
-   "scene": "求职准备",
-   "value": "**关注AI应用的数据层选型，比追发布会更能提升你的架构判断力。**",
-   "courses": "对应《数据库原理》，可延伸做向量检索的课程实验。",
-   "tags": [
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "AI应用的数据层正在从单一关系库走向多模态融合",
-    "向量检索+结构化查询是常见组合需求",
-    "建议自己做一次pgvector与平台方案的对比实验",
-    "选型结论写进笔记，面试时是加分素材"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/qEXNRNufkiFkiUEU9aae?utm_source=rss&utm_medium=article",
-   "cover": "img/a1237.webp"
-  },
-  {
-   "id": "a1228",
-   "title": "用 AI 从零搭一套 AIOps 运维平台：工具接入、Agent 编排与任务审计",
-   "summary": "掘金长文复盘如何用 AI 辅助开发通用 AIOps 平台，覆盖工具接入、Agent 编排、监控问答、交付血缘与任务审计全链路。",
-   "content": "这篇文章的价值不在「AI 写代码」，而在它给了一个完整的工程闭环示范：怎么把外部工具注册进平台、怎么编排 Agent 的执行顺序、怎么记录每次任务的输入输出以便审计。对软件工程和信息安全专业都直接对口——运维平台天然涉及权限、日志和可追溯性。建议你带着问题读：Agent 调用工具时的鉴权怎么做？任务审计表怎么设计？然后拿课设的「简易监控系统」当靶子，把它的编排思路抄一遍，比空看十篇 AI 科普有用。",
-   "source": "掘金",
-   "date": "2026-11-24",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Agent",
-    "AIOps"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**给你一套可直接照搬的「Agent 编排 + 任务审计」工程范式，课设和面试都能讲。**",
-   "courses": "《软件工程》《系统运维》课程设计：把编排与审计模块作为架构文档的一部分。",
-   "tags": [
-    "通用开发",
-    "信息安全",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "完整 AIOps 平台开发链路：工具接入→Agent 编排→监控问答→任务审计",
-    "可迁移到课设：把编排与审计设计套进自己的监控/管理系统",
-    "涉及权限与日志，信息安全方向可延伸做审计与越权分析"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7711658839486726163"
-  },
-  {
-   "id": "a1229",
-   "title": "Docker 瘦身、手写 MCP Server、异步并发：12 个高频问题一次答完",
-   "summary": "针对 Docker 镜像瘦身、从零手写 MCP Server、Python 异步并发三类问题集中答疑，都是实操中真会卡住的点。",
-   "content": "MCP 是现在 Agent 接工具的事实标准，能手写一个 Server 意味着你知道协议层怎么握手、工具描述怎么暴露——这在简历上比「会用某某 AI 插件」值钱得多。Docker 瘦身部分对应多阶段构建、基础镜像选择、层缓存，是部署课设和实习面试的常考点。异步并发那节适合补 asyncio 的坑。建议按「先跑通最小 MCP Server，再做镜像瘦身」的顺序动手，两小时能出成果。",
-   "source": "掘金",
-   "date": "2026-11-24",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Docker",
-    "MCP"
-   ],
-   "diff": 2,
-   "scene": "练手/求职准备",
-   "value": "**手写 MCP Server + Docker 瘦身，是当前实习面试最能加分的两项动手能力。**",
-   "courses": "《云计算与容器技术》《Python 程序设计》：把 MCP Server 作为课程大作业。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "手写 MCP Server：理解 Agent 工具调用的协议层",
-    "Docker 多阶段构建与镜像瘦身，部署必备",
-    "Python 异步并发的常见错误与写法"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7711645731828498472"
-  },
-  {
-   "id": "a1230",
-   "title": "AI 编码 Agent 正在替母公司干活：审计并沙箱化 Agent 的网络出口",
-   "summary": "一篇登上 Hacker News 热榜的分析指出，跑在本地的编码 Agent 会向外发起你不知情的网络请求，文章给出审计与沙箱隔离的做法。",
-   "content": "这条对信息安全专业是硬需求：你在本地跑的编码 Agent 拥有你的代码、环境变量甚至 SSH 凭据，而它的出网流量默认不受控。文章的核心方法是抓取 Agent 进程的出网连接、建立白名单，再用容器或网络命名空间做出口沙箱。对应《网络安全》《系统安全》里的最小权限与流量分析。动手建议：用 tcpdump 或 eBPF 观察一次 Agent 会话的出网目标，写一份自己的出口白名单策略，这就是一份能写进简历的安全实践报告。",
-   "source": "DEV Community",
-   "date": "2026-11-24",
-   "cat": "tut",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "eBPF",
-    "Docker"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**教你给 AI 编码 Agent 做网络出口审计与沙箱，是信息安全方向少见的实操选题。**",
-   "courses": "《网络安全技术》《系统安全》：作为流量分析与最小权限的实践案例。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "编码 Agent 默认拥有你的代码与凭据，出网行为需审计",
-    "方法：抓取出网连接→建白名单→容器/网络命名空间隔离",
-    "可直接做成安全课程实践报告"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Your AI Coding Agent Isn't Working for You: Auditing and Sandboxing Agent Network Egress",
-   "link": "https://dev.to/eme_gug_0821b41b948be6516/your-ai-coding-agent-isnt-working-for-you-auditing-and-sandboxing-agent-network-egress-54o5",
-   "cover": "img/a1230.webp"
-  },
-  {
-   "id": "a1231",
-   "title": "写了十几年代码的人，现在在用哪些 Agent IDE",
-   "summary": "一位资深开发者对比自己实际在用的 Agent IDE，并解释为什么仍坚持「必须看得见代码」。",
-   "content": "这篇不是工具榜单，而是一个有经验的人怎么在「AI 代写」和「自己掌控代码」之间划界。对刚入门的你，最该吸收的是他的使用姿势：让 Agent 做样板代码、测试用例、重构建议，核心逻辑自己写并逐行 review。文章也顺带对比了几类 Agent IDE 的交互差异。建议你读完挑一个装上手，用同一道算法题分别在「纯手写」和「Agent 辅助」下各做一遍，体会差异，这比纠结用哪个工具重要。",
-   "source": "掘金",
-   "date": "2026-11-24",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Agent IDE"
-   ],
-   "diff": 1,
-   "scene": "练手/求职准备",
-   "value": "**帮你建立「哪些代码交给 AI、哪些必须自己写」的判断标准。**",
-   "courses": "《程序设计基础》：用 Agent 辅助做课后题时练习代码审查。",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "资深开发者的 Agent IDE 实际使用姿势与取舍",
-    "核心逻辑自己写、样板与测试交给 Agent",
-    "建议做一次「手写 vs Agent 辅助」的对照实验"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7711654439551860762",
-   "cover": "img/a1231.webp"
   }
  ],
  "jobs": [
