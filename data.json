@@ -1,6 +1,207 @@
 {
- "updatedAt": "2026-12-02 07:38",
+ "updatedAt": "2026-12-02 19:19",
  "news": [
+  {
+   "id": "a1359",
+   "title": "英伟达开源旗舰模型更新，主攻 Coding 与 Agent",
+   "summary": "英伟达更新旗舰开源模型，重点强化代码生成与 Agent 能力，对写代码、做智能体项目有直接参考价值。",
+   "content": "英伟达在 GTC 上更新了自家旗舰开源模型，方向明确押在 Coding 和 Agent 两条线上。对软件工程学生来说，这意味着两件事：一是本地可部署的代码补全/生成模型又多了一个可选项，做课设时可以拿它接进 VS Code 或 JetBrains 插件链；二是 Agent 能力增强后，写「工具调用 + 多步任务编排」的 demo 门槛更低。建议做法：拉下模型权重跑一次推理，对比你常用的 Copilot 类工具在同一个算法题上的表现，把差异写进实验报告，比空谈「AI 辅助编程」有说服力。",
+   "source": "量子位",
+   "date": "2026-12-02",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "LLM",
+    "Agent"
+   ],
+   "value": "**给你一个可本地部署的编码 Agent 底座，课设和简历项目都能直接用。**",
+   "courses": "《人工智能导论》《软件工程》课程项目中的 AI 辅助开发环节",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "旗舰开源模型更新，主打代码生成与 Agent 编排",
+    "可本地部署，适合接进 IDE 插件或自建 Agent demo",
+    "建议做同题对比实验，量化 AI 编码工具差异"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/514331.html",
+   "cover": "img/a1359.webp"
+  },
+  {
+   "id": "a1360",
+   "title": "Spring AI Typesense 过滤器爆 CVE-2026-59369：用户元数据可越权注入过滤条件",
+   "summary": "Spring AI 的 Typesense 过滤器转换器存在注入漏洞，用户可控的元数据值能突破子句边界，追加额外过滤条件。",
+   "content": "这个漏洞对信息安全与管理专业很典型：应用把用户输入的 metadata 拼进 Typesense 的过滤表达式，转换器没做好转义，攻击者就能闭合原条件、追加自己的过滤子句，实现越权检索。复现思路：本地起一个 Spring AI + Typesense 的最小服务，构造含引号/逻辑运算符的元数据值，观察最终生成的 filter 字符串。修复要点是白名单字段名、对值做严格转义、拒绝拼接式构造。这类「表达式注入」和 SQL 注入同源，正好拿来练代码审计和 SAST 规则编写。",
+   "source": "DEV Community",
+   "date": "2026-12-02",
+   "cat": "industry",
+   "tracks": [
+    "Java",
+    "信息安全"
+   ],
+   "stack": [
+    "Spring AI",
+    "Typesense"
+   ],
+   "value": "**一个能写进安全实验报告的 Java 生态注入漏洞，复现成本低、教学价值高。**",
+   "courses": "《Web 安全》《Java Web 开发》中的注入漏洞与输入校验章节",
+   "tags": [
+    "信息安全",
+    "Java全栈",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "Spring AI Typesense 过滤器转换器存在注入类漏洞",
+    "用户可控元数据可越界追加过滤条件，导致越权查询",
+    "复现与修复可练代码审计、输入校验、SAST 规则"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Typesense body matches locate the service edge, not the Spring AI tenant filter",
+   "link": "https://dev.to/sorrelthorncroft/typesense-body-matches-locate-the-service-edge-not-the-spring-ai-tenant-filter-34pn",
+   "cover": "img/a1360.webp"
+  },
+  {
+   "id": "a1361",
+   "title": "OpenMono 开源等宽字体：90 种样式、55 个代码连字，专为编程 Agent 打造",
+   "summary": "Anomaly 为自家编程 Agent OpenCode 定制开源等宽字体 OpenMono，基于 Iosevka，SIL OFL 1.1 协议免费商用。",
+   "content": "OpenMono 基于 Iosevka 构建，提供 9 个字重、5 种宽度、90 种样式和 55 个代码连字，用自家字体编辑器 Punch 生成，SIL OFL 1.1 可免费商用。对学生最实际的两点：一是终端和编辑器里 `=>`、`!==`、`->` 这类连字能显著降低长时间读代码的疲劳，写课设调 bug 时体验提升明显；二是 OFL 协议允许你把它打包进自己的开源项目甚至课程作业的 UI 里，不用担心授权。安装就是下载 ttf 后在 VS Code 的 `editor.fontFamily` 里填字体名并开启 `fontLigatures`，五分钟搞定。",
+   "source": "开源中国",
+   "date": "2026-12-02",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**五分钟换一套更适合读代码的字体，顺带解决开源项目里的字体授权问题。**",
+   "courses": "《程序设计基础》等需要长时间读代码的课程环境配置",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "基于 Iosevka，9 字重 5 宽度 90 样式 55 连字",
+    "SIL OFL 1.1 协议，可免费商用、可打包进项目",
+    "VS Code 改 fontFamily + 开 fontLigatures 即可用"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504002"
+  },
+  {
+   "id": "a1362",
+   "title": "React 项目接 Google Translate 后购物车报错：一次真实的多语言踩坑复盘",
+   "summary": "作者在结账流程测试中发现接入 Google Translate 后购物车误报「为空」和「出错了」，问题集中在移动端。",
+   "content": "这篇复盘的价值不在结论，而在排查路径：页面接入 Google Translate 的 DOM 改写后，React 的虚拟 DOM 与真实 DOM 出现不一致，导致状态判断读到被翻译插件替换过的文本节点，于是「购物车为空」这类误报出现，且集中在手机端。对前端同学的可操作建议：一是不要在渲染逻辑里依赖 DOM 文本内容做业务判断，状态只从数据层取；二是给会被外部脚本改写的容器加 `translate=\"no\"` 或 `notranslate` class；三是把这类问题写进你的国际化测试用例。做课设时如果用了 i18n 方案，这段可以直接当避坑清单。",
+   "source": "DEV Community",
+   "date": "2026-12-02",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "React"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**国际化项目必踩的 DOM 改写坑，提前知道能省一整晚 debug。**",
+   "courses": "《Web 前端开发》中的 DOM 操作与状态管理章节",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "Google Translate 改写 DOM 导致 React 状态与视图不一致",
+    "业务判断不要依赖 DOM 文本，只从数据层取状态",
+    "关键容器加 notranslate，纳入国际化测试用例"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "React + Google Translate",
+   "link": "https://dev.to/shivanshshekhar11/react-google-translate-2p7h",
+   "cover": "img/a1362.webp"
+  },
+  {
+   "id": "a1363",
+   "title": "飞轮科技发布数据分析 Agent Cappy：自然语言查询数仓，准确率宣称 90%+",
+   "summary": "Cappy 基于 Apache Doris/SelectDB 数仓，用自然语言沉淀业务规则，提供 Web、IM、MCP 多入口的对话式分析与报表生成。",
+   "content": "Cappy 的定位是「企业数据分析 Agent」，底层跑在 Apache Doris 和 SelectDB 上，卖点是用自然语言沉淀和复用业务规则，官方称准确率 90% 以上，并支持 MCP 入口——这点对开发同学最有价值：MCP 意味着它可以被别的 Agent 当工具调用。工业软件实验班的同学可以这样用：拿一个课程里的生产/质检数据集灌进 Doris，用 Cappy 做对话式查询，再对比你自己手写 SQL 的结果，评估 NL2SQL 在真实脏数据上的边界。这比单纯调 API 更能写出有内容的实验报告。",
+   "source": "开源中国",
+   "date": "2026-12-02",
+   "cat": "industry",
+   "tracks": [
+    "工业软件",
+    "通用开发"
+   ],
+   "stack": [
+    "Apache Doris",
+    "MCP"
+   ],
+   "value": "**给你一个能接 MCP 的 NL2SQL 靶子，用来做数据分析类课设的对比实验。**",
+   "courses": "《数据库原理》《数据仓库》中的 SQL 查询与数据分析实践",
+   "tags": [
+    "工业软件",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "基于 Doris/SelectDB 的对话式数据分析 Agent",
+    "支持 MCP 入口，可被其他 Agent 当工具调用",
+    "适合用课程数据集做 NL2SQL 准确率对比实验"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/503998"
+  },
+  {
+   "id": "a1364",
+   "title": "量子位：云计算的客户正在从人变成 Agent",
+   "summary": "文章讨论云服务的消费主体从人类开发者转向 AI Agent，接口设计、计费与权限模型随之变化。",
+   "content": "核心判断是：未来调用云 API 的主力不再是写代码的人，而是替你干活的 Agent。这对软件工程学生的直接影响在接口设计层面——你写的服务要能被 Agent 读懂和调用，意味着要有结构化的工具描述（如 MCP/OpenAPI schema）、幂等语义、细粒度权限和可审计日志。做课设时不妨换个思路：把你写的后端接口同时导出一份 OpenAPI 描述，让一个 Agent 去调用完成一条完整业务流程，这就是一个能讲清楚的「面向 Agent 的服务设计」项目。",
+   "source": "InfoQ中文",
+   "date": "2026-12-02",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "OpenAPI",
+    "MCP"
+   ],
+   "value": "**提醒你把接口设计成 Agent 能用的样子，这是下一轮后端岗位的隐性要求。**",
+   "courses": "《软件工程》中的接口设计与系统架构章节",
+   "tags": [
+    "通用开发",
+    "行业动态",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 44,
+   "brief": [
+    "云服务消费主体从人类转向 Agent",
+    "接口需具备结构化描述、幂等、细粒度权限与审计",
+    "课设可做「让 Agent 调用你的 OpenAPI」完整链路"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/mvJSvvFuH4gGI9h3AZCh?utm_source=rss&utm_medium=article",
+   "cover": "img/a1364.webp"
+  },
   {
    "id": "a1350",
    "title": "Spring Boot 4 + Spring AI 2.0 迁移实战：先算清版本债再动手",
@@ -26,7 +227,7 @@
     "AI工具",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "先跑依赖树盘点传递依赖，别直接改版本号",
@@ -3882,212 +4083,6 @@
    ],
    "buzz": [],
    "link": "https://www.oschina.net/news/503805"
-  },
-  {
-   "id": "a1247",
-   "title": "给 Claude Code / Codex 写两个开源 Agent Skill：金融看板与另一实用技能",
-   "summary": "作者开源了两个可直接复用的 Agent Skill，其中「金融看板」能生成移动优先的银行类 App 界面，含余额卡、交易流水、转账 PIN 等模块。",
-   "content": "Agent Skill 正在成为 AI 编程工具的能力扩展标准，Claude Code、Codex、Copilot 都支持。作者开源的两个 skill 里，「Fintech dashboard」最具体：一句话生成移动优先的银行 App 界面，包含余额卡、交易列表与回执、带 PIN 的转账、绑卡、只买不卖的股票、分级实名认证等模块。对前端方向的同学，这是练「用 AI 生成可运行 UI 再人工改造」流程的好素材；对软件工程同学，可以照着它的结构写自己的 skill——把团队常用的脚手架、代码规范、接口模板封装成 skill，是简历上很实在的一笔。",
-   "source": "DEV Community",
-   "date": "2026-11-25",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "Claude Code"
-   ],
-   "diff": 1,
-   "scene": "课设/简历加分",
-   "value": "**学会写 Agent Skill，等于把自己的开发经验产品化**",
-   "courses": "《Web 前端开发》课设中用于快速生成界面原型",
-   "tags": [
-    "前端开发",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "Agent Skill 是 Claude Code/Codex/Copilot 的通用扩展方式",
-    "金融看板 skill 覆盖余额、流水、转账 PIN、绑卡等模块",
-    "可仿照结构把团队脚手架封装成自己的 skill"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "I built two open agent skills for Claude Code",
-   "link": "https://dev.to/jeffdrizzy/i-built-two-open-agent-skills-for-claude-code-2mp5",
-   "cover": "img/a1247.webp"
-  },
-  {
-   "id": "a1248",
-   "title": "小豆邀请码拆解 24 个场景：24 篇免费教程，先看清它能干什么",
-   "summary": "字节豆包推出个人智能体「小豆」邀请制公测，作者拆了 24 个真实使用场景写成免费教程，并直言「不会给你带客户」。",
-   "content": "11 月 24 日字节放出豆包旗下首款个人智能体「小豆」，邀请制公测，朋友圈立刻出现「普通人靠它月入十万」的标题。作者的态度值得学：先泼冷水——它不会凭空给你带客户；再拆 24 个具体场景写成教程，覆盖信息整理、日程、写作、检索等日常任务。对信息工程学院的同学，这篇的用法不是追热点，而是观察一个 Personal Agent 产品的任务拆解方式：它怎么定义工具、怎么处理确认步骤、失败时怎么兜底。做课设里的智能助手模块时，这 24 个场景可以直接当需求清单来对照。",
-   "source": "掘金",
-   "date": "2026-11-25",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**别信「月入十万」，把 24 个场景当需求清单看才有用**",
-   "courses": "《软件工程》需求分析课设的场景参考",
-   "tags": [
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "小豆为豆包旗下个人智能体，邀请制公测",
-    "作者拆 24 个真实场景写成免费教程",
-    "可当智能助手类课设的需求清单参考"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7711950881197277218"
-  },
-  {
-   "id": "a1238",
-   "title": "用 MCP 让 Claude Code 直接读你的本地笔记：给 AI 编码助手接上私有上下文",
-   "summary": "作者用 MCP（Model Context Protocol）把日常零散笔记接入 Claude Code，省去手动粘贴日志、文档片段的麻烦。",
-   "content": "平时写代码遇到报错、翻文档、review PR 时的灵感，散在笔记里就是最好的上下文，但每次手动粘贴太慢。这篇教程用 MCP 给 Claude Code 挂一个本地笔记服务：定义工具（如 search_notes、read_note），让模型按需检索而不是全量塞进 prompt。对软件工程学生来说，这是理解「AI 编码助手如何被扩展」的最短路径——MCP 本质是标准化的工具调用协议，你写一个 server 就等于给自己的 AI 加了一个能力。课设里做代码助手、毕设做 RAG 都能直接复用这套思路。",
-   "source": "DEV Community",
-   "date": "2026-11-25",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "MCP",
-    "Claude Code"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**花两小时跑通 MCP，你就掌握了给任何 AI 助手加工具的标准姿势。**",
-   "courses": "《软件工程》《人工智能导论》——可作为课程项目中的 AI 工具链模块",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "MCP 是标准化的模型-工具协议，写一个 server 即可扩展 Claude Code 能力",
-    "用按需检索代替全量注入，控制 token 成本",
-    "可迁移到自己的 RAG/代码助手项目"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/mohakbajaj/let-claude-code-read-your-notes-with-mcp-333f",
-   "cover": "img/a1238.webp"
-  },
-  {
-   "id": "a1239",
-   "title": "一个 Claude Agent 跑一次要多少钱？完整算账示例",
-   "summary": "文章把假设的客服 Agent 拆成 4 次调用、约 2.1 万输入 token 与 820 输出 token，逐项算出单次运行成本。",
-   "content": "很多人只会背「每百万 token 多少钱」，却算不出一个真实 Agent 跑一次要花多少。这篇用客服工单 Agent 做样例：4 次模型调用、约 21000 输入 + 820 输出 token，把系统提示、工具返回、历史上下文分别计入，最后给出单次成本与日调用量下的月账单。对学生最实用的点在于：它教你把 Agent 当成一个可估算成本的工程系统，而不是黑盒。做课设或毕设时，先算清 token 预算再决定上下文长度、是否做缓存、要不要用小模型分流，能避免 demo 跑通、上线就烧钱。",
-   "source": "DEV Community",
-   "date": "2026-11-25",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Claude API"
-   ],
-   "diff": 1,
-   "scene": "课设/求职准备",
-   "value": "**会算 Agent 的 token 账，是 AI 应用岗面试里最容易被问倒的一题。**",
-   "courses": "《软件工程》《云计算》——成本估算可写进项目设计文档",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "Agent 成本 = 调用次数 ×（输入 token + 输出 token）单价",
-    "系统提示与工具返回往往占输入大头",
-    "先做 token 预算，再决定上下文策略与模型选型"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/unmeshed/how-much-does-a-claude-ai-agent-cost-to-run-a-worked-example-hk8",
-   "cover": "img/a1239.webp"
-  },
-  {
-   "id": "a1240",
-   "title": "酷瓜云课堂 v2.0.2 发布：修 nginx/php 漏洞，顺手看一个 PHP 项目的安全维护流程",
-   "summary": "开源网校系统更新镜像至 nginx 1.31.9、php-fpm 8.4.28，修补近期漏洞并优化权限检查与配置读取。",
-   "content": "这个更新日志本身就是一份「Web 项目安全维护」的活教材：升级基础镜像修 nginx/php 漏洞、限制设备同时在线（会话与并发控制）、退款确认页补权限检查（越权漏洞的典型修复点）、优化 Setting 与 Error 配置读取（减少每次请求的重复开销）。信息安全与管理专业的同学可以顺着 changelog 反推攻击面：镜像版本对应 CVE、权限检查对应水平/垂直越权、设备在线限制对应会话劫持防护。软件工程同学则能学到一个成熟项目的发布节奏——漏洞修补、依赖升级、性能优化打包进一个小版本。",
-   "source": "开源中国",
-   "date": "2026-11-25",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "nginx",
-    "PHP"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**读一份真实项目的 changelog，比背十条安全原则更能建立攻击面思维。**",
-   "courses": "《Web 安全》《计算机网络》——对照分析镜像升级与越权修复",
-   "tags": [
-    "信息安全",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "镜像版本升级 = 修补已知 CVE，运维必做",
-    "退款页权限检查是越权漏洞的典型修复",
-    "设备在线限制属于会话安全策略"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503787"
-  },
-  {
-   "id": "a1241",
-   "title": "Netflix 用运维数据搭知识图谱做 AI 可观测性",
-   "summary": "Netflix 把分散的运维指标、日志与告警组织成知识图谱，让 AI 能基于实体关系做故障定位与可观测性分析。",
-   "content": "可观测性数据（metrics、logs、traces）本身是割裂的，AI 直接读一堆时序数据很难推理。Netflix 的做法是先建知识图谱：把服务、实例、依赖、告警建成实体与关系，再让模型在图上做检索与推理。对信息工程学院学生，这给出一个清晰的技术路线：图数据库 + 实体建模 + LLM 检索，而不是「把日志全丢给大模型」。信息安全方向也能借用——资产关系图是攻击路径分析的基础。做毕设想碰 AIOps 或安全运营的同学，这个架构值得抄。",
-   "source": "InfoQ中文",
-   "date": "2026-11-25",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "知识图谱",
-    "LLM"
-   ],
-   "diff": 3,
-   "scene": "简历加分",
-   "value": "**「图 + LLM」是 AIOps 与安全分析共同的落地范式，值得进你的毕设选题库。**",
-   "courses": "《数据库原理》《信息安全导论》——图数据建模与资产关系分析",
-   "tags": [
-    "行业动态",
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "先建实体关系图，再让 LLM 在图上检索推理",
-    "可观测性数据需要结构化才能被 AI 有效利用",
-    "同一套图模型可迁移到安全资产与攻击路径分析"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/lVQK4fTxIJYZL2sZee2O?utm_source=rss&utm_medium=article",
-   "cover": "img/a1241.webp"
   }
  ],
  "jobs": [
