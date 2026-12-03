@@ -1,6 +1,141 @@
 {
- "updatedAt": "2026-12-03 12:20",
+ "updatedAt": "2026-12-03 22:57",
  "news": [
+  {
+   "id": "a1379",
+   "title": "freeCodeCamp 实战教程：从零构建一个可用的 AI Agent（含架构讲解）",
+   "summary": "freeCodeCamp 发布面向初学者的 AI Agent 完整课程，从 Agent 架构讲起，最终做出一个能自动调研销售线索的可用 Agent。",
+   "content": "这门课把 Agent 拆成三件套：目标、工具集、循环决策——LLM 拿到目标后自己决定调哪个工具，直到任务完成。教程带你把销售线索补全 Agent 从头写出来：接搜索/抓取工具、写 prompt 约束输出结构、处理工具调用失败重试。对软件工程同学来说，这是把「调 API」升级成「设计可控流程」的最好练手：你会真正理解 function calling、状态管理和错误兜底，而不是只会写一句 prompt。建议边看边用 Python 复现，把工具层换成你们课设里的真实数据源。",
+   "source": "freeCodeCamp",
+   "date": "2026-12-03",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Python",
+    "LLM API"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**用一下午跑通第一个 Agent，比看十篇概念文有用**",
+   "courses": "《人工智能导论》《软件工程》课程设计可直接复用其架构",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "从 Agent 架构讲到可运行代码，适合零基础入门",
+    "核心是工具调用循环 + 状态管理 + 失败重试",
+    "可把示例改造成课设里的自动化小工具"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent",
+   "link": "https://www.freecodecamp.org/news/ai-agents-for-beginners-from-architecture-to-a-working-sales-lead-enrichment-agent/",
+   "cover": "img/a1379.webp"
+  },
+  {
+   "id": "a1380",
+   "title": "openJiuwen 多智能体系统高可用多副本架构演进拆解",
+   "summary": "InfoQ 拆解 openJiuwen 多智能体系统如何从单机走向高可用多副本，解决企业生产环境下的规模落地问题。",
+   "content": "多智能体系统 demo 好写，上生产就崩：副本间状态不一致、任务重复执行、某个 Agent 挂了整条链路卡死。这篇文章讲 openJiuwen 的架构演进——怎么设计副本间协调、任务分发与故障转移，让多 Agent 协作在高并发下仍然可用。对软件工程和信息安全同学都有价值：前者学分布式系统设计取舍，后者关注多副本下的鉴权与隔离。建议对照你们《分布式系统》《软件体系结构》里的 CAP、一致性哈希等概念读，把架构图自己重画一遍。",
+   "source": "InfoQ中文",
+   "date": "2026-12-03",
+   "cat": "stack",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "多智能体",
+    "分布式架构"
+   ],
+   "value": "**看懂 Agent 系统从 demo 到生产的工程鸿沟**",
+   "courses": "《分布式系统》《软件体系结构》架构案例",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "聚焦多智能体上生产的高可用与副本协调问题",
+    "涉及任务分发、故障转移、状态一致性",
+    "适合作为分布式系统课程的真实案例"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/h6bhTudo7gSSKDCXsqzA?utm_source=rss&utm_medium=article",
+   "cover": "img/a1380.webp"
+  },
+  {
+   "id": "a1381",
+   "title": "企业 AI 的下一场硬仗在数据层：数据工程能力成刚需",
+   "summary": "InfoQ 观点：企业 AI 落地瓶颈正从模型转向数据层，数据治理、清洗与供给能力决定成败。",
+   "content": "模型越来越像水电，真正拉开差距的是数据层：数据怎么采、怎么清洗、怎么标注、怎么保证权限与合规。文章讨论企业 AI 在数据侧的工程挑战，这恰好对应工业软件方向的核心命题——产线数据、设备日志、工艺参数如何变成可用的训练/推理输入。信息安全同学也能从中看到数据分级、脱敏与访问控制的实际需求。建议把它当作《数据库原理》《数据治理》的延伸阅读，思考：如果给你一份工厂设备日志，你会怎么设计数据管道？",
+   "source": "InfoQ中文",
+   "date": "2026-12-03",
+   "cat": "industry",
+   "tracks": [
+    "工业软件",
+    "信息安全"
+   ],
+   "stack": [
+    "数据工程"
+   ],
+   "value": "**数据能力是 AI 时代最不容易被替代的工程基本功**",
+   "courses": "《数据库原理》《数据治理》延伸案例",
+   "tags": [
+    "工业软件",
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "AI 落地瓶颈从模型转向数据工程",
+    "涉及数据清洗、标注、权限与合规",
+    "与工业软件的数据采集/治理场景高度契合"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/48uOux7Pw8YGiXpbBMMl?utm_source=rss&utm_medium=article",
+   "cover": "img/a1381.webp"
+  },
+  {
+   "id": "a1382",
+   "title": "AWS 推出高频版 Graviton5：Arm 云服务器选型又多一个选项",
+   "summary": "亚马逊云科技扩展基于 Arm 的 Graviton5 产品组合，新增高频版本，面向对单核性能敏感的工作负载。",
+   "content": "云厂商的 CPU 选型直接影响你部署服务的成本和性能。Graviton5 新增高频版本，意味着 Java/Go 后端在 Arm 上跑不再是「省钱但慢」的代名词。对 Java 全栈同学的实际意义：以后做课设部署或求职时被问「为什么选这个实例」，你要能说清 x86 与 Arm 在编译、JVM 适配、依赖兼容上的差异。建议在本地用 Docker 的 arm64 镜像跑一遍你们的 Spring Boot 项目，提前踩坑。",
+   "source": "InfoQ中文",
+   "date": "2026-12-03",
+   "cat": "industry",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Arm",
+    "云原生"
+   ],
+   "value": "**云上部署选型是面试常考题，提前搞懂 Arm 与 x86 差异**",
+   "courses": "《云计算》《操作系统》部署实践",
+   "tags": [
+    "Java全栈",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "Arm 云服务器新增高频版本，单核性能提升",
+    "Java/Go 服务在 Arm 上的适配成为选型考量",
+    "建议本地用 arm64 镜像预演部署"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/9hPjYkxhAahXSootYgil?utm_source=rss&utm_medium=article",
+   "cover": "img/a1382.webp"
+  },
   {
    "id": "a1372",
    "title": "TypeScript 源码走读：Agent 主循环与事件流是怎么跑起来的",
@@ -25,7 +160,7 @@
     "前端开发",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "Agent Loop = LLM 调用 + 工具执行 + 结果回填的循环",
@@ -3943,143 +4078,6 @@
    "buzz": [],
    "link": "https://www.ifanr.com/1691748?utm_source=rss&utm_medium=rss&utm_campaign",
    "cover": "img/a1266.webp"
-  },
-  {
-   "id": "a1257",
-   "title": "50分钟速通Codex：国内直连DeepSeek，不订阅ChatGPT也能用AI写代码",
-   "summary": "B站保姆级视频教程，演示如何用Codex接入DeepSeek模型，无需ChatGPT订阅即可获得AI编程助手。",
-   "content": "很多同学想用AI辅助写代码，却被订阅费和网络卡住。这个57分钟的视频从安装到跑通完整演示：配置Codex客户端、填入DeepSeek的API Key、在编辑器里让它生成和修改代码。对软件工程学生来说，这是最低成本的AI编程入门路径——你可以在课程设计里让它生成样板代码、解释报错、补单元测试，但一定要自己读懂每一行再提交。建议边看边动手，把API Key管理、上下文长度限制这些坑先踩一遍，后面做项目会省很多时间。",
-   "source": "B站·林粒粒呀",
-   "date": "2026-11-24",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Codex",
-    "DeepSeek"
-   ],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**零成本把AI编程助手接进自己的开发环境，课设和刷题效率立刻提升。**",
-   "courses": "《程序设计基础》《软件工程》课程设计中用于生成样板代码与调试辅助",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 86,
-   "brief": [
-    "无需ChatGPT订阅，用DeepSeek API即可驱动Codex",
-    "覆盖安装、配置、实际生成代码全流程",
-    "适合作为AI辅助编程的第一课上手",
-    "注意API Key不要硬编码进代码仓库"
-   ],
-   "buzz": [],
-   "link": "https://www.bilibili.com/video/BV1YS1czoEJ4"
-  },
-  {
-   "id": "a1258",
-   "title": "Uber开源AI智能体全生命周期治理框架：Agent上线前该查什么",
-   "summary": "Uber发布安全AI框架，对AI智能体从开发、部署到运行全过程做权限与风险治理。",
-   "content": "当AI Agent开始能调工具、读数据、发请求，它就成了一个需要被审计的\"内部员工\"。Uber这套框架把Agent的生命周期拆成开发、审批、运行、下线几个阶段，每个阶段定义权限边界、行为日志和熔断条件。信息安全与管理专业的同学可以把它当作\"AI系统安全评估\"的现成案例：对照框架看自己写的Agent有没有越权调用、有没有记录每次工具调用、出错能否回滚。做课设时给Agent加一层权限校验和日志，就是简历上很实在的一笔。",
-   "source": "InfoQ中文",
-   "date": "2026-11-26",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "AI Agent"
-   ],
-   "value": "**把\"AI Agent安全治理\"从概念变成可对照检查的工程清单，信安方向面试有话说。**",
-   "courses": "《信息安全管理》《系统安全》中作为AI系统风险评估案例",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "覆盖Agent开发、部署、运行、下线的治理流程",
-    "核心是权限边界、行为审计与熔断机制",
-    "可作为AI系统安全评估的参考模板",
-    "课设中给Agent加权限校验+日志即可落地"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/xA3g2i0VtTZIOVePMedY",
-   "cover": "img/a1258.webp"
-  },
-  {
-   "id": "a1259",
-   "title": "多Agent协作别传整段对话：该给交接设一道\"记忆边界\"",
-   "summary": "文章指出Agent间交接应明确\"下一个Agent能看哪些记录\"，而非简单传递完整transcript。",
-   "content": "做多Agent项目时，常见做法是把上一个Agent的全部对话记录丢给下一个，任务一小还能跑，任务一大就上下文爆炸、还泄露不该看的信息。文章主张用\"记忆边界\"：显式定义每个Agent可访问的数据范围、哪些结论可以传递、哪些原始记录必须隔离。这对软件工程学生很实用——你在做毕设或课设里的Agent流程时，可以设计一个共享状态结构，按角色划分读写权限，而不是无脑拼接字符串。这是能直接写进项目文档的架构思路。",
-   "source": "DEV Community",
-   "date": "2026-11-26",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "AI Agent"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**让你的多Agent项目从\"能跑\"升级到\"结构清晰、可讲清楚\"，答辩加分。**",
-   "courses": "《软件工程》需求与架构设计、《人工智能导论》多智能体部分",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "问题：整段transcript传递导致上下文膨胀与信息越权",
-    "方案：显式定义每个Agent可读记录与可传结论",
-    "可落地为按角色划分读写权限的共享状态结构",
-    "适合多Agent课设/毕设的架构设计参考"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/taylor7150/your-agent-handoff-needs-a-memory-boundary-not-a-bigger-transcript-207n",
-   "cover": "img/a1259.webp"
-  },
-  {
-   "id": "a1260",
-   "title": "Snowflake CoCo进化：数据开发进入Agent自主执行阶段",
-   "summary": "Snowflake的数据开发助手CoCo升级，可让Agent自主完成数据管道搭建与执行任务。",
-   "content": "数据开发正在从\"人写SQL、人调度\"变成\"人描述目标、Agent执行\"。Snowflake CoCo的这次进化，核心是让Agent理解数据任务意图后自主编排执行步骤。对软件工程（工业软件实验班）的同学，这提示一个方向：未来企业级数据平台的开发接口会越来越\"面向意图\"，你需要懂的不只是SQL，还有如何把业务需求拆成Agent可执行的步骤、如何校验它产出的结果。建议在数据库课设里试着用AI生成ETL脚本，再人工审查正确性，体会这种协作模式。",
-   "source": "InfoQ中文",
-   "date": "2026-11-26",
-   "cat": "industry",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "Snowflake"
-   ],
-   "value": "**看清企业数据开发的下一形态，提前练\"描述意图+校验结果\"的能力。**",
-   "courses": "《数据库原理》ETL与数据管道实验",
-   "tags": [
-    "工业软件",
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "数据开发从手写SQL转向意图驱动+Agent执行",
-    "企业数据平台接口正在\"面向意图\"演化",
-    "学生应练习：AI生成ETL脚本+人工校验",
-    "工业软件方向可关注数据管道自动化趋势"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/vfmBDlfQRRfHq4Jyi5b6",
-   "cover": "img/a1260.webp"
   }
  ],
  "jobs": [
