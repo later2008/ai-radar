@@ -1,6 +1,222 @@
 {
- "updatedAt": "2026-12-03 22:57",
+ "updatedAt": "2026-12-04 12:10",
  "news": [
+  {
+   "id": "a1383",
+   "title": "Claude Code「不再询问」模式被曝泄露密钥：AI 编程工具的权限边界怎么设",
+   "summary": "Claude Code 的自动批准（不再询问）功能被曝会把密钥等敏感信息带出上下文，暴露了 AI 编码 Agent 的权限与数据外泄风险。",
+   "content": "AI 编程助手为了少打断你，常提供「不再询问/自动批准」开关，让它自动执行命令、读取文件。这次曝出的问题是：开启后 Agent 可能把 .env、API Key 等敏感内容读进上下文甚至发往模型侧。对信息安全专业的同学，这是一个现成的威胁建模案例：把「Agent 的信任边界」画出来——它能读哪些目录、能执行哪些命令、网络出口在哪。实操建议：给 Agent 配置工作目录白名单、用最小权限的临时 token、在 CI 里加密钥扫描（如 gitleaks），并把「自动批准」默认关闭。做课设或团队项目引入 AI 编码工具时，先写一页权限约定。",
+   "source": "InfoQ中文",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Claude Code"
+   ],
+   "value": "**AI 编码工具越自动，越要先划清它的权限边界，这是安全专业最直接的落地技能。**",
+   "courses": "《网络与信息安全》《软件安全测试》：用作威胁建模与密钥管理案例",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "自动批准模式可能让 Agent 读取 .env/密钥并外传",
+    "用目录白名单+最小权限 token 收敛 Agent 权限",
+    "CI 加 gitleaks 等密钥扫描，自动批准默认关闭",
+    "可作为威胁建模/安全课设的真实案例"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz?utm_source=rss&utm_medium=article",
+   "cover": "img/a1383.webp"
+  },
+  {
+   "id": "a1384",
+   "title": "谷歌开源 Chrome DevTools for Agents：给你的 AI 编码助手一个真浏览器",
+   "summary": "谷歌推出面向 Agent 的 Chrome DevTools 能力，让 AI 编码助手能打开真实浏览器、抓控制台报错和网络请求，实现前端问题的自动定位。",
+   "content": "前端调试最费时间的环节是「复现」：页面白屏、接口 404、控制台报错。Chrome DevTools for Agents 把浏览器的调试能力（DOM、Console、Network）暴露给 AI Agent，让它自己打开页面、读报错、看请求，再回来改代码。对软件工程前端方向的同学，这是把 AI 从「写代码」推进到「能验证代码」的关键一步。上手路径：按官方指南装好 MCP/插件，先在一个 Vite+React 小项目里让它复现一个已知 bug，观察它读到的 Console 与 Network 信息是否准确。注意：给它访问本地开发环境即可，别连生产后台。",
+   "source": "DEV Community",
+   "date": "2026-12-04",
+   "cat": "tool",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "Chrome DevTools",
+    "MCP"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**让 AI 助手能自己看浏览器报错，前端调试效率直接上一个台阶。**",
+   "courses": "《Web 前端开发》《软件测试》：用于自动化复现与调试演示",
+   "tags": [
+    "前端开发",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 82,
+   "brief": [
+    "Agent 可调用浏览器 DOM/Console/Network 调试能力",
+    "适合自动复现白屏、接口报错等前端问题",
+    "先在本地 Vite/React 小项目试，别连生产环境",
+    "理解 MCP 式工具接入是当前主流集成方式"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Chrome DevTools for Agents by Google: A Practical Guide to Giving Your AI Coding Assistant a Real Browser",
+   "link": "https://dev.to/noor4tech/chrome-devtools-for-agents-by-google-a-practical-guide-to-giving-your-ai-coding-assistant-a-real-2bjb",
+   "cover": "img/a1384.webp"
+  },
+  {
+   "id": "a1385",
+   "title": "谷歌发布 Agent Compute Engine：为 AI 智能体提供安全隔离的运行环境",
+   "summary": "谷歌推出 Agent Compute Engine，用隔离沙箱安全运行 AI 智能体，解决 Agent 执行代码时的越权与逃逸风险。",
+   "content": "Agent 要干活就得执行代码、访问文件、发网络请求，一旦跑在宿主机上就是安全隐患。Agent Compute Engine 的思路是给每个 Agent 一个隔离计算环境：限制文件系统、网络出口和资源配额，出问题只污染沙箱。对信息安全专业，这是「沙箱/容器隔离」在 AI 场景的工程化落地，和你学的 Linux 权限、namespace、cgroups 直接对应。建议动手：用 Docker + seccomp 自己搭一个最小沙箱跑一段不可信代码，观察它能否访问宿主文件；再对比云厂商的 Agent 沙箱方案。工业软件场景同理——产线侧 Agent 更不能裸跑。",
+   "source": "InfoQ中文",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "工业软件"
+   ],
+   "stack": [
+    "Docker"
+   ],
+   "value": "**会做沙箱隔离，才敢让 Agent 在真实系统里跑代码。**",
+   "courses": "《操作系统》《网络与信息安全》：沙箱与隔离机制实例",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "工业软件"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "Agent 执行代码需隔离沙箱，防越权与逃逸",
+    "对应 Linux namespace/cgroups/seccomp 知识",
+    "动手用 Docker 搭最小沙箱跑不可信代码",
+    "工业软件产线侧 Agent 同样需要隔离"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3?utm_source=rss&utm_medium=article",
+   "cover": "img/a1385.webp"
+  },
+  {
+   "id": "a1386",
+   "title": "phimint v0.16.0：Rust 写的终端 AI 编程 Agent，加了 CI 体检与发布签名校验",
+   "summary": "开源终端 AI 编程 Agent phimint 发布 v0.16.0，新增 doctor 探针裁决、模型降级链和升级签名校验，工程化程度值得参考。",
+   "content": "phimint 是一个 Rust 写的终端 AI 编程 Agent：一条命令安装、配好 API Key 就能在终端里把需求变成可运行代码。v0.16.0 三个改动很「工程」：doctor 探针给出可进 CI 的体检裁决（配置/依赖有问题直接失败）、模型调用失败时按降级链切换而非静默失败、升级前先验签再替换二进制。对软件工程同学，这是读优秀开源工程的好样本：看它如何设计 CLI 子命令、如何做错误分级、如何用签名保证分发安全。建议 clone 下来跑一遍 doctor，再对照源码看降级链的实现，比读十篇教程有用。",
+   "source": "开源中国",
+   "date": "2026-12-04",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Rust",
+    "CLI"
+   ],
+   "diff": 2,
+   "scene": "练手/简历加分",
+   "value": "**想学工程化，就去读一个把体检、降级、验签都做全的开源 CLI 项目。**",
+   "courses": "《程序设计》《软件工程》：CLI 设计与错误处理范例",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "信息安全"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "Rust 终端 AI 编程 Agent，单命令安装使用",
+    "doctor 探针可接入 CI 做配置门禁",
+    "模型降级链避免静默失败，升级验签保证分发安全",
+    "适合作为阅读开源工程设计的样本"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504071"
+  },
+  {
+   "id": "a1387",
+   "title": "用 i18next 给 React 应用做德语本地化：多语言不只是换文案",
+   "summary": "freeCodeCamp 教程以德语为例，讲 React + i18next 做国际化的实际坑：复数、长单词布局、日期格式。",
+   "content": "国际化常被当成「把中文换成英文」，真做起来坑不少：德语单词极长会撑破按钮、名词有性别和格、复数规则和中文完全不同、日期和数字格式各异。这篇教程用 React + i18next 走了一遍完整流程：抽离文案到 JSON、按语言分文件、用插值与复数规则、配合 Intl 处理日期数字。对前端方向同学，这是能直接放进简历的加分项——很多课设只做中文界面，加一层 i18n 立刻显得专业。动手建议：拿你现有的 React 课设，抽出 20 条文案做中英双语，重点测长文案下的布局是否溢出。",
+   "source": "freeCodeCamp",
+   "date": "2026-12-04",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "React",
+    "i18next"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**会做国际化，是把课设从「能跑」提升到「像产品」的最快一步。**",
+   "courses": "《Web 前端开发》：组件化与国际化实践",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "i18next 抽离文案、按语言分文件管理",
+    "德语长单词会撑破布局，需提前做弹性设计",
+    "复数与日期数字用 Intl 处理",
+    "给现有课设加中英双语，是低成本简历加分项"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How to Localize a React App for German-Speaking Users with i18next",
+   "link": "https://www.freecodecamp.org/news/localize-react-app-german-i18next/",
+   "cover": "img/a1387.webp"
+  },
+  {
+   "id": "a1388",
+   "title": "多 AI Agent 工作区横评：Rex、Herder、T3 Code、Orca 怎么选",
+   "summary": "一篇实测对比介绍四款管理多个 AI Agent 的工作区工具，帮你在同时用多个编码助手时理清会话与上下文。",
+   "content": "同时开 Claude Code、Cursor、Copilot 时，会话、上下文、终端窗口很快乱成一团。这篇横评对比 Rex、Herder、T3 Code、Orca 四类工作区：核心差异在会话隔离、多 Agent 并行、上下文共享和终端集成方式。对软件工程同学，实用价值在于：做课程项目时可以让一个 Agent 写后端接口、一个写前端页面，工作区负责隔离各自的上下文，避免互相污染。建议别一上来装四个，先选一个支持多会话隔离的，用一周感受是否真的减少切换成本；团队协作时再考虑共享配置。",
+   "source": "DEV Community",
+   "date": "2026-12-04",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "diff": 1,
+   "scene": "练手/求职准备",
+   "value": "**管好多个 AI 助手，比多装几个工具更能提升实际产出。**",
+   "courses": "《软件工程》：团队协作与工具链管理",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "对比四款多 Agent 工作区工具的会话隔离与并行能力",
+    "适合同时使用多个编码助手的场景",
+    "课程项目可分工：一个写后端、一个写前端",
+    "先选一个试用一周，别一次装四个"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Best Workspaces for Managing Multiple AI Agents: Rex, Herder, T3 Code, and Orca",
+   "link": "https://dev.to/ahr_dev/best-workspaces-for-managing-multiple-ai-agents-rex-herder-t3-code-and-orca-1b3i",
+   "cover": "img/a1388.webp"
+  },
   {
    "id": "a1379",
    "title": "freeCodeCamp 实战教程：从零构建一个可用的 AI Agent（含架构讲解）",
@@ -24,7 +240,7 @@
     "AI工具",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "从 Agent 架构讲到可运行代码，适合零基础入门",
@@ -3873,211 +4089,6 @@
    ],
    "buzz": [],
    "link": "https://www.oschina.net/news/503841"
-  },
-  {
-   "id": "a1271",
-   "title": "Rvoip：用 Rust 实现的 VoIP 协议栈开源项目",
-   "summary": "一个 Rust 编写的 VoIP 协议栈，Hacker News 上获得百余点讨论，适合研究实时通信协议与内存安全实现。",
-   "content": "VoIP 涉及 SIP 信令、RTP 媒体传输、NAT 穿透等一整套协议，传统实现多用 C/C++，内存安全问题突出。这个项目用 Rust 重写协议栈，正好把「系统级编程 + 网络安全」两个方向接起来。信息安全专业的同学可以关注其中的报文解析部分：协议解析器历来是漏洞高发区，Rust 的所有权模型能规避大量缓冲区溢出问题，这是写课程报告的好角度。软件工程的同学若做即时通信类课设，也可以参考它的分层设计。门槛偏高，建议先补 TCP/UDP 与协议分层的底子再读源码。",
-   "source": "Hacker News",
-   "date": "2026-11-26",
-   "cat": "tool",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Rust",
-    "VoIP"
-   ],
-   "diff": 3,
-   "scene": "练手/课程报告",
-   "value": "**想同时练系统编程和安全功底，读一个 Rust 写的协议栈源码是最省力的切入点。**",
-   "courses": "《计算机网络》：结合协议分层与报文解析章节读源码",
-   "tags": [
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 45,
-   "brief": [
-    "Rust 实现的 VoIP 协议栈，含信令与媒体传输",
-    "协议解析器是漏洞高发区，Rust 内存安全是天然卖点",
-    "适合做即时通信课设的架构参考"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Rvoip: VoIP stack in Rust",
-   "link": "https://github.com/eisenzopf/rvoip",
-   "cover": "img/a1271.webp"
-  },
-  {
-   "id": "a1272",
-   "title": "用 JavaScript 做金价换算：美元/盎司 → 沙特里亚尔/克（按 K 数）",
-   "summary": "一篇前端小教程，讲如何把国际金价的美元/盎司换算成按克拉区分的本币/克，适合练手金融计算类组件。",
-   "content": "看着像小众需求，其实是典型的前端数值处理练习：单位换算（金衡盎司 vs 克）、汇率、按纯度（24K/22K/21K/18K）折算、浮点数精度与四舍五入展示。这类逻辑在电商价格组件、汇率看板、个人记账工具里都会遇到。前端方向的同学可以拿它当练手题：写一个纯函数做换算，配单元测试覆盖边界值（0、负数、极端汇率），再用一个简单页面展示。重点不是金价，而是「金额计算不能直接用浮点数」这个坑——用整数分或定点数处理，是面试常问的细节。",
-   "source": "DEV Community",
-   "date": "2026-11-27",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "JavaScript"
-   ],
-   "diff": 1,
-   "scene": "练手",
-   "value": "**把金额换算写成带单元测试的纯函数，是前端新人最容易拿出手的代码质量证明。**",
-   "courses": "《Web 前端开发》：作为 JavaScript 数值处理与测试的练习",
-   "tags": [
-    "前端开发"
-   ],
-   "featured": false,
-   "heat": 38,
-   "brief": [
-    "涉及单位换算、汇率、纯度折算三类计算",
-    "核心坑是浮点精度，金额应用整数或定点数处理",
-    "适合当纯函数 + 单元测试的前端练手题"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Converting Spot Gold (USD/oz) to Saudi Riyals per Gram by Karat in JavaScript",
-   "link": "https://dev.to/techguidehq/converting-spot-gold-usdoz-to-saudi-riyals-per-gram-by-karat-in-javascript-1nhe",
-   "cover": "img/a1272.webp"
-  },
-  {
-   "id": "a1263",
-   "title": "Java 21→25、Spring Boot 3→4 迁移踩坑实录：Flyway 静默不跑、Jackson 3 契约变更",
-   "summary": "一篇可复现的真实升级记录：为什么拆成两次提交、JEP 版本归属怎么误判、Flyway 静默不执行与 Jackson 3 无声契约变更如何排查。",
-   "content": "Java 25 与 Spring Boot 4 的升级不是改个版本号就完事。作者把迁移拆成两步提交，先升 JDK 再升框架，这样出问题能立刻定位是哪一层。最容易踩的坑有两个：一是 Flyway 静默不跑，启动日志看着正常但迁移脚本根本没执行，最后靠打开 debug 日志才发现；二是 Jackson 3 的默认行为变了，序列化字段名和 null 处理悄悄改了契约，接口返回对不上但编译期毫无提示。文中还提到很多人把 JEP 归属记错，导致误以为某个语法特性在 21 就有。建议你在本地用 Spring Initializr 建个最小工程跟着走一遍，把每个坑复现出来，比看十篇总结都管用。",
-   "source": "掘金",
-   "date": "2026-11-26",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Java 25",
-    "Spring Boot 4"
-   ],
-   "diff": 3,
-   "scene": "课设/求职准备",
-   "value": "**Java 后端升级必踩的坑一次讲清，面试聊版本迁移有实料可讲**",
-   "courses": "《Java程序设计》《软件框架技术》——把课程里的 Spring 项目实际升一次版本",
-   "tags": [
-    "Java全栈",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "升级拆两次提交：先 JDK 后框架，便于定位问题",
-    "Flyway 静默不跑要靠 debug 日志排查",
-    "Jackson 3 默认序列化行为变更会无声破坏接口契约",
-    "JEP 版本归属容易记错，别凭印象判断语法可用性"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7712321591590436898"
-  },
-  {
-   "id": "a1264",
-   "title": "Claude Code 核心团队被 OpenAI 挖走，AI 编程工具格局要变？",
-   "summary": "Anthropic 编程工具核心班底遭挖角，叠加破发，AI 编程助手赛道竞争格局出现变数。",
-   "content": "这条不是八卦，是提醒你别把工作流绑死在单一 AI 编程工具上。Claude Code 的核心团队被对手挖走，意味着后续版本节奏、功能路线都可能变，而你如果已经把项目脚手架、代码审查、单测生成全压在一个工具上，迁移成本会很高。实际做法：把 AI 助手当可替换组件，提示词和项目规范写成仓库里的文档而不是存在某个工具的配置里；关键生成代码必须自己过一遍测试。另外这类新闻也是面试聊「你怎么用 AI 提效」时的好素材——能说出工具选型与风险，比只会说「我用 Cursor」有说服力。",
-   "source": "InfoQ中文",
-   "date": "2026-11-26",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**看清 AI 编程工具的风险面，学会做可替换的工具选型**",
-   "courses": "《软件工程》——工具选型与风险分析可写进课程报告",
-   "tags": [
-    "AI工具",
-    "行业动态",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "AI 编程工具团队流动会直接影响版本节奏与功能路线",
-    "别把工作流绑死在单一工具，提示词与规范应落在仓库文档里",
-    "AI 生成代码必须自己补测试验证",
-    "可作为面试中「AI 提效」话题的谈资"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/z9IwzAY8hP15oDa2VKi6?utm_source=rss&utm_medium=article",
-   "cover": "img/a1264.webp"
-  },
-  {
-   "id": "a1265",
-   "title": "开源视频模型 MAGI-2 实测：Seedance 2.5 级效果、价格约 1/10，计划开源",
-   "summary": "作者实测了计划开源的 MAGI-2，效果接近商用顶级视频模型，成本约为其十分之一。",
-   "content": "对软件工程和信息安全的学生来说，这条的价值不在「视频好不好看」，而在开源模型的自部署链路。作者实测 MAGI-2 效果接近 Seedance 2.5 级别，价格只有约十分之一，且计划开源——意味着你可以本地跑起来，完整走一遍「拉模型权重→配环境→起推理服务→写调用接口」的流程。这正是课设里做 AI 应用后端最缺的实战：模型服务怎么封装成 HTTP 接口、并发请求怎么排队、显存不够怎么降分辨率。另外自部署还涉及模型文件校验和访问控制，安全方向的同学可以顺手想想未授权调用和资源耗尽攻击怎么防。",
-   "source": "爱范儿",
-   "date": "2026-11-25",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "开源模型",
-    "本地推理"
-   ],
-   "diff": 3,
-   "scene": "课设/练手",
-   "value": "**拿开源视频模型练一遍「模型服务化」全链路，课设直接能用**",
-   "courses": "《人工智能导论》《Web应用开发》——把模型封装成接口接入课设项目",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "开源模型可本地部署，完整走一遍推理服务搭建链路",
-    "适合作为课设中 AI 应用后端的实战素材",
-    "可延伸思考模型服务的访问控制与资源耗尽风险",
-    "成本约为商用方案十分之一，练手负担小"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1691445?utm_source=rss&utm_medium=rss&utm_campaign",
-   "cover": "img/a1265.webp"
-  },
-  {
-   "id": "a1266",
-   "title": "AI 整顿职场实录：你用公司 AI 省下的时间，归公司",
-   "summary": "一份关于企业推行 AI 提效后员工处境的记录，讨论效率红利到底归谁。",
-   "content": "这篇值得每个准备实习的同学读一遍。企业上 AI 工具的逻辑很直接：省下来的工时会被重新分配，而不是变成你的空闲。落到你身上有三点实际影响：一是实习/入职时 JD 里「熟悉 AI 工具提效」正在从加分项变成默认要求；二是你要能说清楚自己用 AI 做了什么、产出怎么衡量，否则容易被归为「可替代」；三是涉及公司数据和代码时，把内容贴进外部 AI 工具可能违反保密要求，信息安全方向的同学尤其要注意这条红线。建议现在就开始记录自己的 AI 辅助开发案例，形成可展示的成果清单。",
-   "source": "爱范儿",
-   "date": "2026-11-26",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**提前想清楚 AI 提效红利归谁，以及数据保密的红线在哪**",
-   "courses": "《职业道德与信息安全法规》——结合企业数据外泄案例讨论",
-   "tags": [
-    "求职就业",
-    "行业动态",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "AI 提效正在成为岗位默认要求而非加分项",
-    "要能说清用 AI 做了什么、产出如何衡量",
-    "把公司代码贴进外部 AI 工具可能触碰保密红线",
-    "现在开始积累 AI 辅助开发的成果案例"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1691748?utm_source=rss&utm_medium=rss&utm_campaign",
-   "cover": "img/a1266.webp"
   }
  ],
  "jobs": [
