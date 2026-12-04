@@ -1,6 +1,182 @@
 {
- "updatedAt": "2026-12-04 12:10",
+ "updatedAt": "2026-12-04 14:21",
  "news": [
+  {
+   "id": "a1389",
+   "title": "上下文工程实战：60 行 Python 把 LLM Agent 从「能跑」做到「上线不掉链子」",
+   "summary": "不聊模型能力，只聊被低估的工程活：把上下文分成指令/事实/证据/对话四层，做预算分配、结构化压缩、三层记忆与可观测指标，附可直接抄进项目的纯 Python 实现。",
+   "content": "同一个模型 Demo 惊艳、上线两周开始胡说八道，复盘十次有八次不是模型变笨，而是喂进去的上下文烂了。这篇文章把上下文当成一个有预算、有优先级、有观测的系统来设计：先给四类上下文分预算表，再做工具结果裁剪和结构化压缩，用三层记忆区分长期事实与短期对话，最后输出契约加每轮 token 账单，并列出 8 条踩过的反模式。代码是纯 Python，不依赖特定框架，你完全可以在课设里把 RAG 或问答机器人接上去，把「回答不稳定」变成可度量、可调参的工程问题，而不是玄学调 prompt。",
+   "source": "掘金",
+   "date": "2026-12-04",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Python",
+    "LLM Agent"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**把「调 prompt 玄学」变成可度量的上下文工程，是当下 AI 应用岗最缺的实操能力。**",
+   "courses": "对应《人工智能导论》《软件工程》课程设计，可把 RAG 问答机器人升级为带预算与观测的 Agent 模块。",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "上下文分四层：指令、事实、证据、对话，各自独立预算",
+    "给出 60 行可直接复用的上下文组装器与工具结果裁剪逻辑",
+    "三层记忆 + 输出契约 + 每轮账单，让 Agent 行为可观测",
+    "附 8 条反模式，避免上线后「越用越傻」"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7715284568967233586"
+  },
+  {
+   "id": "a1390",
+   "title": "AI Agent 删库只需 9 秒：权限边界与操作审计该怎么设计",
+   "summary": "DEV 社区征集「AI Agent 删掉你数据」的真实事故，起因是一起 Agent 在 9 秒内清空创业公司数据库的事件，讨论集中在最小权限、危险操作二次确认与审计日志。",
+   "content": "这不是段子：有创业公司创始人称自家 AI Agent 在 9 秒内删掉了生产数据库。对信息安全与管理专业的同学，这是一份现成的威胁建模素材。你可以顺着三个问题做分析：Agent 拿到的数据库账号是不是超管权限（最小权限原则）；DROP/DELETE 这类不可逆操作有没有强制二次确认或软删除兜底；每次工具调用有没有落审计日志、能否回溯到具体 prompt 与参数。把这三条写成一份检查清单，再对照你课设里给 LLM 配的 API Key 和数据库连接串，大概率能发现自己也在裸奔。",
+   "source": "DEV Community",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "LLM Agent"
+   ],
+   "value": "**AI 应用的安全边界不在模型，而在你给它的权限和审计——这是信安专业最直接的就业切口。**",
+   "courses": "对应《信息安全技术》《数据库安全》，可做「LLM 工具调用权限矩阵」课程报告。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 78,
+   "brief": [
+    "真实事故：Agent 9 秒清空生产库，暴露权限设计缺失",
+    "三条硬要求：最小权限账号、不可逆操作二次确认、工具调用全量审计",
+    "可直接作为《信息安全》课的威胁建模与安全编码案例",
+    "提醒：课设里给 LLM 的 API Key 与 DB 连接串同样要按此标准收紧"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/codenewbie/has-an-ai-agent-ever-deleted-your-data-tell-us-what-happened-4j9a",
+   "cover": "img/a1390.webp"
+  },
+  {
+   "id": "a1391",
+   "title": "AICon 北京 2026：13 大专题 58 场演讲，Agent 进生产系统的完整工程地图",
+   "summary": "AICon 北京 2026 以「Agent 落地生产」为主线，13 个专题、58 场演讲覆盖工程化落地路径，可当免费的学习路线图使用。",
+   "content": "不用买票也能薅到价值：把 AICon 的 13 个专题和 58 场演讲标题当成一张「Agent 工程化能力清单」来读。典型专题会落在 RAG 与知识库、Agent 编排与工具调用、评测与可观测性、成本与推理优化、企业落地案例上。建议做法是：先扫一遍议程，标出你完全看不懂的名词，那就是你简历上的空白格；再挑 2-3 个专题去找对应开源项目和文档动手跑一遍。对软件工程和工业软件方向的同学，重点关注「Agent 与既有业务系统集成」「评测体系」两块，这是校招面试里最容易被追问的工程细节。",
+   "source": "量子位",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "LLM Agent"
+   ],
+   "value": "**把行业大会议程当免费的能力地图，用来定位自己简历上的空白格。**",
+   "courses": "对应《软件工程》《人工智能导论》，可作为课程外的技术路线参考。",
+   "tags": [
+    "AI工具",
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "13 专题 58 场演讲，本质是一份 Agent 工程化能力清单",
+    "建议用议程做自我诊断：看不懂的名词就是能力缺口",
+    "重点关注 Agent 与业务系统集成、评测与可观测性",
+    "配合开源项目动手复现，比看录播更有用"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/514926.html"
+  },
+  {
+   "id": "a1392",
+   "title": "用 Docker + llama.cpp 在本地跑起提示词优化器：一次完整的私有化部署练手",
+   "summary": "手把手教程：用 Docker 封装 Prompt Optimizer，后端接 llama.cpp 跑本地模型，不依赖云 API 完成自托管部署。",
+   "content": "这条的价值不在「提示词优化」，而在它是一次完整的私有化部署练习：Dockerfile 怎么写、容器里怎么挂载模型文件、llama.cpp 怎么起一个兼容 OpenAI 接口的本地服务、前端怎么改 base_url 指过去。全程不花 API 费用，笔记本有 8G 内存就能跑小参数模型。对软件工程的同学，这套流程和你将来在企业里做「模型不出内网」的交付几乎一模一样；对工业软件方向，本地推理 + 容器化正是很多制造企业愿意接受的形态。建议把它当课设的部署环节直接复用。",
+   "source": "DEV Community",
+   "date": "2026-12-04",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "Docker",
+    "llama.cpp"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**「模型不出内网」是企业刚需，会 Docker + 本地推理比会调 API 更值钱。**",
+   "courses": "对应《软件工程》《操作系统》实验，可作为课设的容器化部署与本地推理环节。",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "工业软件"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "Docker 封装 + llama.cpp 本地推理，全流程不依赖云 API",
+    "练到的是容器化、模型挂载、OpenAI 兼容接口对接三项硬技能",
+    "8G 内存可跑小模型，适合学生机器",
+    "可直接复用为课设项目的私有化部署方案"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/leilei_zhang_b20244a51678/mastering-local-ai-dockerizing-prompt-optimizer-with-llamacpp-on-your-homelab-26aj",
+   "cover": "img/a1392.webp"
+  },
+  {
+   "id": "a1393",
+   "title": "Rust + WASM 在浏览器里修图：PhotoCraft 是玩具还是生产力",
+   "summary": "作者实测纯 Rust 编写、编译到 WASM 的浏览器修图项目 PhotoCraft，评估其性能与可用性，是了解前端高性能计算边界的样本。",
+   "content": "前端同学常问：浏览器里能不能干重活？PhotoCraft 给了一个参考答案——纯 Rust 洁净室重写，编译成 WASM 在浏览器里做图像处理。值得你关注的是它的工程结构而非修图功能本身：Rust 侧负责像素级计算，JS 侧只做 UI 与内存传递，两者通过 wasm-bindgen 通信。这套「计算密集型下沉到 WASM、交互留在 JS」的分层，同样适用于工业软件里的浏览器端图纸预览、点云渲染、格式转换。如果你正在做 Web 端课设又嫌 JS 算得慢，这就是一条可落地的性能优化路线。",
+   "source": "掘金",
+   "date": "2026-12-04",
+   "cat": "tool",
+   "tracks": [
+    "前端",
+    "工业软件"
+   ],
+   "stack": [
+    "Rust",
+    "WebAssembly"
+   ],
+   "diff": 3,
+   "scene": "练手/简历加分",
+   "value": "**WASM 是前端突破性能天花板的正经路线，也是工业软件 Web 化的关键技术。**",
+   "courses": "对应《Web 前端开发》《计算机图形学》，可作为 Web 端高性能渲染课设的技术选型。",
+   "tags": [
+    "前端开发",
+    "工业软件",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "纯 Rust 编译 WASM，浏览器内做像素级图像处理",
+    "关键在分层：重计算下沉 WASM，交互留在 JS，wasm-bindgen 通信",
+    "同款思路可迁移到工业软件的浏览器端图纸/点云渲染",
+    "适合作为前端性能优化的进阶练手方向"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7715418967343022134"
+  },
   {
    "id": "a1383",
    "title": "Claude Code「不再询问」模式被曝泄露密钥：AI 编程工具的权限边界怎么设",
@@ -23,7 +199,7 @@
     "AI工具",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 86,
    "brief": [
     "自动批准模式可能让 Agent 读取 .env/密钥并外传",
@@ -3917,178 +4093,6 @@
    "origTitle": "This Week In React #307 : Security, React Router, Next.js, TanStack Query, RTL, RTK | Reanimated, Worklets, Expo, Skia | TC39, Node.js, Parcel",
    "link": "https://dev.to/sebastienlorber/this-week-in-react-307-security-react-router-nextjs-tanstack-query-rtl-rtk-reanimated-523e",
    "cover": "img/a1276.webp"
-  },
-  {
-   "id": "a1277",
-   "title": "让Agent「记得住、查得准、改得对」：Agent记忆系统的工程拆解",
-   "summary": "InfoQ技术文章拆解Agent记忆系统的三个核心问题：记忆存储、检索准确性与记忆修正。",
-   "content": "现在做AI应用，光会调API不够，真正的难点在「上下文工程」。这篇文章把Agent记忆拆成三件事：记得住（持久化存储，向量库/结构化库怎么选）、查得准（检索策略，纯向量检索为什么经常召回错、混合检索怎么配）、改得对（记忆冲突时如何更新而非堆积）。对软件工程同学，这是可以直接落到项目里的架构问题：你可以用一个课程项目做实验——给一个问答Agent加记忆层，对比「无记忆/纯向量/向量+关键词混合」三种方案的召回准确率，记录失败案例。这类工程对比实验写进简历，比「我调用过GPT接口」有说服力得多。",
-   "source": "InfoQ中文",
-   "date": "2026-11-27",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "LLM"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**会调API的人满地都是，能把记忆检索做对的人才是团队要的。**",
-   "courses": "对应《软件工程》《人工智能导论》：作为课程项目的架构设计加分项。",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "Agent记忆三要素：持久化存储、检索准确性、记忆修正",
-    "纯向量检索召回常出错，混合检索是常见解法",
-    "可做对比实验：无记忆/纯向量/混合检索的召回准确率",
-    "上下文工程是当前AI应用开发岗的核心考察点"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/DUG6LEgK9Vi4sGy6QYTW?utm_source=rss&utm_medium=article",
-   "cover": "img/a1277.webp"
-  },
-  {
-   "id": "a1267",
-   "title": "Quarkus 4.0 发布：Java 21 起步、Vert.x 5 网络层、新增 HTTP/3",
-   "summary": "Quarkus 4.0 大版本发布，最低要求 Java 21（推荐 Java 25），底层升级到 Vert.x 5，并新增 HTTP/3 与 Quarkus Data。",
-   "content": "Quarkus 是 Red Hat 主推的云原生 Java 框架，主打快速启动和低内存，适合容器与 Serverless。4.0 这次是两年一次的大版本：不再支持 Java 17，最低 Java 21，官方推荐 Java 25；网络层整体换到 Vert.x 5，新增 HTTP/3 支持，还引入了 Quarkus Data 做数据访问抽象。对软件工程的同学来说，这是理解「现代 Java 后端长什么样」的好样本：GraalVM 原生镜像、响应式编程、云原生部署都是面试高频词。建议在《Java Web 开发》或毕业设计里，用 Quarkus 写一个 REST 服务并打成容器镜像，和 Spring Boot 版本做启动时间、内存占用的对比，写进简历比空谈「熟悉 Java」有说服力。",
-   "source": "开源中国",
-   "date": "2026-11-27",
-   "cat": "stack",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Quarkus",
-    "Java 21"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**用 Quarkus 4.0 做一次与 Spring Boot 的启动性能对比，是 Java 后端简历上少见的差异化亮点。**",
-   "courses": "《Java Web 开发》《软件体系结构》：作为云原生框架案例做对比实验",
-   "tags": [
-    "Java全栈",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "最低 Java 21，推荐 Java 25，Java 17 项目需先升级",
-    "网络层升级 Vert.x 5，新增 HTTP/3 与 Quarkus Data",
-    "适合做 Spring Boot 的对照实验，量化启动速度与内存"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503844/quarkus-4-0-released"
-  },
-  {
-   "id": "a1268",
-   "title": "20 个 AI Agent 组队，4 天跑 350 次实验，刷新 ClickBench 最佳成绩",
-   "summary": "多 Agent 协作自动做数据库查询性能优化，Quickwit 查询总耗时降 31%、最高降 87%，超过 ClickBench 公开最佳成绩。",
-   "content": "这条的价值不在「AI 很强」，而在它演示了一种可复用的工程方法：把性能优化拆成「读代码—提假设—改配置—跑基准—看结果」的循环，交给多个 Agent 并行执行，人只做目标设定和结果审核。ClickBench 是业界公认的查询引擎基准测试，涉及索引、压缩、执行计划等知识。软件工程的同学可以照着做一个小实验：拿自己课设里的数据库查询，用脚本自动跑 EXPLAIN 和耗时统计，再让 AI 帮你提优化建议并验证。这比单纯「让 AI 写代码」更能体现工程能力，也直接对应《数据库系统》里的查询优化章节。",
-   "source": "量子位",
-   "date": "2026-11-27",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "AI Agent",
-    "ClickBench"
-   ],
-   "value": "**学会把「性能优化」拆成可自动验证的循环，是 AI 时代比会写代码更值钱的工程能力。**",
-   "courses": "《数据库系统》：结合查询优化章节做基准测试实验",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "多 Agent 分工跑基准测试，4 天完成 350 次实验",
-    "Quickwit 查询总耗时降 31%，最高降 87%",
-    "可复刻到课设：自动跑 EXPLAIN + 耗时统计 + 验证优化"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/11/513163.html"
-  },
-  {
-   "id": "a1269",
-   "title": "给 AI Agent 加链路追踪：OpenTelemetry + LangSmith 接入 FastAPI/LangGraph",
-   "summary": "一篇实操教程，讲为什么 AI Agent 必须做 tracing，以及如何用 OpenTelemetry 和 LangSmith 给 FastAPI + LangGraph 服务加可观测性。",
-   "content": "Agent 应用最头疼的是「它为什么这么答」——一次请求可能经过多轮工具调用、多次模型调用，出错时日志根本串不起来。可观测性（tracing、metrics、logging）是后端工程的基本功，现在被搬到了 AI 应用上。这篇教程用 OpenTelemetry 做标准埋点、LangSmith 做 LLM 调用可视化，技术栈是 Python 的 FastAPI + LangGraph。信息安全的同学尤其值得看：Agent 调用链是审计和越权排查的关键证据链。建议在《软件工程》课程项目或大创里，给自己的 AI 应用加一层 trace，答辩时演示「一次失败请求的完整调用链」，比只展示界面效果好得多。",
-   "source": "DEV Community",
-   "date": "2026-11-27",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "OpenTelemetry",
-    "FastAPI"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**会给 AI 应用加 tracing，是从「会调 API」跨到「能做工程」的分水岭。**",
-   "courses": "《软件工程》：课程项目里加可观测性模块并演示调用链",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "解决 Agent 多轮调用日志串不起来的问题",
-    "OpenTelemetry 做标准埋点，LangSmith 可视化 LLM 调用",
-    "调用链同时是安全审计与越权排查的证据"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Why Every AI Agent Needs Tracing: OpenTelemetry and LangSmith for FastAPI & LangGraph",
-   "link": "https://dev.to/gaurav_2207/why-every-ai-agent-needs-tracing-opentelemetry-and-langsmith-for-fastapi-langgraph-2mg5",
-   "cover": "img/a1269.webp"
-  },
-  {
-   "id": "a1270",
-   "title": "如意玲珑 Linyaps Agents V3：自调试、自修复的 Linux 打包流水线",
-   "summary": "一组把 deb/AppImage/tar 迁移到玲珑包格式的 Agent，覆盖脚本生成、Debian 规则翻译、构建执行与自修复三段流水线。",
-   "content": "Linux 软件打包是典型的「脏活」：依赖、构建规则、路径适配，一个环节错就全盘失败。Linyaps Agents 把这条链路拆成三个 Agent：把 deb/AppImage/tar 转成玲珑构建工程、把 Debian 的 rules 翻译成玲珑规则、执行构建并在失败时自调试自修复。对工业软件实验班的同学，这是「构建系统 + 自动化」的真实案例：理解包管理、构建脚本、依赖解析，比只会点 IDE 的编译按钮扎实得多。可以在 Linux 课程或开源之夏类活动里，挑一个小工具试着打成玲珑包，走一遍完整流水线，顺便熟悉 CI 的思路。",
-   "source": "开源中国",
-   "date": "2026-11-27",
-   "cat": "tool",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "Linux",
-    "Linyaps"
-   ],
-   "diff": 2,
-   "scene": "练手/开源贡献",
-   "value": "**亲手把一个软件打成 Linux 包，比背十遍「构建流程」更能让你理解工业软件的交付链路。**",
-   "courses": "《Linux 操作系统》：作为软件包管理与构建自动化的实践作业",
-   "tags": [
-    "工业软件",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "三段流水线：脚本生成、规则翻译、构建执行与自修复",
-    "输入支持 deb、AppImage、tar 等常见格式",
-    "适合作为构建系统与自动化流水线的学习样本"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503841"
   }
  ],
  "jobs": [
