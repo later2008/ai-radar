@@ -1,6 +1,174 @@
 {
- "updatedAt": "2026-12-04 14:21",
+ "updatedAt": "2026-12-04 18:48",
  "news": [
+  {
+   "id": "a1394",
+   "title": "Weavon：9.3MB Rust 重写 Pandoc，文档转换快 15-50 倍且免装 TeX",
+   "summary": "一个用安全 Rust 实现的 Pandoc 3.13 兼容替代品，单文件 9.3MB，直接生成 PDF 无需安装数 GB 的 TeX Live。",
+   "content": "写课设报告、实验文档时最烦的就是装 Pandoc 再配 TeX Live，动辄几个 G。Weavon 用 Rust 重写了 Pandoc，单个 9.3MB 二进制、无运行时依赖，声称覆盖 99.93% 的 Pandoc 功能，速度提升 15-50 倍，PDF 输出不再依赖 TeX。对软件工程学生来说，它既是现成的 Markdown→PDF 工具（简历、课程报告直接受益），也是一个值得读源码的工程案例：如何在保证兼容性的前提下做性能优化、如何用 Rust 做 CLI 工具分发。建议先拿自己的实验报告跑一遍对比输出，再翻它的解析器实现。",
+   "source": "Hacker News",
+   "date": "2026-12-04",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**一个二进制解决 Markdown 转 PDF，顺手还能学 Rust 工程实践**",
+   "courses": "《程序设计基础》《软件工程》课程报告排版与工具链实践",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "单文件 9.3MB，替代 195MB 的 Pandoc 二进制",
+    "PDF 输出不需要安装 TeX Live",
+    "声称兼容 Pandoc 3.13 约 99.93% 功能",
+    "Rust 实现，可作为 CLI 工具与解析器源码学习样本"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX",
+   "link": "https://github.com/weavon/weavon",
+   "cover": "img/a1394.webp"
+  },
+  {
+   "id": "a1395",
+   "title": "Agoda 用模块化架构把 API 代码评审时长砍掉 64%",
+   "summary": "Agoda 通过拆分模块边界、明确接口契约，让 API 代码评审时间缩短 64%，是可直接借鉴的工程实践。",
+   "content": "这条对做 Java 后端和团队协作的同学很实用。Agoda 的做法核心不是换工具，而是把单体 API 按职责切成模块，让每个 PR 的改动面变小、依赖关系显式化，评审者不用再在几千行 diff 里找上下文，评审时长直接降 64%。你可以这样用：课程小组项目里先画模块边界图，约定模块间只通过接口通信；Git 提交按模块拆分，PR 描述写清「改了哪个模块、影响哪些调用方」。这正好对应软件工程课里的高内聚低耦合，也是面试时讲项目架构的现成素材。",
+   "source": "InfoQ中文",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**模块化不只是架构口号，它能直接量化成评审效率**",
+   "courses": "《软件工程》模块化设计与代码评审流程，直接用于小组项目",
+   "tags": [
+    "Java全栈",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "模块化拆分让单次评审改动面显著变小",
+    "接口契约显式化，减少评审时的上下文查找",
+    "小组项目可按模块拆 PR、写影响面说明",
+    "面试可讲「如何降低代码评审成本」"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/tUCLKSBhEe0g6vxGgbOp?utm_source=rss&utm_medium=article",
+   "cover": "img/a1395.webp"
+  },
+  {
+   "id": "a1396",
+   "title": "AWS Lambda 支持 GPU 推理：48 个并发调用共享同一块 GPU 模型",
+   "summary": "Lambda 新增 GPU 推理能力，单卡可承载 48 个并发调用并共享同一模型实例，改变无服务器跑 AI 的成本结构。",
+   "content": "以前想跑模型推理，要么自己买卡要么租整台 GPU 机器，学生根本玩不起。Lambda 现在支持 GPU 推理，关键设计是多个并发调用共享同一份已加载的 GPU 模型，官方给的数字是 48 并发共享一个模型，省掉了反复加载权重的开销。对你的用法：把课程里的图像分类或文本分类模型打包成函数，用免费额度做一次端到端部署，理解「冷启动」「并发度」「模型常驻」这几个概念。信息安全方向的同学还可以顺带研究函数级权限边界和模型接口的鉴权设计。",
+   "source": "InfoQ中文",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "AWS Lambda"
+   ],
+   "value": "**用免费额度把课设模型真正部署上线，理解无服务器推理的取舍**",
+   "courses": "《云计算》《人工智能导论》模型部署实验",
+   "tags": [
+    "通用开发",
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "GPU 推理按函数调用计费，适合低频实验场景",
+    "48 并发共享同一 GPU 模型，避免重复加载",
+    "可用于课设模型的端到端部署演示",
+    "顺带理解冷启动、并发度、权限边界"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/keBc1W1jA3yC3lf48Zt2?utm_source=rss&utm_medium=article",
+   "cover": "img/a1396.webp"
+  },
+  {
+   "id": "a1397",
+   "title": "AI 已能「开盒」所有人：个人信息泄露的攻击面正在被大模型放大",
+   "summary": "报道指出 AI 让公开信息聚合与身份关联的成本骤降，普通人被「开盒」的门槛大幅降低。",
+   "content": "这条对信息安全与管理专业的同学是必读的现实案例。核心变化不是黑客技术变强，而是大模型把「公开信息聚合」这件事的成本打到了接近零：社交账号、公开记录、代码仓库里的邮箱、简历里的经历，被自动关联成一份完整画像。你可以拿它做三件事：一是自查，用 GitHub 搜自己的邮箱和学号，看有多少仓库泄露了个人信息；二是把它写进《信息安全导论》的隐私保护案例分析；三是理解「数据最小化」原则——注册、提交作业、开源项目时少留真实身份信息。这也是渗透测试中信息收集阶段的现实版教材。",
+   "source": "爱范儿",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**先给自己做一次信息收集，才知道隐私保护该防什么**",
+   "courses": "《信息安全导论》隐私保护案例、渗透测试信息收集章节",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "攻击面来自公开信息聚合，而非系统漏洞",
+    "GitHub 仓库、简历、社交账号是主要泄露源",
+    "可做个人数字足迹自查作为课程作业",
+    "对应隐私保护与信息收集两个知识点"
+   ],
+   "buzz": [],
+   "link": "https://www.ifanr.com/1698594?utm_source=rss&utm_medium=rss&utm_campaign",
+   "cover": "img/a1397.webp"
+  },
+  {
+   "id": "a1398",
+   "title": "Grafana 13.3 新增共享仪表板变量与 Notebooks 功能",
+   "summary": "Grafana 13.3 支持跨仪表板共享变量，并引入 Notebooks，把查询、分析与记录放在同一界面。",
+   "content": "做课设要监控服务指标、或者工业软件实验班要做设备数据看板时，Grafana 是最省事的可视化方案。13.3 的两个更新都挺实用：共享仪表板变量意味着你在一个看板里定义好的环境、机器、时间范围变量，可以被其他看板复用，不用每个面板重复配置；Notebooks 则允许把 PromQL 查询、图表和文字说明混排，适合写「数据采集—分析—结论」的实验报告。建议做法：用 Docker 起一个 Grafana，接上自己写的 Java 服务暴露的指标接口，做一页 CPU/请求量看板，截图放进课程设计文档。",
+   "source": "InfoQ中文",
+   "date": "2026-12-04",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "Grafana"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**一页真实的服务监控看板，比十页架构描述更能证明你跑通过系统**",
+   "courses": "《软件工程》课程设计中的系统监控与运维环节",
+   "tags": [
+    "通用开发",
+    "工业软件",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "跨仪表板共享变量，减少重复配置",
+    "Notebooks 支持查询、图表、文字混排",
+    "可用 Docker 快速搭本地监控环境",
+    "适合服务指标看板与实验报告配图"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/D0Gdap8SePLfUIJshgRJ?utm_source=rss&utm_medium=article",
+   "cover": "img/a1398.webp"
+  },
   {
    "id": "a1389",
    "title": "上下文工程实战：60 行 Python 把 LLM Agent 从「能跑」做到「上线不掉链子」",
@@ -26,7 +194,7 @@
     "通用开发",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 86,
    "brief": [
     "上下文分四层：指令、事实、证据、对话，各自独立预算",
@@ -3922,177 +4090,6 @@
    ],
    "buzz": [],
    "link": "https://www.qbitai.com/2026/11/513305.html"
-  },
-  {
-   "id": "a1282",
-   "title": "Kimi for Science 开放申请：科研用途最高 2 万美元 API 额度",
-   "summary": "月之暗面推出 Kimi for Science 项目，面向自然科学、工程学及交叉学科研究人员提供最高 2 万美元 API 免费额度。",
-   "content": "这是少数对学生有直接可用性的资源类消息：工程学与交叉学科明确在覆盖范围内，意味着做毕业设计、大创项目或课程研究时，可以申请免费 API 额度跑实验，不必自掏腰包。实操建议：申请前先把研究问题写清楚——要解决什么、需要多少次调用、预期产出是什么，这类项目通常看重方案的严谨性而非调用量；获批后务必在代码里做好调用日志与额度监控，避免中途耗尽。信息安全方向可关注 API 密钥管理：不要把密钥硬编码进前端或提交到 Git，用环境变量 + .gitignore，这是最基础也最常被扣分的一环。",
-   "source": "Solidot",
-   "date": "2026-11-27",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Kimi API"
-   ],
-   "diff": 1,
-   "scene": "课设/简历加分",
-   "value": "**毕设与大创可白嫖的模型额度，附密钥管理避坑提醒**",
-   "courses": "《毕业设计》《大学生创新创业训练》中的模型调用资源",
-   "tags": [
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "工程学与交叉学科在覆盖范围内，学生项目可申请",
-    "申请材料重点写清研究问题与调用量预估",
-    "代码中做调用日志与额度监控",
-    "API 密钥走环境变量，禁止硬编码与提交仓库"
-   ],
-   "buzz": [],
-   "link": "https://www.solidot.org/story?sid=86015"
-  },
-  {
-   "id": "a1273",
-   "title": "3小时、200美元：AI挖出Java致命0day，你的Spring项目可能中招",
-   "summary": "安全团队用AI代理在3小时内、花费约200美元挖出一个Java生态致命0day，传统人工审计需要数周。",
-   "content": "这条新闻的重点不是「AI很神」，而是漏洞挖掘的成本结构被改写了。过去一个Java反序列化/表达式注入类0day，需要资深安全研究员读大量字节码、构造gadget链，动辄数周；现在用LLM代理做代码审计+自动生成PoC，3小时、200美元就能出结果。对信息安全与管理专业的同学，这意味着两件事：一是「会用AI做代码审计」正在成为安全岗的硬技能，二是你写的Java Web代码被攻击者扫到的概率大幅上升。建议拿一个开源Java项目（如某个老版本组件）跑一遍AI审计流程，理解它如何定位污点传播路径，再对照CWE-502反序列化、CWE-917表达式注入去复现。",
-   "source": "安全客",
-   "date": "2026-11-27",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "Java"
-   ],
-   "stack": [
-    "Java"
-   ],
-   "value": "**AI代码审计已从「加分项」变成安全岗的准入门槛，现在不练，面试时讲不出一个完整漏洞链。**",
-   "courses": "对应《网络安全技术》《Java程序设计》：用课程学的Java Web知识做靶场复现，把漏洞原理讲清楚。",
-   "tags": [
-    "信息安全",
-    "Java全栈",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 88,
-   "brief": [
-    "AI代理3小时/200美元挖出Java 0day，漏洞挖掘成本骤降",
-    "攻击方效率提升，意味着防守方必须同样用AI做代码审计",
-    "重点复习反序列化、表达式注入、gadget链构造",
-    "可拿开源Java项目练手：让AI定位污点传播路径并复现PoC"
-   ],
-   "buzz": [],
-   "link": "https://www.anquanke.com/post/id/316568"
-  },
-  {
-   "id": "a1274",
-   "title": "Oracle 11月补丁更新：640个CVE与「Java4Shell」，Java后端必须自查",
-   "summary": "Oracle月度关键补丁更新一次性修复640个CVE，其中出现被命名为Java4Shell的高危漏洞。",
-   "content": "Oracle从2026年才开始月度关键补丁节奏，11月这次直接放出640个CVE，量级接近季度大版本。对软件工程和信息安全两个专业的同学，这条的价值在于「知道该查什么」。实操建议：第一，登录Oracle CPU公告页，按你项目用到的组件（WebLogic、JDK、MySQL、Coherence）筛出对应CVE；第二，用`mvn dependency:tree`或OWASP Dependency-Check扫一遍自己课设/实习项目的依赖，看有没有命中；第三，理解「Java4Shell」这类命名的含义——通常指可通过JNDI/反序列化触发的远程代码执行，和Log4Shell同源思路。别只记名字，要能说清触发条件和缓解措施（升级JDK、关闭JNDI远程加载、WAF规则）。",
-   "source": "DEV Community",
-   "date": "2026-11-27",
-   "cat": "industry",
-   "tracks": [
-    "Java",
-    "信息安全"
-   ],
-   "stack": [
-    "Java"
-   ],
-   "value": "**640个CVE里只要有一个命中你的项目依赖，你的课设就是别人练手的靶机。**",
-   "courses": "对应《网络安全技术》《软件工程》：把依赖漏洞扫描纳入课程项目的交付检查项。",
-   "tags": [
-    "信息安全",
-    "Java全栈",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "Oracle单月修复640个CVE，含被命名为Java4Shell的高危漏洞",
-    "用dependency-check扫自己项目依赖，比背CVE编号有用",
-    "重点理解JNDI注入/反序列化RCE的触发链与缓解手段",
-    "面试常问：Log4Shell原理与修复，这次可以顺势扩展"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Oracle November 2026 Critical Security Patch Update: 640 CVEs and Java4Shell",
-   "link": "https://dev.to/mango7777/oracle-november-2026-critical-security-patch-update-640-cves-and-java4shell-1na2"
-  },
-  {
-   "id": "a1275",
-   "title": "CloudCanal新版：自定义消息解析+Binlog同步优化，做数据迁移课设正好用",
-   "summary": "国产数据迁移同步工具CloudCanal社区版更新，支持自定义消息解析并优化Binlog同步性能，兼容60+数据库。",
-   "content": "工业软件实验班和软件工程的同学，迟早会遇到「异构数据源之间搬数据」的场景：老系统MySQL迁到国产库OceanBase/TiDB，或者把业务库变更实时同步到数仓。CloudCanal社区版免费、可视化，支持结构迁移、全量迁移、增量同步、数据校验和订正，这次更新重点是自定义消息解析（可以自己写解析逻辑处理非标准binlog/消息格式）和Binlog同步性能优化。上手路径：本地起一个MySQL + 一个目标库（Docker即可），用CloudCanal建一条增量同步任务，观察它如何解析binlog、如何处理DDL变更、断点续传怎么做的。这套经验直接对应工业软件里「系统集成/数据中台」的岗位需求。",
-   "source": "开源中国",
-   "date": "2026-11-27",
-   "cat": "tool",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "MySQL"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**「会做异构数据迁移」是工业软件集成岗的硬需求，用一个免费工具跑通全流程就能写进简历。**",
-   "courses": "对应《数据库原理》《软件工程》：把课程设计的数据层做成可迁移、可校验的形态。",
-   "tags": [
-    "工业软件",
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "社区版免费，支持60+数据库间结构迁移、全量+增量同步、校验订正",
-    "新版支持自定义消息解析，可处理非标准binlog格式",
-    "用Docker起MySQL+目标库，跑一条增量同步任务理解binlog解析",
-    "对应工业软件中系统集成、数据中台类岗位的实际技能"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503862"
-  },
-  {
-   "id": "a1276",
-   "title": "React #307：React Router修7个安全漏洞，前端项目该升级了",
-   "summary": "本周React生态要点：React Router修复7个安全漏洞，Next.js、TanStack Query、RTK等同步更新。",
-   "content": "前端同学注意，这期不是新特性速递，是安全通告。React Router一次修了7个漏洞，涉及路由匹配、重定向等常见路径——如果你做过带权限路由的课设或实习项目，很可能踩在受影响版本上。实操：先`npm ls react-router-dom`确认版本，再对照官方安全公告判断是否受影响，升级后重点回归测试动态路由参数、重定向逻辑和鉴权守卫。顺带关注Next.js和TanStack Query的更新，前者涉及服务端渲染的安全边界，后者影响缓存失效逻辑。前端安全常被忽视，但「路由层越权」是真实业务里最常见的漏洞类型之一，面试聊项目时能讲清楚你怎么修的，比背八股有用。",
-   "source": "DEV Community",
-   "date": "2026-11-27",
-   "cat": "stack",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React"
-   ],
-   "value": "**前端安全不是玄学，路由越权就藏在你天天写的守卫里，升级+回归测试一次就懂。**",
-   "courses": "对应《Web前端开发》：在课程项目的路由守卫部分加入越权测试用例。",
-   "tags": [
-    "前端开发",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "React Router修复7个安全漏洞，涉及路由匹配与重定向",
-    "先npm ls确认版本，升级后回归测试动态路由、重定向、鉴权守卫",
-    "路由层越权是业务中最常见的前端安全问题之一",
-    "顺带关注Next.js服务端渲染安全边界与TanStack Query缓存失效"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "This Week In React #307 : Security, React Router, Next.js, TanStack Query, RTL, RTK | Reanimated, Worklets, Expo, Skia | TC39, Node.js, Parcel",
-   "link": "https://dev.to/sebastienlorber/this-week-in-react-307-security-react-router-nextjs-tanstack-query-rtl-rtk-reanimated-523e",
-   "cover": "img/a1276.webp"
   }
  ],
  "jobs": [
