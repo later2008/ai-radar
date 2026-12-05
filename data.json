@@ -1,6 +1,183 @@
 {
- "updatedAt": "2026-12-04 18:48",
+ "updatedAt": "2026-12-05 05:20",
  "news": [
+  {
+   "id": "a1399",
+   "title": "Claude Code 实验性代码模式：用 JavaScript 编排工具调用",
+   "summary": "Claude Code 新增实验性代码模式，允许用 JavaScript 脚本编排多步工具调用，替代逐条自然语言指令。",
+   "content": "Anthropic 给 Claude Code 加了实验性「代码模式」：不再一句句自然语言让模型调工具，而是让模型直接写一段 JavaScript 来编排工具调用链。对软件工程学生来说，这其实是把「Agent 编排」从提示词工程拉回到编程本身——循环、条件、错误处理、并发都能用代码表达，比堆 prompt 可控得多。你可以拿它练手：写个脚本让 Agent 依次读文件、跑测试、改代码、再跑测试，体会工具调用协议和状态管理。注意这是实验特性，接口可能变，别写进生产。对应课程：软件工程/程序设计，可作为课程设计里「AI 辅助开发流程」的实践素材。",
+   "source": "InfoQ中文",
+   "date": "2026-12-05",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "JavaScript",
+    "Claude Code"
+   ],
+   "diff": 2,
+   "scene": "练手/课设",
+   "value": "**理解 Agent 编排从提示词转向代码，是当下 AI 辅助开发的关键趋势**",
+   "courses": "《软件工程》《程序设计》——课设中演示 AI 辅助开发流程",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "用 JS 代码而非自然语言编排 Agent 工具调用链",
+    "循环/条件/异常处理用代码表达，比 prompt 更可控",
+    "实验特性，接口不稳定，适合练手不适合生产"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/HUdVL13figaTiIIyb0Nh?utm_source=rss&utm_medium=article",
+   "cover": "img/a1399.webp"
+  },
+  {
+   "id": "a1400",
+   "title": "用 TypeScript 给 AI Agent 工具写滑动窗口限流器",
+   "summary": "固定窗口限流在 Agent 重试风暴下会失效，教程用 TypeScript 实现滑动窗口限流。",
+   "content": "AI Agent 调工具失败会进重试循环，固定窗口计数器挡不住：限额 50 次/分钟，它在 11:59:59 打 50 次、12:00:01 再打 50 次，两个窗口各不超限，实际两秒内 100 次。教程用 TypeScript 实现滑动窗口限流，把请求时间戳存进队列、按时间滑出统计，能精确控制任意时间窗内的调用次数。这是后端限流算法的经典实现，也是 Agent 工程化的必备防护。建议动手写一遍并加单元测试，理解时间戳队列、内存清理和并发安全。对应课程：数据结构/后端开发，课设里给接口加限流层就是现成的加分点。",
+   "source": "DEV Community",
+   "date": "2026-12-05",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "TypeScript"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**限流是后端与 Agent 工程的基本功，手写一遍比背概念有用**",
+   "courses": "《数据结构》《Web 后端开发》——课设给 API 加限流中间件",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "固定窗口限流在突发重试下会双倍放行",
+    "滑动窗口用时间戳队列精确统计任意时间窗",
+    "可加单元测试，理解队列清理与并发安全"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How to Build a Sliding Window Rate Limiter in TypeScript for AI Agent Tools",
+   "link": "https://dev.to/dev_kestrel/how-to-build-a-sliding-window-rate-limiter-in-typescript-for-ai-agent-tools-3m96",
+   "cover": "img/a1400.webp"
+  },
+  {
+   "id": "a1401",
+   "title": "「再吹安全就不礼貌了」：Rust 也没兜住，大厂转卖 AI 修复生意",
+   "summary": "文章讨论内存安全语言并非万能，漏洞修复正被 AI 自动化，安全岗位的工作方式在变。",
+   "content": "InfoQ 这篇文章的论点是：Rust 这类内存安全语言减少了整类漏洞，但逻辑漏洞、依赖链、配置错误照样出事，于是大厂开始把「AI 自动修复漏洞」做成生意。对信息安全与管理专业的学生，重点不是看热闹，而是看清岗位变化：只会跑扫描器、贴 CVE 编号的初级工作正在被自动化，值钱的是能判断漏洞可利用性、能设计修复方案、能看懂 AI 给出的补丁对不对。建议结合课程做一次完整漏洞复现—修复—验证流程，并试着让 AI 生成补丁再人工审查，体会它的误报和漏报。对应课程：Web 安全/软件安全。",
+   "source": "InfoQ中文",
+   "date": "2026-12-05",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 2,
+   "scene": "求职准备",
+   "value": "**看清安全岗位从「扫漏洞」转向「审补丁」，据此调整学习重点**",
+   "courses": "《Web 安全》《软件安全》——做漏洞复现与 AI 补丁审查实验",
+   "tags": [
+    "信息安全",
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "内存安全语言降低但不消除漏洞，逻辑与依赖问题仍在",
+    "AI 自动修复漏洞正在产品化，初级扫描岗位受冲击",
+    "核心能力转向漏洞可利用性判断与补丁审查"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/voNoklSOkqSvGuFmYDQq?utm_source=rss&utm_medium=article",
+   "cover": "img/a1401.webp"
+  },
+  {
+   "id": "a1402",
+   "title": "用 Claude Code + Expo 云端模拟器并行开发 iOS/Android 应用",
+   "summary": "freeCodeCamp 教程：Expo 云端跑 iOS/Android 模拟器，让多个 AI Agent 并行开发与测试。",
+   "content": "教程思路是：Expo 的 Simulators 在云端跑 iOS 和 Android 模拟器，浏览器里就能打开，于是 AI 编码 Agent 也能「看到」并操作模拟器，配合 QA Swarm 工作流让多个 Agent 并行改代码、跑界面、验证结果。对软件工程学生，这解决了一个真实痛点——没有 Mac 也能碰 iOS 端，且能让 AI 帮你跑重复的界面验证。建议先用它做一个跨平台小应用，重点体会并行 Agent 的分工与冲突处理，而不是全交给 AI。注意云端模拟器有额度和延迟，复杂交互仍要人工确认。对应课程：移动应用开发/软件工程。",
+   "source": "freeCodeCamp",
+   "date": "2026-12-04",
+   "cat": "tut",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "Expo",
+    "Claude Code"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**没有 Mac 也能做跨端开发，并让 AI 承担重复的界面验证**",
+   "courses": "《移动应用开发》《软件工程》——课设做跨平台小应用",
+   "tags": [
+    "前端开发",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "Expo 云端模拟器可在浏览器打开 iOS/Android",
+    "AI Agent 能操作模拟器做界面验证",
+    "多 Agent 并行开发需处理分工与代码冲突"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Build iOS & Android Apps with Claude Code, Expo, and Parallel AI Agents",
+   "link": "https://www.freecodecamp.org/news/build-ios-android-apps-with-claude-code-expo-and-parallel-ai-agents/",
+   "cover": "img/a1402.webp"
+  },
+  {
+   "id": "a1403",
+   "title": "观测未来大会：数据治理、AI Agent 与系统安全如何协同",
+   "summary": "大会讨论数据治理、AI Agent 与系统安全三者的协同演进路径与工程实践。",
+   "content": "观测未来大会把数据治理、AI Agent、系统安全放在一起讨论，核心问题是：Agent 大量调用数据和服务后，权限边界、数据质量、审计追溯怎么管。对信息安全与管理专业，这对应「AI 系统安全」这个新方向——Agent 的越权调用、提示注入、数据泄露都是现实风险；对软件工程学生，则是系统设计时要把权限与审计当一等公民。建议听会时重点抓「Agent 权限模型」和「审计日志设计」两块，能直接用到毕业设计的安全模块里。对应课程：信息安全导论/系统设计。",
+   "source": "InfoQ中文",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "求职准备",
+   "value": "**AI Agent 安全是信息安全专业可切入的新方向，选题与就业都沾边**",
+   "courses": "《信息安全导论》《系统分析与设计》——毕设安全模块选题",
+   "tags": [
+    "信息安全",
+    "行业动态",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "Agent 调用数据与服务带来权限与审计新问题",
+    "关注 Agent 权限模型与审计日志设计",
+    "可作为毕设安全模块的选题方向"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/Quvj2kgAkqTjD2ysWeAm?utm_source=rss&utm_medium=article",
+   "cover": "img/a1403.webp"
+  },
   {
    "id": "a1394",
    "title": "Weavon：9.3MB Rust 重写 Pandoc，文档转换快 15-50 倍且免装 TeX",
@@ -23,7 +200,7 @@
     "通用开发",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "单文件 9.3MB，替代 195MB 的 Pandoc 二进制",
@@ -3925,171 +4102,6 @@
    "buzz": [],
    "link": "https://dev.to/silviutech/react-formularios-de-email-sin-saltos-de-layout-4l44",
    "cover": "img/a1286.webp"
-  },
-  {
-   "id": "a1287",
-   "title": "智谱辟谣 GLM-5.5 延期：上万张国产卡进展顺利",
-   "summary": "智谱高管否认 GLM-5.5 跳票传闻，称性能达 Fable 级、上万张国产 AI 卡训练进展顺利。",
-   "content": "这条本身是辟谣，但对你有间接价值：国产大模型的能力节奏，直接决定你毕业时能用什么水平的 API 和本地模型。传闻里提到的「蒸馏技术设限」如果成真，会影响国内模型迭代速度，进而影响你项目里模型选型的稳定性。实操建议是：不要把课设或毕设绑死在某个特定模型版本上，接口层做一层薄封装，换模型只改配置。这是软件工程里最朴素的依赖隔离思想，在 AI 应用里同样成立。",
-   "source": "极客公园",
-   "date": "2026-11-27",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**提醒你在 AI 项目里做依赖隔离，别把毕设绑死在一个模型版本上。**",
-   "courses": "《软件工程》架构设计中的依赖管理",
-   "tags": [
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 45,
-   "brief": [
-    "GLM-5.5 传闻延期被官方否认，训练进展正常",
-    "模型迭代节奏影响你项目的技术选型稳定性",
-    "建议在项目里对模型 API 做薄封装，便于替换",
-    "不要硬编码单一模型版本"
-   ],
-   "buzz": [],
-   "link": "http://www.geekpark.net/news/374546",
-   "cover": "img/a1287.webp"
-  },
-  {
-   "id": "a1278",
-   "title": "Vue 3 懒加载指令封装：IntersectionObserver + 滚动降级",
-   "summary": "用 IntersectionObserver 监听可视区域，降级为 getBoundingClientRect 加节流 scroll，封装成 Vue 3 的 v-lazy 指令。",
-   "content": "文章把图片/组件懒加载拆成三层：优先用 IntersectionObserver 监听元素进入视口，浏览器不支持时降级到 getBoundingClientRect + 节流 scroll 监听；再把这套逻辑包成 Vue 3 自定义指令 v-lazy，业务代码里只写 v-lazy=\"src\" 即可。对软件工程同学来说，这是「前端性能优化」最典型的落地场景：既能练指令生命周期（mounted/unmounted 里注册与销毁监听），又能理解为什么要节流、为什么要在组件卸载时 disconnect 观察者避免内存泄漏。建议拿自己的课设列表页改造一遍，用 Chrome Performance 面板对比改造前后的首屏加载与长任务耗时，把数据写进简历项目描述里。",
-   "source": "掘金",
-   "date": "2026-11-27",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "Vue 3",
-    "IntersectionObserver"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**把「懒加载」从背概念变成能写进简历的性能优化实操**",
-   "courses": "《Web 前端开发》课程设计中的列表页/图片墙可直接套用",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "优先 IntersectionObserver，不支持时降级 scroll + 节流",
-    "封装为 Vue 3 自定义指令，业务侧零侵入",
-    "注意 unmounted 中 disconnect，避免内存泄漏",
-    "用 Performance 面板量化优化前后差异"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7712766568035418122"
-  },
-  {
-   "id": "a1279",
-   "title": "Agent 上下文记忆怎么做：OM 摘要压缩机制拆解",
-   "summary": "作者复盘数月 Agent 实践，重点讲 mastra 的 OM 机制——消息超阈值后由小模型摘要替换，压缩块再超阈值时二次摘要。",
-   "content": "这篇是少见的「讲机制而非讲概念」的 Agent 实践总结。核心是 OM（Observation Memory）式上下文管理：未压缩消息累积到阈值，交给小模型做摘要并替换原文；被压缩的块再次膨胀到阈值，就做二级摘要，形成分层记忆。对软件工程学生，这本质是一个缓存淘汰 + 分层存储的工程问题：阈值怎么定、摘要 prompt 怎么写、如何保证摘要不丢关键信息，都是可以自己动手复现的。建议在毕设或课设里做一个最小 demo：接入任意 LLM API，实现「原始消息队列 + 摘要块队列」两级结构，记录 token 消耗对比。信息安全方向同学可顺带思考摘要过程中敏感信息残留的风险。",
-   "source": "掘金",
-   "date": "2026-11-27",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "LLM",
-    "mastra"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**理解 Agent 上下文管理的工程本质，做出可演示的记忆压缩 demo**",
-   "courses": "《人工智能导论》《软件工程》课程项目中的智能问答模块",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "OM 机制：超阈值消息由小模型摘要替换",
-    "压缩块再超阈值则二次摘要，形成分层记忆",
-    "可复现最小 demo：两级队列 + token 消耗对比",
-    "注意摘要环节的敏感信息残留问题"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7712884341617016886"
-  },
-  {
-   "id": "a1280",
-   "title": "T3 Code 评测：多 Agent 控制台到底值不值得装",
-   "summary": "T3 Code 只在「多 Agent 控制台」细分领域领先，它本身不训练模型、不自带 Agent，需先装好 Claude Code、Codex、Cursor 等工具。",
-   "content": "这篇的价值在于帮你省时间：它明确说清 T3 Code 的定位边界——不是模型、不是 Agent，而是一个把 Claude Code、Codex、Cursor 等多个编码 Agent 统一调度和展示的控制台。对正在用 AI 辅助写代码的同学，这解释了「为什么装了它还要装别的」这个常见困惑，也提示了选型逻辑：先确定你主力用哪个 Agent，再决定要不要控制台。建议做法是先用单一 Agent 跑通一个完整课设模块，遇到多任务并行、需要对比不同 Agent 输出时再引入控制台，否则只是增加配置成本。文中还对比了同类产品的用量与口碑，可作为团队协作场景的参考。",
-   "source": "掘金",
-   "date": "2026-11-27",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "AI 编程工具"
-   ],
-   "diff": 1,
-   "scene": "练手/求职准备",
-   "value": "**搞清 AI 编码工具链的分层，避免盲目堆工具**",
-   "courses": "《软件工程》实训中 AI 辅助编码环节的工具选型",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "T3 Code 是控制台，不是模型也不是 Agent",
-    "需自行安装 Claude Code / Codex / Cursor 等",
-    "单 Agent 够用时不必上控制台",
-    "多任务并行、对比输出时价值才显现"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7712807993284640803"
-  },
-  {
-   "id": "a1281",
-   "title": "DeepSeek App 双端上线聊天账单，收费信号还是用量透明？",
-   "summary": "DeepSeek 网页与 App 突然亮出聊天账单，网友猜测是否要开始收费。",
-   "content": "这条对学生的实际意义是「成本意识」：一旦主流大模型开始展示用量账单，说明按量计费或分层订阅是大概率方向，现在写代码时把 token 消耗当资源来管，将来不会被动。具体做法：调用任何 LLM API 时在封装层记录每次请求的输入/输出 token 与费用，做成简单日志；prompt 设计上避免无脑塞长上下文，能摘要就摘要。信息安全与管理专业同学还可关注账单数据本身的隐私边界——用量数据属于用户行为数据，采集与展示需符合最小必要原则。别只当八卦看，这是提醒你给项目加一层「成本可观测」的时机。",
-   "source": "量子位",
-   "date": "2026-11-27",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "LLM API"
-   ],
-   "diff": 1,
-   "scene": "课设/求职准备",
-   "value": "**提前建立大模型调用成本可观测的习惯，项目与面试都用得上**",
-   "courses": "《人工智能导论》实验中的 API 调用与成本核算",
-   "tags": [
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "主流大模型用量透明化，按量计费趋势明显",
-    "在 API 封装层记录 token 与费用日志",
-    "prompt 侧控制上下文长度即控制成本",
-    "用量数据采集需遵循最小必要原则"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/11/513305.html"
   }
  ],
  "jobs": [
