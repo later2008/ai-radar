@@ -1,6 +1,181 @@
 {
- "updatedAt": "2026-12-06 18:36",
+ "updatedAt": "2026-12-06 21:13",
  "news": [
+  {
+   "id": "a1428",
+   "title": "别再「保姆式」盯 AI 写代码：用 GitHub Issue 标签让编码 Agent 夜间自动交付",
+   "summary": "一位开发者把个人项目里的 issue 打上 agent-ready 标签，第二天早上大部分已被编码 Agent 写完、测完并合并。",
+   "content": "作者的做法不是坐在旁边一行行盯 AI 写代码，而是把任务「派发」出去：先在 GitHub issue 上写清验收标准，打上 agent-ready 标签，让编码 Agent 在夜间自主完成实现、测试与自检，早上只做 review 和合并。对我们最直接的启发是：用 AI 编程工具时，把精力花在「写清楚需求 + 定义验收条件」上，比实时纠错效率高得多。你可以在课程设计或开源练手项目里试一遍：把需求拆成 3-5 个带明确验收标准的 issue，交给 Agent 跑，再对比自己手写的耗时。注意：验收标准写不清，Agent 交付的代码基本不可用。",
+   "source": "DEV Community",
+   "date": "2026-12-06",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "GitHub",
+    "AI Coding Agent"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**学会「派单式」用 AI 编程，比实时纠错省一半时间**",
+   "courses": "《软件工程》需求与验收标准编写、课程设计项目实践",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "给 issue 打 agent-ready 标签 + 写清验收标准，是让 Agent 自主交付的前提",
+    "人只负责 review 与合并，避免实时 babysit 的低效",
+    "可在课设/开源项目中做一次「AI 派单 vs 手写」耗时对比",
+    "验收条件模糊时 Agent 产出质量会急剧下降"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Steer Your Coding Agents, Don't Babysit Them",
+   "link": "https://dev.to/helderberto/steer-your-coding-agents-dont-babysit-them-3l0m",
+   "cover": "img/a1428.webp"
+  },
+  {
+   "id": "a1429",
+   "title": "前核心研究员万字揭秘：OpenAI/Anthropic 底层架构接近 Kimi，后训练靠 30 人熬夜打补丁",
+   "summary": "一位前核心研究员披露大模型后训练的真实工程状态：架构趋同，差距主要靠小团队手工调优堆出来。",
+   "content": "这篇揭秘最值得软件工程和信息安全学生看的是「工程现实」而非八卦：头部模型的底层架构已经趋同，真正拉开差距的是后训练阶段的小团队工程能力——数据管线、评测集、回归测试、版本回滚，全靠几十人高强度打补丁。这和我们做工业软件、做后端系统是一回事：架构选型不是壁垒，工程规范、可复现的测试与迭代流程才是。建议在《软件工程》《机器学习导论》课程项目里，刻意练习「评测集 + 回归测试」这套方法，而不是只调模型参数。",
+   "source": "InfoQ中文",
+   "date": "2026-12-04",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [],
+   "value": "**看清「工程规范与评测体系」才是 AI 与软件项目的真正壁垒**",
+   "courses": "《软件工程》测试与迭代流程、《机器学习导论》模型评测",
+   "tags": [
+    "行业动态",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "头部大模型底层架构趋同，差距在后训练工程能力",
+    "后训练依赖数据管线、评测集、回归测试与版本管理",
+    "对工业软件/后端开发的启示：工程规范 > 架构选型",
+    "课程项目里应刻意练习评测集与回归测试"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/lohZSy8mWjkDdF4NXeUr?utm_source=rss&utm_medium=article",
+   "cover": "img/a1429.webp"
+  },
+  {
+   "id": "a1430",
+   "title": "电商广告模型的生成式演进与后训练实践（AICon 北京演讲）",
+   "summary": "一场面向工程落地的分享：生成式广告模型如何做后训练与线上部署。",
+   "content": "广告推荐是工业界最成熟的「模型 + 工程」场景之一，这场分享讲的是生成式模型在电商广告里的演进路径和后训练实践。对软件工程（工业软件实验班）的同学，价值在于看一个真实业务系统如何把模型嵌进在线服务：特征管线、离线训练、在线推理、A/B 实验、效果回滚，这套链路和工业软件里的数据采集—分析—控制闭环结构高度相似。建议在《数据库系统》《软件体系结构》课程设计里，参考它的分层思路画一遍自己的系统架构图，面试聊推荐/后端时也有话可说。",
+   "source": "InfoQ中文",
+   "date": "2026-12-05",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "推荐系统"
+   ],
+   "value": "**借广告推荐看清「模型如何嵌进在线业务系统」的完整链路**",
+   "courses": "《软件体系结构》分层设计、《数据库系统》数据管线",
+   "tags": [
+    "行业动态",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "生成式广告模型的后训练与线上部署实践",
+    "链路：特征管线→离线训练→在线推理→A/B 实验→回滚",
+    "与工业软件的数据闭环结构可类比",
+    "适合用来练习系统架构图与面试表达"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/KbBK5m4pi2umEDcbMzOm?utm_source=rss&utm_medium=article",
+   "cover": "img/a1430.webp"
+  },
+  {
+   "id": "a1431",
+   "title": "用了 AI 之后，我变得不幸福了：年轻人的 AI 困境",
+   "summary": "一篇讨论 AI 工具依赖如何影响工作节奏与心理状态的观察文章。",
+   "content": "这篇文章讲的不是技术，而是使用方式：AI 让产出变快，但也让人陷入「不断检查、不断重来」的循环，反而更累。对天天用 Copilot、Cursor 写课设的同学有现实意义——如果你发现自己 80% 时间在改 AI 生成的代码而不是想设计，说明用法错了。建议做两件事：一是给 AI 任务设定明确边界（只让它写测试、写样板、写文档），二是保留手写核心逻辑的习惯，面试手撕代码时不会露馅。信息安全方向同理：让 AI 生成扫描脚本可以，但漏洞判断必须自己过一遍。",
+   "source": "爱范儿",
+   "date": "2026-12-05",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "AI Coding Agent"
+   ],
+   "diff": 1,
+   "scene": "课设/求职准备",
+   "value": "**给 AI 划边界，别让工具反过来消耗你的时间**",
+   "courses": "《程序设计基础》核心逻辑手写训练、课程设计时间管理",
+   "tags": [
+    "AI工具",
+    "求职就业",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "AI 提速不等于省心，容易陷入反复检查的循环",
+    "给 AI 划定任务边界：测试、样板、文档优先",
+    "核心业务逻辑坚持手写，保住面试手撕能力",
+    "安全方向：AI 可写脚本，漏洞判定必须人工复核"
+   ],
+   "buzz": [],
+   "link": "https://www.ifanr.com/1698631?utm_source=rss&utm_medium=rss&utm_campaign",
+   "cover": "img/a1431.webp"
+  },
+  {
+   "id": "a1432",
+   "title": "鸿蒙生态共建：底座与应用如何互相托举",
+   "summary": "鸿蒙生态强调「好底座托举好应用」，共建者规模成为生态竞争关键。",
+   "content": "这条对前端方向的同学有实际参考价值：鸿蒙生态正在用「底座 + 伙伴应用」的方式扩张，意味着 ArkTS/ArkUI 相关岗位需求会跟着生态走。如果你在做课程设计或想加简历亮点，可以考虑用 ArkUI 写一个跨端小应用（如校园课表、实验室设备预约），既练声明式 UI，又能写进简历。注意别只停留在「跑通 Demo」：把状态管理、网络请求、本地存储三件套做完整，才经得起面试追问。对工业软件方向，可关注鸿蒙在设备侧的应用，但当前资料仍偏少。",
+   "source": "爱范儿",
+   "date": "2026-12-05",
+   "cat": "industry",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "HarmonyOS",
+    "ArkTS"
+   ],
+   "value": "**鸿蒙生态扩张带来前端新赛道，课设可顺手做简历项目**",
+   "courses": "《移动应用开发》声明式 UI 与跨端实践",
+   "tags": [
+    "前端开发",
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 50,
+   "brief": [
+    "鸿蒙以「底座 + 伙伴应用」扩张，ArkTS/ArkUI 岗位需求随之增长",
+    "课设可做校园类跨端小应用作为简历亮点",
+    "至少做完整状态管理、网络请求、本地存储三件套",
+    "工业设备侧鸿蒙资料仍偏少，谨慎投入"
+   ],
+   "buzz": [],
+   "link": "https://www.ifanr.com/1698898?utm_source=rss&utm_medium=rss&utm_campaign",
+   "cover": "img/a1432.webp"
+  },
   {
    "id": "a1425",
    "title": "用 LangChain+LangGraph+Gemini+PostgreSQL 搭一个能调工具的 AI Agent（附完整系列）",
@@ -26,7 +201,7 @@
     "通用开发",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "LangGraph 用状态图管理多轮对话与工具分支，比裸写 prompt 更可控",
@@ -3901,183 +4076,6 @@
    ],
    "buzz": [],
    "link": "https://www.qbitai.com/2026/11/513721.html"
-  },
-  {
-   "id": "a1315",
-   "title": "何小鹏谈人形机器人明年1月量产：车企的软件工程与嵌入式机会",
-   "summary": "小鹏披露人形机器人量产时间表，讨论车企在数据、量产与场景上的复用优势。",
-   "content": "抛开估值和口号，这条对工业软件实验班的同学有实际参考价值：车企做机器人，靠的是已有的实时控制、传感器融合、仿真测试和量产供应链能力，这些全是工业软件栈的东西。你可以顺着往下查三件事——机器人控制用什么中间件（ROS 2的实时性怎么解决）、仿真验证用什么工具链、量产阶段的测试与版本管理怎么做。哪怕只是把ROS 2跑通一个简单节点，在课设里加一个「仿真环境下的控制逻辑验证」，都比空谈具身智能强。注意：这是行业方向参考，不是让你现在转行做机器人。",
-   "source": "InfoQ中文",
-   "date": "2026-11-29",
-   "cat": "industry",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "ROS 2"
-   ],
-   "value": "**机器人量产的瓶颈是工业软件工程能力，这条给你一个可延伸的技术地图。**",
-   "courses": "《嵌入式系统》《工业软件》课程中结合实时控制与仿真验证讨论",
-   "tags": [
-    "工业软件",
-    "行业动态",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "车企做机器人的优势在实时控制、仿真与量产工程能力",
-    "可延伸了解ROS 2实时性、仿真工具链、版本管理",
-    "课设可加「仿真环境下的控制逻辑验证」模块",
-    "定位为方向参考，不必盲目转赛道"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/yBW8DMsxTdqOzpmqJCCZ?utm_source=rss&utm_medium=article",
-   "cover": "img/a1315.webp"
-  },
-  {
-   "id": "a1308",
-   "title": "生产级 SRE Agent 怎么落地？AICon 北京实战拆解",
-   "summary": "InfoQ 的 AICon 议题聚焦如何构建并实践生产级 SRE Agent，讲的是把 LLM 接入运维告警、根因分析、自动处置的工程路径。",
-   "content": "SRE Agent 不是「让大模型聊两句日志」，而是把告警聚合、指标查询、变更记录、Runbook 串成一条可审计的工具调用链：模型只负责决策与编排，执行交给受权限约束的脚本，每一步都要留痕、可回滚、有兜底人工确认。对信安专业同学，这正好是「最小权限 + 审计日志 + 提示注入防护」的实战题；对软件工程同学，则是一次把 API 编排、状态机、重试幂等写进真实系统的练习。建议课设直接做一个「告警→检索知识库→给出处置建议→人工确认执行」的小闭环，比背概念有用得多。",
-   "source": "InfoQ中文",
-   "date": "2026-11-29",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "LLM Agent",
-    "SRE"
-   ],
-   "value": "**把 Agent 从 demo 做到生产，考的是权限、审计和兜底，不是模型多聪明。**",
-   "courses": "《信息安全工程》《软件项目管理》：可作课程设计选题，练工具编排与安全边界设计。",
-   "tags": [
-    "信息安全",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "核心是把 LLM 当编排器，执行交给受权限约束的工具",
-    "必须设计审计日志、回滚与人工确认三道闸",
-    "信安方向重点：最小权限、提示注入、越权调用",
-    "课设可做「告警→检索→建议→确认执行」小闭环"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/0vENa5PmrC00iIImGgI6?utm_source=rss&utm_medium=article",
-   "cover": "img/a1308.webp"
-  },
-  {
-   "id": "a1309",
-   "title": "别再一行正则糊弄了：JS slugify 正确处理重音、Emoji 和撇号",
-   "summary": "大多数 slug 函数就是一行 replace 正则，遇到 é、emoji、中文撇号就翻车，这篇讲怎么用 Unicode 规范化 + 分词做对。",
-   "content": "正确姿势是三步：先用 String.prototype.normalize('NFKD') 把 é 拆成 e + 组合符，再用正则剥掉 \\p{M} 类组合标记，最后对 emoji 和标点做白名单过滤（可用 \\p{Emoji} 或 Intl.Segmenter 按字素切分，避免把家庭 emoji 拆成碎片）。撇号要区分直角引号和 U+2019，别一律删成空。这类细节在做博客系统、CMS、商品详情页 URL 时天天遇到，也是面试里「你写过工具函数吗」的经典追问。建议写一组含中文、德语变音、emoji 的测试用例，用 Vitest 跑通再提交。",
-   "source": "DEV Community",
-   "date": "2026-11-29",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "JavaScript",
-    "Unicode"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**一个 slug 函数写对，能同时体现你对 Unicode、正则和测试的掌握。**",
-   "courses": "《Web 前端开发》：作为工具函数练习，顺带练单元测试写法。",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "NFKD 规范化 + 剥离组合标记是处理重音的关键",
-    "emoji 用 Intl.Segmenter 按字素切，别按码点拆",
-    "撇号、引号要分类型处理，不能一律删",
-    "配一组多语言测试用例，Vitest 跑通"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Slugify Strings in JavaScript Without Breaking on Accents, Emoji, or Apostrophes",
-   "link": "https://dev.to/snappy_tools/slugify-strings-in-javascript-without-breaking-on-accents-emoji-or-apostrophes-3np5",
-   "cover": "img/a1309.webp"
-  },
-  {
-   "id": "a1310",
-   "title": "提示词里加一句话，Claude Code 的表现会变吗？有人复现了实验",
-   "summary": "作者复现了「任务框架是否影响 Claude Code 行为」的小型研究，结论比 HN 上的标题党说法克制得多。",
-   "content": "值得学的不是结论，而是方法：固定任务、只改提示词中的一句框架语、多次重复跑、记录 diff 和失败率，再判断差异是否超出随机波动。这恰恰是我们用 AI 编码工具时最缺的习惯——很多人改一次提示词觉得「好像变强了」就写进笔记。你可以拿自己的课设仓库做同样实验：同一 bug 修复任务，分别用「请修复」和「请先分析根因再修复」两种提示，各跑 5 次，统计通过率和改动行数。这套流程写进简历，比「熟练使用 Cursor」有说服力得多。",
-   "source": "DEV Community",
-   "date": "2026-11-29",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Claude Code",
-    "Prompt"
-   ],
-   "diff": 1,
-   "scene": "练手/简历加分",
-   "value": "**学会用实验方法评估 AI 工具，比迷信提示词模板更值钱。**",
-   "courses": "《软件工程》：可作为「工具评估与质量度量」小实践。",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "重点是实验方法：控制变量、重复多次、量化结果",
-    "别被 HN 标题党结论带跑，看原始数据",
-    "可拿自己课设仓库做提示词 A/B 实验",
-    "产出可写成简历里的「AI 编码工具评估」经历"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Does a note in the prompt change how Claude Code works? I reran a small version of the study",
-   "link": "https://dev.to/ahmad_dogar_7d098f5e48f72/does-a-note-in-the-prompt-change-how-claude-code-works-i-reran-a-small-version-of-the-study-3ikp",
-   "cover": "img/a1310.webp"
-  },
-  {
-   "id": "a1311",
-   "title": "谷歌新一代 TPU 发布，开发者却说：真正重要的不是芯片",
-   "summary": "InfoQ 报道谷歌新 TPU，开发者视角的关注点落在软件栈、编译器和推理框架的适配，而非硬件参数。",
-   "content": "对软件工程和信息安全学生，这条的价值在于提醒：算力新闻的落点是软件生态。新硬件能不能用，取决于 XLA/JAX 编译支持、推理框架的算子覆盖、量化格式兼容，以及你现有代码要不要改。工业软件方向尤其相关——很多仿真和 CAE 软件的性能瓶颈在数值库和内存布局，换硬件前先看有没有对应后端。建议关注官方发布里的「框架支持矩阵」而不是峰值算力，这决定了你实验室那台机器能不能跑起来。",
-   "source": "InfoQ中文",
-   "date": "2026-11-28",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "TPU",
-    "JAX"
-   ],
-   "value": "**新硬件能不能用，看的是软件栈适配，不是跑分。**",
-   "courses": "《高性能计算》《编译原理》：理解后端适配与算子覆盖的实际约束。",
-   "tags": [
-    "行业动态",
-    "工业软件"
-   ],
-   "featured": false,
-   "heat": 48,
-   "brief": [
-    "看硬件新闻先找框架/编译器支持矩阵",
-    "推理框架算子覆盖决定能不能真用上",
-    "工业软件性能瓶颈常在数值库而非芯片",
-    "别被峰值算力数字带偏"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/MrxlyksI1KxvEKLuCg5P?utm_source=rss&utm_medium=article",
-   "cover": "img/a1311.webp"
   }
  ],
  "jobs": [
