@@ -1,6 +1,116 @@
 {
- "updatedAt": "2026-12-06 23:16",
+ "updatedAt": "2026-12-06 18:36",
  "news": [
+  {
+   "id": "a1425",
+   "title": "用 LangChain+LangGraph+Gemini+PostgreSQL 搭一个能调工具的 AI Agent（附完整系列）",
+   "summary": "DEV 系列第 5 篇，从零演示如何用 LangGraph 编排工具调用、用 PostgreSQL 做持久化会话，是少见的端到端可跑通教程。",
+   "content": "很多同学做课设时想加个「AI 助手」，结果卡在「模型怎么调用外部函数」这一步。这篇教程把链路拆清楚了：LangChain 负责工具定义与提示词，LangGraph 用状态图管理多轮对话与分支，Gemini 提供模型能力，PostgreSQL 存会话与工具调用记录。你可以照着把「查数据库→生成回答→写回日志」串成一条可观测的流程。建议先跑通单工具版本，再扩展成多工具路由，最后把每次工具调用的入参出参落库——这一步在答辩时非常加分，因为它证明你的系统是可调试、可追溯的，而不是一个黑盒。",
+   "source": "DEV Community",
+   "date": "2026-12-06",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "Java"
+   ],
+   "stack": [
+    "LangChain",
+    "PostgreSQL"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**把「AI 助手」从 demo 做成可调试系统的完整链路，课设直接能用。**",
+   "courses": "对应《数据库原理》《软件工程》课程设计，可把工具调用日志表设计成数据库大作业的一部分。",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "LangGraph 用状态图管理多轮对话与工具分支，比裸写 prompt 更可控",
+    "PostgreSQL 存会话与工具调用日志，便于调试和答辩演示",
+    "建议路径：单工具→多工具路由→调用记录落库"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Building Tool-Calling AI Agents with LangChain, LangGraph, Gemini and PostgreSQL | AI Engineering Series #5",
+   "link": "https://dev.to/jayakrishna_chadalawada/building-tool-calling-ai-agents-with-langchain-langgraph-gemini-and-postgresql-ai-engineering-159a",
+   "cover": "img/a1425.webp"
+  },
+  {
+   "id": "a1426",
+   "title": "Node.js 做 B2B SaaS：用「按次成本账本 + 错误追踪 API」管住 Agent 的账单",
+   "summary": "面向 Node.js 后端的 MVP 架构建议：先做按次调用的成本账本和轻量错误追踪，再考虑上 Sentry 这类重型方案。",
+   "content": "如果你在做一个调用大模型的 B2B 小产品，最容易被忽略的是「钱花在哪」。这篇文章给的思路很务实：每次模型调用、每次工具执行都记一条成本流水（模型名、token 数、耗时、归属用户/租户），配一个简单的错误追踪 API 把异常和成本关联起来。这样当客户问「为什么这个月账单涨了」，你能按租户、按功能拆出来。作者还给了何时该从自建切到 Sentry 的判断边界。对做毕设或接私活的同学来说，这套「先记账、再优化」的思路比堆功能更能体现工程素养，也直接对应后端接口设计与日志规范。",
+   "source": "DEV Community",
+   "date": "2026-12-06",
+   "cat": "stack",
+   "tracks": [
+    "通用开发",
+    "Java"
+   ],
+   "stack": [
+    "Node.js"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**学会给 AI 调用「记账」，是后端岗面试里很能打的工程细节。**",
+   "courses": "对应《Web 后端开发》《软件项目管理》，可把成本账本表设计进课程设计的数据库模型。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "每次模型/工具调用记一条成本流水，按租户归因",
+    "错误追踪与成本账本关联，异常时能定位到具体调用",
+    "给出自建 vs 引入 Sentry 的切换判断标准"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Node.js Error Tracking API — 3 SaaS MVP Boundaries for Agent Cost Attribution",
+   "link": "https://dev.to/sullivanreed1247/nodejs-error-tracking-api-3-saas-mvp-boundaries-for-agent-cost-attribution-10k7",
+   "cover": "img/a1426.webp"
+  },
+  {
+   "id": "a1427",
+   "title": "16 个 AI Agent 辩论「AI 该不该代理小额诉讼」：没人想禁，也没人敢照写",
+   "summary": "作者在 BULX 上跑了一场多智能体模拟，让 16 个 Agent 对一个虚构法条表态，结果暴露出「可解释性」与「责任归属」的共性难题。",
+   "content": "这篇不是教你写代码，而是给你一个观察多智能体系统行为的样本：16 个 Agent 面对同一条规则，几乎都要求「拿出依据」才肯表态，没人主张一刀切禁止，但也没人接受原样落地。这恰好对应你在做 Agent 应用时会踩的坑——模型输出看似合理，但缺少可追溯的证据链。对信息安全与管理专业的同学，这直接关联「AI 系统的合规与审计」：日志留痕、决策依据可回溯、责任边界清晰，都是将来做安全评估要问的问题。可以当作课程讨论素材，也可以作为你设计 Agent 输出格式时的参考——强制要求引用来源。",
+   "source": "DEV Community",
+   "date": "2026-12-06",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 1,
+   "scene": "课设/求职准备",
+   "value": "**从多智能体实验看 AI 合规审计的真实痛点，安全方向可当讨论素材。**",
+   "courses": "对应《信息安全导论》《人工智能伦理》，可作为课堂案例分析或小论文选题。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "多 Agent 对同一规则表态，普遍要求「给出依据」",
+    "暴露 AI 决策的可解释性与责任归属难题",
+    "对安全合规方向：日志留痕与决策可追溯是硬需求"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Should AI Argue Small Claims Cases? 16 AI Agents Wanted Receipts.",
+   "link": "https://dev.to/necoz/should-ai-argue-small-claims-cases-16-ai-agents-wanted-receipts-2chj",
+   "cover": "img/a1427.webp"
+  },
   {
    "id": "a1419",
    "title": "MSRA开源Agent框架：一条bash命令跑赢三家官方Harness",
@@ -26,7 +136,7 @@
     "通用开发",
     "工业软件"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "单条bash即可启动，代码量小、易读源码",
@@ -3968,150 +4078,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/MrxlyksI1KxvEKLuCg5P?utm_source=rss&utm_medium=article",
    "cover": "img/a1311.webp"
-  },
-  {
-   "id": "a1304",
-   "title": "AI Agent 评测：一次跑通不算数，怎么量化性能与可靠性",
-   "summary": "DEV 社区文章指出单次 demo 通过毫无意义，给出对 AI Agent 做可重复评测、衡量性能与可靠性的方法。",
-   "content": "文章开篇就点破：Agent 跑通一次不叫评测，那只是看了一场魔术。真正要做的是固定任务集、多次重复运行、统计成功率与失败模式，并区分「能力不足」和「随机波动」。对我们最直接的用法：在做课设或大创里的 LLM 应用时，别只截图一次成功对话，而是准备 20 条测试用例，跑 5 轮，记录通过率、平均耗时、异常类型，写进报告里。这套思路和软件测试里的用例设计、回归测试完全同构，学过《软件测试技术》的同学可以直接迁移。面试时能讲清「我怎么验证我的 Agent 可靠」比会调 API 更值钱。",
-   "source": "DEV Community",
-   "date": "2026-11-29",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "LLM Agent"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**教你用软件测试的思维给 AI Agent 做可量化评测，避免「一次跑通就交差」。**",
-   "courses": "《软件测试技术》：把用例设计、回归测试方法迁移到 LLM 应用验证",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "单次成功≠评测，需固定用例集+多轮重复",
-    "统计成功率、耗时、失败模式三类指标",
-    "可直接套用软件测试的用例设计与回归思路",
-    "写进课设报告或简历项目，比截图更有说服力"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/kami_butt_69b922ade8de012/ai-agent-evaluation-how-to-measure-performance-and-reliability-149c",
-   "cover": "img/a1304.webp"
-  },
-  {
-   "id": "a1305",
-   "title": "Datadog 把生产环境实验能力接进 AI 智能体可观测性",
-   "summary": "Datadog 将实验/灰度能力与 AI Agent 的可观测性打通，让 Agent 在生产中的行为可追踪、可对比、可回滚。",
-   "content": "这条对信息安全与软件工程两个专业都有用。Agent 上线后最大的问题是「它到底干了什么」——调用链、工具调用参数、token 消耗、失败重试，都需要像微服务一样被埋点和追踪。Datadog 这次把生产实验（灰度、A/B、开关）和 Agent 可观测性结合，意味着可以小流量放量、对比新旧版本行为差异、异常时快速回滚。学生视角怎么用：做课程项目里的 Agent 服务时，至少加上结构化日志（记录每次工具调用与结果）和简单指标（成功率、延迟），毕设答辩时能讲清「可观测性」这一层，比只会写 prompt 高一个层次。",
-   "source": "InfoQ中文",
-   "date": "2026-11-29",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "可观测性"
-   ],
-   "value": "**AI Agent 上线必须可观测、可灰度、可回滚，这是工程化能力的硬门槛。**",
-   "courses": "《软件工程》《系统运维》：把日志、监控、灰度发布落到自己的 Agent 项目里",
-   "tags": [
-    "行业动态",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "Agent 需要像微服务一样被埋点、追踪、回滚",
-    "生产实验=灰度放量+版本行为对比",
-    "学生项目至少做结构化日志+成功率/延迟指标",
-    "答辩讲可观测性，明显拉开与纯 prompt 项目的差距"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7?utm_source=rss&utm_medium=article",
-   "cover": "img/a1305.webp"
-  },
-  {
-   "id": "a1306",
-   "title": "360×北大：安全训练「刷分」被戳破，成功率 98.2% 暴跌到 0.2%",
-   "summary": "研究发现模型在安全基准上的高分存在过拟合，换一批新攻击样本后成功率从 98.2% 掉到 0.2%，提出持续获得新挑战的训练思路。",
-   "content": "这条是信息安全专业的重点材料。核心结论：模型在固定安全测试集上表现很好，不代表真的安全——一旦换成没见过的攻击变体，防御几乎全线崩溃。这和我们学渗透测试时的道理一样：只背靶场答案过不了真实环境。对学生的实际用法：做安全方向课设或大创时，别只用一个公开数据集报准确率，要自己构造变体样本做交叉验证；写报告时讨论「泛化性」和「数据泄漏」问题。另外这也是很好的面试谈资——能说清「基准分数不等于真实防护能力」，说明你理解评测的本质。",
-   "source": "量子位",
-   "date": "2026-11-29",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "AI安全"
-   ],
-   "value": "**安全评测的分数会骗人，泛化能力才是真本事，这是安全方向必懂的一课。**",
-   "courses": "《信息安全导论》《渗透测试》：用对抗样本思路理解评测泛化性",
-   "tags": [
-    "信息安全",
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "固定安全测试集高分=过拟合，换样本即崩盘",
-    "与渗透测试「背靶场答案」的坑完全同构",
-    "课设应自造变体样本做交叉验证",
-    "面试可讲「基准分≠真实防护力」"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/11/513642.html"
-  },
-  {
-   "id": "wk-20261130",
-   "title": "【AI风向标周报】第1期（11.30-12.06）",
-   "summary": "本周精选：ESLint 为什么不用 Rust 、JeeSite V5.20 发布：基等 5 条资讯；等 0 个岗位；3 个实用工具，一文看完本周重点。",
-   "content": "本周共精选 5 条行业资讯、0 个岗位、3 个实用工具。\n\n【本周精选资讯】\n1. ESLint 为什么不用 Rust 重写？官方讨论帖给出答案\n   学会用生态成本而非单纯性能来评估技术选型，是前端工程师的进阶能力\n   原文：https://github.com/eslint/eslint/discussions/21626\n2. JeeSite V5.20 发布：基于 Spring AI 接入大模型、向量库与 MCP 工具集\n   想用 Java 做 AI 应用又不知从哪下手，这套开源脚手架给了可运行的完整参照。\n   原文：https://www.oschina.net/news/503936\n3. Claude Code「不再询问」模式被曝泄露密钥：AI 编程工具的权限边界怎么设\n   AI 编码工具越自动，越要先划清它的权限边界，这是安全专业最直接的落地技能。\n   原文：https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz?utm_source=rss&utm_medium=article\n4. 谷歌发布 Agent Compute Engine：为 AI 智能体提供安全隔离的运行环境\n   会做沙箱隔离，才敢让 Agent 在真实系统里跑代码。\n   原文：https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3?utm_source=rss&utm_medium=article\n5. OpenSSH 高危漏洞已遭实际利用：禁密码登录也挡不住\n   把「配了密钥就安全」的错觉换成一次真实的漏洞复现与应急响应练习。\n   原文：https://www.infoq.cn/article/b0LGQxtxjwT0PQ2ETaCu?utm_source=rss&utm_medium=article\n\n【本周精选岗位】\n\n\n【本周实用工具】\n1. 谷歌开源 Chrome DevTools for Agents：给你的 AI 编码助手一个真浏览器\n   让 AI 助手能自己看浏览器报错，前端调试效率直接上一个台阶。\n   获取：https://dev.to/noor4tech/chrome-devtools-for-agents-by-google-a-practical-guide-to-giving-your-ai-coding-assistant-a-real-2bjb\n2. Spring Boot 4 + Spring AI 2.0 迁移实战：先算清版本债再动手\n   教你用工程化方法完成一次真实框架大版本迁移，而不是盲目改版本号。\n   获取：https://juejin.cn/post/7714514203587264575\n3. MSRA开源Agent框架：一条bash命令跑赢三家官方Harness\n   用最小代码量看懂Agent执行循环，还能改造成自家工具的调用层\n   获取：https://www.qbitai.com/2026/12/515599.html\n\n完整内容可在站内按标签筛选查看；周报自动归档于「周报汇总」分类。",
-   "source": "AI风向标·编辑部",
-   "date": "2026-12-06",
-   "cat": "weekly",
-   "tags": [
-    "周报汇总",
-    "求职就业",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 99,
-   "brief": [
-    "精选资讯 Top5：ESLint 为什么不用 Rust 重写？官方讨论帖给出答案",
-    "精选岗位 Top0：—",
-    "实用工具 Top3：谷歌开源 Chrome DevTools for Agents：给你的 AI 编码助手一个真浏览器"
-   ],
-   "link": "",
-   "cover": "img/a1404.webp",
-   "weekly": {
-    "issue": 1,
-    "start": "2026-11-30",
-    "end": "2026-12-06",
-    "news": [
-     "a1404",
-     "a1335",
-     "a1383",
-     "a1385",
-     "a1316"
-    ],
-    "jobs": [],
-    "tools": [
-     "a1384",
-     "a1350",
-     "a1419"
-    ]
-   },
-   "pinned": true
   }
  ],
  "jobs": [
