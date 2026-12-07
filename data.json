@@ -1,6 +1,224 @@
 {
- "updatedAt": "2026-12-07 05:21",
+ "updatedAt": "2026-12-07 18:26",
  "news": [
+  {
+   "id": "a1439",
+   "title": "微软开源 Freehand：把 Agent 运行框架砍到只剩一个 bash",
+   "summary": "微软开源 agent harness「Freehand」，不给长系统提示词、不铺预制工具，只给一段环境说明和一个 bash，让模型自己决定一切。",
+   "content": "常规 agent 框架靠几十个预制工具和固定阈值决定「该记什么、该忘什么」，Freehand 反其道而行：只保留 bash 作为唯一执行入口，策略全交给模型。对软件工程学生来说，这是理解「工具调用/函数调用」本质的好样本——你可以对照 LangChain、Spring AI 的工具注册机制，思考「工具越多越强」是否成立。建议做法：clone 下来跑一个课设小任务（如批量重命名、日志分析），再自己加一层白名单沙箱，体会「给模型自由」与「可控性」的工程权衡，这正好是信息安全方向要盯的攻击面。",
+   "source": "开源中国",
+   "date": "2026-12-07",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "bash",
+    "Agent"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**用最小框架看清 agent 的本质是「模型+执行环境」，而不是工具堆砌**",
+   "courses": "《操作系统》/《软件工程》课程设计里可做命令行自动化小工具",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "信息安全"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "唯一执行入口是 bash，策略由模型自主决定",
+    "可与 LangChain / Spring AI 的工具注册机制对照阅读",
+    "适合做「最小可用 agent」的教学级参考实现",
+    "放开 shell 权限意味着沙箱与白名单必须自己补"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504114"
+  },
+  {
+   "id": "a1440",
+   "title": "Spring AI 实战坑：JSON 格式合法 ≠ 业务数据合法",
+   "summary": "一篇踩坑文指出：模型返回的 JSON 字段齐全、格式正确，业务上仍必须拒绝——校验逻辑不能交给模型。",
+   "content": "文章用一个客服助手场景说明：订单号格式对、必填字段全，但数据在业务上依然无效。这对写 Java 后端的同学是直接可用的经验——把大模型当「不可信输入源」，和对待前端表单、第三方接口一样处理。落地做法：在 Spring AI 的 ChatClient 输出后接一层 Bean Validation（@NotNull、@Pattern、自定义约束），再加业务规则校验（如订单状态机、金额区间），失败就走重试或降级。别用「让模型自己检查」代替服务端校验，那等于把安全边界交给概率。这套思路在《Java Web 开发》《软件测试》课设里可以直接复用。",
+   "source": "DEV Community",
+   "date": "2026-12-07",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring AI",
+    "Java"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**把「模型输出必须服务端校验」变成你的编码肌肉记忆**",
+   "courses": "《Java Web 开发》接口设计、《软件测试》异常用例设计",
+   "tags": [
+    "Java全栈",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "模型输出等同于不可信外部输入",
+    "Spring AI 输出后接 Bean Validation + 业务规则双层校验",
+    "校验失败要有重试/降级策略，不能静默通过",
+    "对应后端接口防脏数据的通用工程习惯"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Spring AI : Valid JSON Is Not Valid Business Data",
+   "link": "https://dev.to/iamrohit0229/spring-ai-valid-json-is-not-valid-business-data-23kn",
+   "cover": "img/a1440.webp"
+  },
+  {
+   "id": "a1441",
+   "title": "开源多 Agent 调度平台 Milletcode：把 AI 编程智能体装进同一工作台",
+   "summary": "InfoQ 分享开源多 Agent 调度平台 Milletcode 的实践，讲怎么统一编排多个编程智能体。",
+   "content": "单 agent 写代码已经常见，难点在于多个 agent 分工、上下文隔离与结果合并。Milletcode 的实践值得当作「多智能体编排」的入门读物：关注它如何定义任务拆分、如何传递上下文、如何避免两个 agent 改同一份文件冲突。对做课设的同学，实用路径是先在自己项目里手动模拟——一个 agent 写接口、一个写单测、一个做 code review，用 git 分支隔离，再去看平台怎么自动化。这类经验写进简历比「会用 Copilot」有分量得多，因为面试官问的是「你怎么保证多 agent 产出不互相打架」。",
+   "source": "InfoQ中文",
+   "date": "2026-12-07",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "Agent",
+    "Git"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**多智能体协作的工程难点在编排与冲突控制，不在模型本身**",
+   "courses": "《软件工程》团队协作与配置管理，可结合 Git 分支策略实践",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "聚焦多 agent 的任务拆分、上下文传递与冲突合并",
+    "可先在本地用 git 分支手动模拟多角色协作",
+    "面试高频追问：多 agent 产出如何保证一致性",
+    "适合作为毕业设计/团队项目的效率工具"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&utm_medium=article",
+   "cover": "img/a1441.webp"
+  },
+  {
+   "id": "a1442",
+   "title": "蚂蚁链开源零知识证明虚拟机 zkDTVM：一张显卡即可实时证明",
+   "summary": "蚂蚁链开源自研零知识证明虚拟机 zkDTVM，单张显卡即可实现实时证明生成。",
+   "content": "零知识证明过去门槛高在「证明生成慢、要专用算力」，zkDTVM 主打单卡实时证明，意味着普通实验室机器也能跑起来。对信息安全专业的同学，这是把《密码学》里「零知识证明」从公式变成可运行代码的机会：先用官方示例跑通一次证明/验证流程，理解电路、见证、公开输入这几个概念，再思考它能用在哪些场景——隐私转账、身份凭证不泄露原始数据、链上数据可用性验证。工业软件方向也可关注其虚拟机设计思路：如何在通用执行环境里嵌入密码学约束。不建议一上来啃源码，先跑通 demo 再读设计文档。",
+   "source": "量子位",
+   "date": "2026-12-07",
+   "cat": "tool",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "零知识证明",
+    "区块链"
+   ],
+   "diff": 3,
+   "scene": "练手/简历加分",
+   "value": "**把课本上的零知识证明变成能在自己机器上跑通的实验**",
+   "courses": "《密码学》《区块链技术》实验环节可直接引用",
+   "tags": [
+    "信息安全",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "单张显卡即可实时生成证明，硬件门槛大幅降低",
+    "适合作为《密码学》零知识证明章节的动手实验",
+    "典型应用：隐私凭证、链上验证、数据可用性",
+    "先跑通 demo 再读设计文档，别直接啃源码"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/515845.html",
+   "cover": "img/a1442.webp"
+  },
+  {
+   "id": "a1443",
+   "title": "黑马 1831 分钟 AI 大模型 + Agent 实战课：SmartVoyage 旅行智能体项目",
+   "summary": "黑马程序员发布从零到企业级 Agent 的完整视频课，含 SmartVoyage 旅行智能体项目与应届生面试讲解。",
+   "content": "这套课的价值不在「学 AI」，而在给没有项目经历的同学一个可讲的故事：一个带工具调用、带外部 API、带前后端的完整智能体应用。建议不要从头顺播，按「先跑通项目→再回看原理」的顺序：先把 SmartVoyage 跑起来，改一个自己的功能（比如换成校园周边游、接一个真实地图 API），再回头补 prompt 工程与工具调用细节。这样简历上写的是「我改造过」，而不是「我看过」。注意 1831 分钟体量很大，挑 Agent 编排、工具调用、接口联调几段即可，纯理论章节可跳过。",
+   "source": "B站·黑马程序员",
+   "date": "2026-12-07",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "Agent",
+    "Python"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**用一个能改、能讲的完整 Agent 项目补上你的简历空白**",
+   "courses": "《软件工程》课程设计、《Web 开发》综合项目可复用其架构",
+   "tags": [
+    "AI工具",
+    "求职就业",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "完整可运行的智能体项目，适合填补简历项目空白",
+    "建议先跑通再回看原理，避免顺播消耗时间",
+    "改造一个自己的场景比原样复现更有说服力",
+    "重点看工具调用、接口联调、前后端对接部分"
+   ],
+   "buzz": [],
+   "link": "https://www.bilibili.com/video/BV1vKkxzpEH7"
+  },
+  {
+   "id": "a1444",
+   "title": "GitHub Copilot Fusion 登顶编程智能体榜，成本仅三分之一",
+   "summary": "GitHub 介绍 Copilot Fusion 如何为每一轮任务动态选择模型、工作流与推理强度，在编程智能体指数上排名第一且成本大幅降低。",
+   "content": "值得关注的不是排名，而是它的调度思路：同一个编程任务的不同轮次，需要的模型能力和推理深度并不一样，Fusion 按轮动态分配。这个「按需分配算力」的思想，你在做课设时也能用——简单改样式用轻量模型，复杂重构再上强模型，能显著省 token。另外文章公开了评测方法与指标，可以当作「如何评估一个 AI 编程工具」的参考框架，写课程报告或做工具选型时直接引用。对求职而言，理解「成本/效果权衡」比会按 Tab 补全更能体现工程判断力。",
+   "source": "GitHub Blog",
+   "date": "2026-12-07",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Copilot"
+   ],
+   "value": "**学会按任务难度分配模型算力，是 AI 编程时代的成本意识**",
+   "courses": "《软件工程》工具选型与效率评估章节可引用其评测方法",
+   "tags": [
+    "AI工具",
+    "求职就业",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "按轮动态选择模型、工作流与推理强度",
+    "思路可迁移：简单任务用轻模型，复杂重构再上强模型",
+    "公开的评测指标可作为 AI 编程工具选型参考",
+    "面试可聊「效果与成本的权衡」这一工程判断"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+   "link": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+   "cover": "img/a1444.webp"
+  },
   {
    "id": "a1433",
    "title": "FreeCAD 26.3 发布，改为每年三版：工业软件实验班该装上了",
@@ -23,7 +241,7 @@
     "工业软件",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "FreeCAD 26.3 发布，官方改为每年三次发布",
@@ -3867,217 +4085,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/Oeojp7DL2UKxZQAvl450?utm_source=rss&utm_medium=article",
    "cover": "img/a1327.webp"
-  },
-  {
-   "id": "a1328",
-   "title": "Google AI 编程工具封号与涨价风波：依赖单一平台的代价",
-   "summary": "Google AI 编程服务出现封号申诉靠大 V 转发、涨价靠用户抓包发现的情况，引发开发者对平台依赖的讨论。",
-   "content": "事件本身是运营问题，但对学生有实打实的提醒：把课设、毕设的代码生成、补全全押在一个免费额度上，额度一改、账号一封，进度直接停摆。可行做法是——关键代码和提示词本地留档；至少准备两个可切换的模型入口（本地小模型或另一家 API）；把 AI 生成的部分当成草稿，自己过一遍再提交。信息安全方向还要注意：不要把含密钥、内网地址的代码贴进外部 AI 工具，这是真实发生过的泄露路径。",
-   "source": "InfoQ中文",
-   "date": "2026-11-30",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "AI 编程工具"
-   ],
-   "value": "**别把项目进度押在单一 AI 平台的免费额度上，留好备份与退路。**",
-   "courses": "《信息安全导论》中的数据泄露防范，以及日常开发工具选型",
-   "tags": [
-    "AI工具",
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "免费额度与账号策略随时可能变，别单点依赖",
-    "关键代码与提示词本地留档，准备备用模型入口",
-    "AI 生成代码必须自己审一遍再提交",
-    "切勿把密钥、内网信息贴进外部 AI 工具"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/vVGey0MX14ae87Yev4Pk?utm_source=rss&utm_medium=article",
-   "cover": "img/a1328.webp"
-  },
-  {
-   "id": "a1329",
-   "title": "Shopify 推出 Remote Dev：用 AI 协调移动应用开发流程",
-   "summary": "Shopify 发布 Remote Dev，把 AI 引入移动应用开发的协作与协调环节，面向多端并行开发的工程管理。",
-   "content": "Remote Dev 的定位不是写代码，而是协调：把任务拆分、环境准备、多端联调这些琐碎环节交给 AI 编排。对软件工程专业，这提供了一个观察点——AI 在开发中的价值正从“补全代码”转向“编排流程”。你们做小组课设时其实可以低成本模仿：用脚本或简单 Agent 自动跑构建、跑测试、汇总失败原因，减少组内沟通成本。移动端方向的同学可以关注它如何处理多端环境一致性问题，这是实际项目里最容易踩坑的地方。",
-   "source": "InfoQ中文",
-   "date": "2026-11-30",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "AI 编排",
-    "移动开发"
-   ],
-   "value": "**看清 AI 在开发中的新角色是流程编排，课设里就能低成本实践。**",
-   "courses": "《软件工程》课程项目中的构建与协作流程设计",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "AI 从代码补全转向开发流程编排",
-    "覆盖任务拆分、环境准备、多端联调",
-    "小组课设可用脚本模仿自动化构建与测试汇总",
-    "多端环境一致性是移动开发的实际痛点"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/p1T4GMO9EiC6Lz1AKswu?utm_source=rss&utm_medium=article",
-   "cover": "img/a1329.webp"
-  },
-  {
-   "id": "a1316",
-   "title": "OpenSSH 高危漏洞已遭实际利用：禁密码登录也挡不住",
-   "summary": "InfoQ 报道 OpenSSH 曝出已被在野利用的漏洞，即便服务器关闭密码登录、只开密钥认证，仍可能被绕过或提权。",
-   "content": "很多人以为 sshd_config 里把 PasswordAuthentication 设成 no 就安全了，这次事件正好打脸：攻击面在协议实现本身，不在认证方式。对信息安全与管理专业的同学，这是一次现成的实验素材——在虚拟机里搭两台 Linux，用 vulhub 或官方补丁对比复现，抓包看握手阶段的异常字段，再写一份「漏洞成因—影响面—修复建议」的应急响应报告。软件工程方向的同学则要记住运维底线：订阅发行版安全公告、用 ssh -V 核对版本、生产机禁止 root 直连、上 fail2ban 加日志告警。别只停留在「升级就完事」，能讲清攻击链才是加分项。",
-   "source": "InfoQ中文",
-   "date": "2026-11-30",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "OpenSSH",
-    "Linux"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**把「配了密钥就安全」的错觉换成一次真实的漏洞复现与应急响应练习。**",
-   "courses": "对应《网络安全技术》《操作系统安全》，可作漏洞复现实验与安全运维报告素材",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 88,
-   "brief": [
-    "漏洞已被实际利用，关闭密码登录不等于安全",
-    "复现实验可做漏洞分析+应急响应报告",
-    "运维侧：核对版本、禁 root 直连、日志告警"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/b0LGQxtxjwT0PQ2ETaCu?utm_source=rss&utm_medium=article",
-   "cover": "img/a1316.webp"
-  },
-  {
-   "id": "a1317",
-   "title": "上线前用这个 Skill 给项目做一次安全自查：别让大模型泛泛列 OWASP",
-   "summary": "掘金作者分享一个面向独立开发者的安全自查 Skill，解决通用大模型「只背 OWASP Top 10、报一堆假漏洞」的问题。",
-   "content": "自己写的课设、毕设、副业小站上线前，最怕的不是没功能，是 SQL 注入、越权、密钥硬编码。直接问大模型，它给你抄一遍 OWASP Top 10，或者报「缺少 CSP 响应头」这种噪音。这篇给的是可操作的 Skill 思路：把检查项结构化——输入校验、鉴权粒度、依赖版本、环境变量泄露、日志脱敏，逐项让模型对着代码给出「文件+行号+可利用路径」，而不是泛泛而谈。建议你拿自己的 Spring Boot 或 Node 项目跑一遍，把误报和真问题分开记录，形成一份个人 checklist。面试聊到安全开发时，这份清单比背概念有用得多。",
-   "source": "掘金",
-   "date": "2026-11-30",
-   "cat": "tool",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "LLM",
-    "OWASP"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「AI 帮我查漏洞」从空话变成一份可复用的上线前安全自查清单。**",
-   "courses": "对应《Web 安全》《软件工程》，可作为课程项目上线前的安全检查环节",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "解决大模型安全扫描假阳性高的问题",
-    "检查项结构化：输入校验/鉴权/依赖/密钥/日志",
-    "拿自己的课设项目实测并沉淀 checklist"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7713668099799400474"
-  },
-  {
-   "id": "a1318",
-   "title": "JeeSite AI 智枢开源：基于 Spring AI 2.x，模型/工具/智能体全后台配置",
-   "summary": "开源中国推荐 JeeSite AI 智枢，基于 Spring AI 2.x 实现，模型、工具、MCP 服务、向量库、智能体均在管理界面配置，业务侧通过对话或接口调用。",
-   "content": "对 Java 方向的同学，这个项目最大的价值是「可读的 AI 集成范式」：不用把 prompt 和模型调用写死在业务代码里，而是在后台维护模型、工具、知识库和智能体，业务系统通过统一接口消费。结构清晰、代码简洁，适合当 Spring AI 的入门源码来读——重点看它怎么做工具注册、怎么做多模型切换、怎么把 RAG 的向量库抽象出来。建议做法：拉下来本地跑通，然后把你课程设计里的「智能问答」模块替换成它的配置化方案，对比改造前后的代码量。工业软件实验班的同学可以想想：产线知识库问答能不能套这个架子。",
-   "source": "开源中国",
-   "date": "2026-11-30",
-   "cat": "stack",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Spring AI",
-    "RAG"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**给你一个能读懂的 Spring AI 工程样板，把「AI 功能」从硬编码改成可配置。**",
-   "courses": "对应《Java Web 开发》《软件体系结构》，可作为 Spring AI 集成与 RAG 的参考实现",
-   "tags": [
-    "Java全栈",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "Spring AI 2.x 实战参考，代码简洁可读",
-    "模型/工具/向量库/智能体后台配置，不写死在业务里",
-    "可替换课设中的智能问答模块做对比"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503888"
-  },
-  {
-   "id": "a1319",
-   "title": "RocketMQ-Rust 1.1.0 发布：26 项跨主机基准对比 Apache RocketMQ 5.5.0",
-   "summary": "RocketMQ 的独立 Rust 实现发布 1.1.0，改进存储路径、复制、gRPC Proxy 与客户端 API，并给出 26 项跨主机压测数据。",
-   "content": "消息队列是后端面试和工业软件数据采集都绕不开的组件。这个项目的看点不在「Rust 重写」本身，而在它公开的基准方法：26 项跨主机对比，覆盖吞吐、延迟、复制开销——这正是你写性能报告该学的姿势。建议两条路：一是把它当 RocketMQ 的学习材料，对照 Java 版理解存储与复制模型；二是拿它的 benchmark 脚本改造，在自己的两台云主机上跑一遍你课设里的消息中间件选型对比。工业软件方向尤其值得看：产线数据采集对消息可靠性和延迟敏感，能说清「为什么选这个、压测怎么做的」比会调 API 值钱。",
-   "source": "DEV Community",
-   "date": "2026-11-30",
-   "cat": "stack",
-   "tracks": [
-    "Java",
-    "工业软件"
-   ],
-   "stack": [
-    "RocketMQ",
-    "Rust"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**借一份公开的跨主机压测，学会给消息中间件做选型对比而不是只会调 API。**",
-   "courses": "对应《分布式系统》《工业数据采集》，可作消息中间件选型与性能测试案例",
-   "tags": [
-    "Java全栈",
-    "工业软件",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "独立 Rust 实现，Apache-2.0 许可",
-    "26 项跨主机基准，可学性能测试方法",
-    "对照 Java 版理解存储/复制/gRPC Proxy"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "RocketMQ-Rust 1.1.0 Released: 26 Cross-Host Benchmarks Against Apache RocketMQ 5.5.0",
-   "link": "https://dev.to/mxsm/rocketmq-rust-110-released-26-cross-host-benchmarks-against-apache-rocketmq-550-1ib3",
-   "cover": "img/a1319.webp"
   }
  ],
  "jobs": [
