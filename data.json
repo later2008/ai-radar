@@ -1,6 +1,235 @@
 {
- "updatedAt": "2026-12-08 21:49",
+ "updatedAt": "2026-12-09 08:42",
  "news": [
+  {
+   "id": "a1465",
+   "title": "Spring Boot 4 升级踩坑：Redis 序列化报 tools.jackson.databind 不存在怎么修",
+   "summary": "从 Spring Boot 3 升到 4.1.2 后编译失败，Jackson 3 包名迁移导致 Redis 序列化配置报错，文章给出排查与替换思路。",
+   "content": "Spring Boot 4 把默认 Jackson 从 2.x 换成 3.x，包名由 com.fasterxml.jackson 变成 tools.jackson，很多老代码里手写的 ObjectMapper、RedisSerializer 配置会直接编译不过。这篇记录了真实升级过程：先 ./mvnw clean compile 暴露全部报错，再逐个定位是哪个依赖还在拉 Jackson 2，最后把 RedisTemplate 的序列化器换成新包路径下的实现。对你的用处很直接——课程设计和毕设里 Redis 缓存几乎是标配，等你毕业进公司，接手的多半就是这种跨大版本升级的活。建议自己起一个 demo 工程，把 StringRedisSerializer 和 GenericJackson2JsonRedisSerializer 的替换亲手跑一遍，比看十篇文章都记得住。",
+   "source": "掘金",
+   "date": "2026-12-09",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring Boot",
+    "Redis"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**亲手做一次跨大版本升级，是简历上最容易被追问也最容易讲出细节的经历。**",
+   "courses": "《Java Web 开发》《企业级框架》课程设计里可直接复现该升级流程",
+   "tags": [
+    "Java全栈",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "Spring Boot 4 默认 Jackson 3，包名迁移到 tools.jackson",
+    "升级先跑 clean compile，让编译错误一次性暴露",
+    "重点检查 RedisTemplate 序列化器与第三方依赖传递的 Jackson 版本"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717074555014053926"
+  },
+  {
+   "id": "a1466",
+   "title": "Spring AOP 讲透：代理织入时机、切面顺序与 @Transactional 失效的五个根因",
+   "summary": "从 Bean 生命周期讲代理在哪一步织入、JDK 与 CGLIB 如何选、五种通知的真实顺序，以及事务注解失效的典型场景。",
+   "content": "面试被问「@Transactional 为什么没生效」，答「因为没走代理」只是及格线，能说清代理在 Bean 生命周期的哪个环节织入、JDK 动态代理和 CGLIB 各自适用什么条件，才是加分项。这篇把 AOP 拆成四块：代理织入点、代理方式选择、通知执行顺序、切面失效场景，最后落到 @Transactional 与自定义切面的先后关系——这直接决定你的日志切面能不能记录到事务回滚。建议边看边写：定义一个切面打印方法入参出参，再故意在同类内部调用一个带事务的方法，亲眼看到事务不生效，这个坑你踩过一次就再也不会在答辩时被问倒。",
+   "source": "掘金",
+   "date": "2026-12-09",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring",
+    "AOP"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**AOP 与事务是 Java 后端面试高频题，能讲清失效根因就赢过大多数应届生。**",
+   "courses": "《Java Web 开发》Spring 章节，可作为课程设计日志切面的实现参考",
+   "tags": [
+    "Java全栈",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "代理织入发生在 Bean 初始化后置处理阶段，理解它才能解释事务失效",
+    "JDK 代理基于接口，CGLIB 基于继承，同类内部调用绕过代理",
+    "五种通知的执行顺序与 @Transactional 的优先级关系要能画出来"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7716829206077079571"
+  },
+  {
+   "id": "a1467",
+   "title": "Datadog Java 生态现状报告：JVM 版本、框架与可观测性都在往哪走",
+   "summary": "Datadog 基于真实生产数据发布 Java 生态报告，覆盖 JDK 版本分布、框架采用率与运行时观测趋势。",
+   "content": "这类报告的价值不在结论，而在数据来源是海量真实生产环境，比任何教程都更能告诉你「企业里到底在用什么」。看的时候别通读，带着三个问题去查：主流生产环境跑的是 JDK 17 还是 21、Spring Boot 3 的渗透率到哪了、可观测性（指标/链路追踪）在 Java 服务里的普及程度。这三个答案直接决定你毕设技术选型该不该上 Spring Boot 3 + JDK 21，也决定你简历上写「熟悉 JVM 调优」时该准备哪些具体指标。建议把关键图表截图存进自己的技术笔记，面试聊技术选型时能说出「根据 Datadog 的报告，生产环境主流仍是……」会显得你关注真实工程世界。",
+   "source": "InfoQ中文",
+   "date": "2026-12-09",
+   "cat": "industry",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Java",
+    "Spring Boot"
+   ],
+   "value": "**用生产环境真实数据校准你的技术选型，避免学了一堆企业里没人用的东西。**",
+   "courses": "《Java 程序设计》《软件体系结构》中可作为技术选型案例引用",
+   "tags": [
+    "Java全栈",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "数据来自真实生产环境，比教程更能反映企业技术栈现状",
+    "重点看 JDK 版本分布、Spring Boot 3 采用率、可观测性普及度",
+    "可用于毕设选型论证和面试中的技术选型讨论"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/y5zV9xbHKlKOfXdvNqOa?utm_source=rss&utm_medium=article",
+   "cover": "img/a1467.webp"
+  },
+  {
+   "id": "a1468",
+   "title": "AI Agent 的身份安全治理：SailPoint 基于 AgentCore 的做法与启示",
+   "summary": "当 AI Agent 开始代表用户调用企业系统，身份认证与权限边界成为新的安全命题，文章介绍基于 AgentCore 的治理方案。",
+   "content": "信息安全方向的同学注意这个新战场：传统 IAM 管的是「人」，现在 Agent 也要有身份、有凭证、有最小权限。SailPoint 的做法是把 Agent 当作独立主体纳入身份治理体系——谁授权它、它能访问哪些资源、调用链如何审计。这和你们《访问控制》《身份认证》课上的 RBAC/ABAC 模型是同一套思路，只是主体从用户换成了程序。建议做两件事：一是把 Agent 身份类比成「服务账号」来理解，二是思考一个具体场景——如果毕设里接了大模型 API，你的密钥是怎么存的、有没有可能被前端泄露。这类岗位目前缺口大、竞争者少，安全专业同学值得提前布局。",
+   "source": "InfoQ中文",
+   "date": "2026-12-09",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "IAM"
+   ],
+   "value": "**Agent 身份治理是安全岗的新增量方向，早了解就是差异化竞争力。**",
+   "courses": "《访问控制技术》《身份认证与权限管理》可用作新型主体授权案例",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "AI Agent 需要独立身份、凭证与最小权限，本质是 IAM 的主体扩展",
+    "可类比服务账号理解 Agent 的授权与审计链路",
+    "安全专业可关注 Agent 身份治理这一新兴细分方向"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/4f6lMwhr64pRY1hEo9FZ?utm_source=rss&utm_medium=article",
+   "cover": "img/a1468.webp"
+  },
+  {
+   "id": "a1469",
+   "title": "Cloudflare CLI 1.0 发布：2900+ 命令，同时面向人和编码 Agent",
+   "summary": "Cloudflare 统一 CLI 工具 cf 1.0 正式 GA，覆盖全部产品线，官方定位是「给人用，也给编码 Agent 用」。",
+   "content": "这条值得看的是它的设计取向：一个 CLI 同时服务人类和自动化 Agent，意味着命令输出要结构化、要可被程序解析、要幂等可重放。对软件工程同学来说，这是「为机器消费者设计接口」的活教材——你写脚本时有没有考虑过输出 JSON 而不是彩色文本？实操建议：注册免费账号，用 cf 部署一个静态站点或 Workers 函数，全程走命令行不点控制台，体会一下声明式配置和幂等操作。工业软件实验班的同学尤其值得看它的命令组织方式，大型工业软件的 CLI 设计思路是相通的。",
+   "source": "开源中国",
+   "date": "2026-12-09",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "CLI"
+   ],
+   "diff": 1,
+   "scene": "练手/简历加分",
+   "value": "**学会用 CLI 完成全流程部署，是从「会写代码」到「会交付」的分水岭。**",
+   "courses": "《Web 开发》《云计算与部署》可作为命令行部署实践素材",
+   "tags": [
+    "通用开发",
+    "前端开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "统一 CLI 覆盖 Cloudflare 全产品线，2900+ 命令",
+    "设计上同时面向人类与编码 Agent，强调结构化输出与可自动化",
+    "适合练手：用 CLI 完成静态站点或 Workers 的完整部署"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504159/cloudflarecli-1-0-general-availability"
+  },
+  {
+   "id": "a1470",
+   "title": "长时运行 AI Agent 的上下文管理：别让它忘了你前面说的话",
+   "summary": "freeCodeCamp 教程讲解长会话 Agent 的上下文管理策略，解决早期需求被遗忘、指令需反复粘贴的问题。",
+   "content": "如果你用 Claude Code、Cursor 这类工具做过完整项目，一定遇到过：聊到第 50 轮，它开始忘记你最初定的目录结构和命名规范。这篇讲的是工程化解法——上下文分层（常驻的系统约束 vs 临时的任务上下文）、关键决策落盘成文件、定期摘要压缩历史。对你最实用的做法是：在项目根目录维护一个 AGENTS.md 或 CLAUDE.md，把技术栈、目录约定、禁止事项写死，每次新会话自动加载，比反复口头强调可靠得多。这个习惯现在就能用在课设和毕设上，也是团队协作里「让 AI 产出稳定」的关键。",
+   "source": "freeCodeCamp",
+   "date": "2026-12-08",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "LLM"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**管好上下文，AI 编程工具才能从「聊两句就忘」变成稳定的项目搭档。**",
+   "courses": "《软件工程》课程设计中可用于规范 AI 辅助开发流程",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "上下文分层：常驻约束与临时任务上下文分开管理",
+    "把项目约定写进 AGENTS.md/CLAUDE.md，新会话自动加载",
+    "长任务定期摘要压缩，避免关键决策被挤出窗口"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How to Manage Context for Long-Running AI Agents",
+   "link": "https://www.freecodecamp.org/news/how-to-manage-context-for-long-running-ai-agents/",
+   "cover": "img/a1470.webp"
+  },
+  {
+   "id": "a1471",
+   "title": "企业内做 AI Agent 的真实体感：老板预期与工程落地之间的落差",
+   "summary": "一线工程师复盘在企业内部长期研发 AI Agent 项目的经历，谈超高预期、落地成本与真实收益之间的差距。",
+   "content": "这篇不是唱衰 AI，而是一线工程师的落地复盘，价值在于帮你建立对「AI 项目」的正确预期。核心信息：企业内 Agent 项目失败往往不是模型不行，而是需求边界不清、评测缺失、维护成本被低估。对你有什么用？两条。第一，毕设或课设里做 AI 功能时，先想清楚「怎么判断它做对了」，没有评测集的 AI 项目在答辩时最容易被问穿。第二，找工作时遇到「AI 相关」岗位，能问出「你们的评测和迭代机制是什么」，说明你不是被概念忽悠的那类人。建议读完对照自己的项目，补一份最小评测清单。",
+   "source": "掘金",
+   "date": "2026-12-09",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**看清 AI 落地的真实成本，才不会在项目里把宝押错地方。**",
+   "courses": "《软件工程》《项目管理》中可作为需求分析与质量评估的反面案例",
+   "tags": [
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "企业内 Agent 项目失败多因需求边界、评测缺失与维护成本被低估",
+    "做 AI 功能前先定义「怎么算做对了」，准备最小评测集",
+    "面试 AI 岗位时主动问评测与迭代机制，体现工程思维"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717120272349184026"
+  },
   {
    "id": "a1461",
    "title": "HashiCorp 遭大规模供应链攻击：官方签名凭证疑似失窃，恶意软件或获有效签名",
@@ -24,7 +253,7 @@
     "信息安全",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "签名凭证泄露比漏洞更危险：恶意软件可获「官方签名」",
@@ -3863,237 +4092,6 @@
    ],
    "buzz": [],
    "link": "https://www.oschina.net/news/503963"
-  },
-  {
-   "id": "a1357",
-   "title": "给 1088 个工具页批量注入 FAQ 与结构化数据：一次幂等的 SEO 工程",
-   "summary": "站点上千个内容单薄的工具页，通过批量生成 FAQ 区块与 JSON-LD 结构化数据提升可索引语义，关键是整个流程可重复执行不产生脏数据。",
-   "content": "这个案例的技术点不在 SEO 本身，而在「幂等批处理」：1088 个页面要注入内容，跑第二遍不能重复插入、不能覆盖人工修改。做法是给每个页面算内容指纹，已注入且未变更的跳过，变更过的走更新分支，并记录批次日志便于回滚。对软件工程专业的同学，这是把课堂上的幂等性、可重入概念落到真实脚本里的好例子——用 Python 或 Node 写个脚本，读页面、判断状态、写入、记录，四步走。工业软件实验班的同学也可以类比：批量改配置、批量刷固件参数，本质是同一套幂等设计。",
-   "source": "掘金",
-   "date": "2026-12-02",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**用一个真实批处理案例，把「幂等」从课本概念变成能写出来的代码。**",
-   "courses": "《软件工程》《Web 开发》——批处理脚本与数据一致性练习",
-   "tags": [
-    "通用开发",
-    "前端开发"
-   ],
-   "featured": false,
-   "heat": 48,
-   "brief": [
-    "核心是幂等：重复执行不产生重复数据",
-    "用内容指纹判断跳过还是更新",
-    "批次日志是回滚的前提"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7714298092368314377"
-  },
-  {
-   "id": "a1358",
-   "title": "Tiny Context：给 Coding Agent 做带体积约束的轻量项目记忆",
-   "summary": "对比 Obsidian、Spec 框架与 IDE 规则后，作者实现了一套 L0–L3 分层、带大小上限的轻量读写方案，用来记录选型理由与设计边界。",
-   "content": "代码只记录「现在是什么样」，不记录「为什么这样」。作者把项目记忆分成 L0–L3 四层：L0 是当前任务的一句话目标，L1 是关键决策与理由，L2 是模块边界与接口约定，L3 是历史归档，每层都有字数上限，超了就往下一层压。这样 agent 每次只需读最上面两层就能接上上下文，不会把整个仓库塞进 prompt。实现上就是几个 Markdown 文件加一个读写脚本。对做课程设计或团队项目的同学，这套方法能解决「换个人接手就看不懂」的老问题，也顺便训练你把设计决策写清楚的能力。",
-   "source": "掘金",
-   "date": "2026-12-02",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**用分层加限额的方式管理项目上下文，人和 agent 都受益。**",
-   "courses": "《软件工程》——需求与设计文档的轻量化实践",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 44,
-   "brief": [
-    "L0–L3 分层记忆，每层设体积上限防止膨胀",
-    "只记录决策理由与边界，不重复代码本身",
-    "实现成本低，几个 Markdown 文件即可"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7714259524266115087"
-  },
-  {
-   "id": "a1344",
-   "title": "纯 TypeScript 把 3D STL 网格切成 AutoCAD R12 DXF 闭合多段线",
-   "summary": "一篇工程向实战文：用纯 TypeScript 实现 STL 三角网格切片，输出可被激光/等离子切割机读取的 R12 DXF 轮廓。",
-   "content": "客户或 Thingiverse 下载给你一个 3D 支架 STL，但车间机床只认平面 2D 的 AutoCAD R12 DXF——这是激光切割、等离子、CNC 铣床每天撞的墙。作者用纯 TypeScript 走完整条链路：解析 STL 三角面、按 Z 高度求交得到截面环、把散乱线段拼成闭合多段线、再序列化成 R12 版 DXF 的 POLYLINE 实体，并支持多层堆叠成一张轮廓表。对工业软件实验班的同学，这是「几何算法 + 文件格式 + 制造工艺」三合一的绝佳课设题：不用碰 CAD 内核，纯前端技术栈就能做出一个能真正被机床吃掉的工具，简历上比 CRUD 项目有辨识度得多。",
-   "source": "DEV Community",
-   "date": "2026-12-02",
-   "cat": "tut",
-   "tracks": [
-    "工业软件",
-    "前端"
-   ],
-   "stack": [
-    "TypeScript"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**用前端技术栈打通「3D 模型→机床可读 DXF」的工业链路，是工业软件方向最有辨识度的练手项目**",
-   "courses": "《计算机图形学》做网格求交与几何算法实验；《工业软件概论》理解 CAD/CAM 数据交换格式",
-   "tags": [
-    "工业软件",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "STL 三角网格按高度求交 → 截面环 → 闭合多段线，是 CAM 切片的核心算法",
-    "DXF R12 的 POLYLINE/VERTEX 实体结构简单，适合手写序列化器练格式解析",
-    "纯 TypeScript 实现，可直接跑在浏览器或 Node，无需 CAD 内核",
-    "延伸：多层堆叠可做地形等高线、激光轮廓分层加工"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Slicing 3D STL Meshes into Closed AutoCAD R12 DXF Polylines & Stacked Laser Contour Sheets in Pure TypeScript",
-   "link": "https://dev.to/cutpathcad/slicing-3d-stl-meshes-into-closed-autocad-r12-dxf-polylines-stacked-laser-contour-sheets-in-pure-2lpn",
-   "cover": "img/a1344.webp"
-  },
-  {
-   "id": "a1345",
-   "title": "AWS 用形式化逻辑给 AI Agent 上缰绳：把自然语言规则编译成数学约束",
-   "summary": "AWS 推出新工具，将开发者写的英文规则转成形式化约束，用于在运行时拦截 AI Agent 的越界行为。",
-   "content": "Agent 已经进了客服、代码生成等生产环境，但没人能可靠地阻止它乱来。AWS 的思路是把开发者写的「不许访问用户手机号」「转账前必须二次确认」这类自然语言规则，编译成数学化的形式化规约，在 Agent 执行动作时做硬性校验，而不是靠提示词祈祷它听话。对信息安全与管理专业的同学，这直接对应「安全策略的形式化表达与强制执行」这一课：策略不能只写在文档里，要能被机器判定。建议做法是拿一个开源 Agent 框架，自己实现一个简化版策略引擎——用 JSON Schema 或简单谓词描述允许的动作集合，在工具调用前拦截，这比背概念更能讲清「智能体治理」到底怎么落地。",
-   "source": "IEEE Spectrum AI",
-   "date": "2026-12-01",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**理解「Agent 安全靠形式化约束而非提示词」，是信息安全专业切入 AI 治理的正确姿势**",
-   "courses": "《信息安全导论》《访问控制技术》中作为策略形式化与强制执行的现实案例",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "核心思路：自然语言规则 → 形式化规约 → 运行时强制校验",
-    "解决的是 Agent 不可控问题，属于智能体治理的生产化落地",
-    "可自己动手实现简化版：工具调用前做策略谓词校验",
-    "对应安全策略表达、访问控制、最小权限等经典安全概念"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "AWS Bets Formal Logic Can Keep AI Agents in Line",
-   "link": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents"
-  },
-  {
-   "id": "a1346",
-   "title": "GitHub Copilot 代码审查内幕：多个独立 AI 审查员如何减少漏检与噪音",
-   "summary": "GitHub 官方拆解 Copilot code review 的架构：多个独立 AI 审查器并行，再合并结果以降低误报。",
-   "content": "Copilot 代码审查不是一个大模型扫一遍，而是多个相互独立的 AI 审查器各自看代码，再对结果做聚合与去噪——独立审查降低单点漏检，聚合环节压制误报。这篇官方文章值得读的原因在于它讲的是「多 Agent 协作 + 结果融合」的工程取舍，而不是模型能力吹嘘。对软件工程的同学，实用价值有两点：一是理解 PR 审查自动化的工作机制，知道它擅长什么（模式化缺陷、明显漏洞）不擅长什么（业务语义），别盲信也别全弃；二是这套「多路独立 + 聚合」的架构本身就是可复用的设计模式，你的课设里做代码检查工具、日志异常检测都能照搬。",
-   "source": "GitHub Blog",
-   "date": "2026-11-30",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 1,
-   "scene": "求职准备/课设",
-   "value": "**看懂 AI 代码审查的架构与边界，才能在团队里正确使用它而不是被它误导**",
-   "courses": "《软件工程》课程中结合代码评审与持续集成实践使用",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 64,
-   "brief": [
-    "多独立 AI 审查器并行 → 结果聚合去噪，是典型的多 Agent 融合架构",
-    "理解 AI 审查的能力边界：擅长模式化缺陷，弱于业务语义判断",
-    "「多路独立 + 聚合」是可迁移到课设的通用设计模式",
-    "建议在自己的 PR 流程中实测，记录它抓到与漏掉的 bug 类型"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "More agents, fewer blind spots: Inside GitHub Copilot code review",
-   "link": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-   "cover": "img/a1346.webp"
-  },
-  {
-   "id": "a1347",
-   "title": "怎么证明 Agent 真的交付了？用离线回执核对报告与来源",
-   "summary": "一篇实操文：故意改坏一份回执，从同一轮运行中区分「交付失败」「观测缺失」「回答错误」三种情况。",
-   "content": "Agent 说「已完成」，你怎么验证？这篇文章给了一个很工程的做法：用离线练习环境跑一轮任务，拿到回执与来源记录，然后故意篡改其中一份回执，看系统能否分辨出三种不同故障——交付真的失败了、日志没采到所以无法观测、以及 Agent 回答本身是错的。这三者混在一起是 Agent 系统上线后最要命的坑：你以为它在干活，其实它只是说得像。对软件工程和信息安全专业都直接有用：这是可观测性与审计追踪的基本功。建议在自己的课设项目里加一层「执行回执 + 来源引用」，并写一个篡改测试用例，答辩时能讲清系统如何自证。",
-   "source": "掘金",
-   "date": "2026-12-01",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**学会用回执与故障注入验证 Agent 是否真交付，是可观测性能力的硬通货**",
-   "courses": "《软件测试技术》做故障注入用例；《信息安全》讲日志完整性与审计",
-   "tags": [
-    "通用开发",
-    "信息安全",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "区分三类故障：交付失败 / 观测缺失 / 回答错误，是 Agent 可观测性的核心",
-    "方法：离线环境跑任务，篡改回执做故障注入测试",
-    "落地建议：给 Agent 的每个动作留执行回执与来源引用",
-    "对应审计追踪与日志完整性，是安全方向的通用能力"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7714196230298222655"
-  },
-  {
-   "id": "a1348",
-   "title": "微软 Ignite 2026：Copilot 变成「工作操作系统」，智能体治理进生产环境",
-   "summary": "微软把 Copilot 定位为工作入口层，并给出智能体在企业中规模化部署的治理方案。",
-   "content": "Ignite 2026 的信号很明确：Copilot 不再是一个侧边聊天框，而是被摆到「工作操作系统」的位置——统一入口、统一身份、统一权限，Agent 作为可被治理的执行单元挂在这一层下面。对准备求职的同学，这条的价值不在技术细节，而在看清企业级 AI 的落地形态：真正被采购的不是模型，而是「身份 + 权限 + 审计 + 编排」这套工程体系。这恰好是软件工程与信息安全两个专业的交集。建议在简历项目里体现这种思维：不要只写「我调了 LLM API」，而要写「我做了工具调用的权限边界与调用日志」，面试官一听就知道你懂生产环境。",
-   "source": "InfoQ中文",
-   "date": "2026-12-02",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**看清企业级 AI 卖的是治理体系而非模型，求职叙事要往工程与安全上靠**",
-   "courses": "《软件工程》《信息安全导论》中作为企业级系统架构与治理案例",
-   "tags": [
-    "行业动态",
-    "求职就业",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 56,
-   "brief": [
-    "Copilot 定位升级为统一工作入口层，Agent 成为被治理的执行单元",
-    "企业真正买单的是身份、权限、审计、编排这套工程体系",
-    "求职启示：项目描述要体现权限边界与调用日志，而非只写调 API",
-    "与 Agent 治理、零信任等安全概念直接相关"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/pCC6pesrYxWGuG0xVO1N?utm_source=rss&utm_medium=article",
-   "cover": "img/a1348.webp"
   }
  ],
  "jobs": [
