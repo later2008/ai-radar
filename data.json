@@ -1,6 +1,217 @@
 {
- "updatedAt": "2026-12-09 08:42",
+ "updatedAt": "2026-12-09 19:59",
  "news": [
+  {
+   "id": "a1472",
+   "title": "用原生 JavaScript + OpenAI API 手写 AI Agent 循环（不用框架）",
+   "summary": "freeCodeCamp 教程：不依赖任何 Agent 框架，用 JS 手写「模型请求动作 → 你的代码执行 → 回填结果」的循环，把 Agent 原理拆到最底层。",
+   "content": "很多人用 LangChain 之类的框架搭 Agent，却说不清循环里到底发生了什么。这篇教程用 OpenAI API + 原生 JavaScript 从零实现：定义工具 schema、解析模型返回的 function call、在本地执行函数、把结果拼回 messages 再请求，直到模型给出最终答案。全程无框架黑盒，你能看清 token 如何累积、循环何时终止、工具调用失败怎么兜底。建议在 Node 环境跑通后，把工具换成「查课表」「算 GPA」这类自己的小需求，再对比框架版实现，理解框架替你做了什么。",
+   "source": "freeCodeCamp",
+   "date": "2026-12-09",
+   "cat": "tut",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "JavaScript",
+    "OpenAI API"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**看懂 Agent 循环的每一行，比会调框架更能应对面试追问**",
+   "courses": "《Web 前端开发》《人工智能导论》：作为课程大作业的 AI 功能模块原型",
+   "tags": [
+    "前端开发",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "不依赖框架，纯 JS + OpenAI API 手写 Agent 主循环",
+    "覆盖工具定义、function call 解析、结果回填与终止条件",
+    "可把工具替换成自己的课设需求做二次练手"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Build AI Agents from Scratch with JavaScript",
+   "link": "https://www.freecodecamp.org/news/build-ai-agents-from-scratch-with-javascript/",
+   "cover": "img/a1472.webp"
+  },
+  {
+   "id": "a1473",
+   "title": "真实产线 PLC/SCADA 工程：冷库自动化、高速定尺切断机与工业条码集成",
+   "summary": "一线工程师复盘：教科书梯形图到了车间就失效——电压跌落、编码器线感应噪声、冷库压缩机频繁启停、RS-232 与热敏条码打印机的时序不匹配。",
+   "content": "工业软件实验班值得精读的一篇实战复盘。作者列出几个真实坑：长距离信号线的电压跌落导致输入误判；变频器与编码器同槽走线引入感应噪声，计数跳变；冷库压缩机因控制逻辑缺少回差与最小停机时间而短循环烧机；RS-232 与热敏打印机握手时序不匹配导致标签漏打。每条都给了排查思路：加回差与延时、分离动力线与信号线、用示波器看握手信号。这些正是课堂梯形图不会教、但进厂第一天就会遇到的工程细节，建议对照《可编程控制器》课程做笔记。",
+   "source": "DEV Community",
+   "date": "2026-12-09",
+   "cat": "industry",
+   "tracks": [
+    "工业软件"
+   ],
+   "stack": [
+    "PLC",
+    "SCADA"
+   ],
+   "value": "**把课堂梯形图与真实产线的差距一次看清，工业软件方向必读**",
+   "courses": "《可编程控制器原理及应用》《工业控制网络》：作为工程案例分析补充",
+   "tags": [
+    "工业软件",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "冷库压缩机短循环：控制逻辑要加回差与最小停机时间",
+    "编码器计数跳变多因动力线与信号线同槽，需分离布线",
+    "RS-232 与热敏打印机握手时序不匹配会造成标签漏打"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Real-World PLC & SCADA Engineering: Cold Storage Automation, High-Speed Cut-to-Length Machines, and Industrial Barcode Integration",
+   "link": "https://dev.to/mustafa_gkmen_d2f5ffd402/real-world-plc-scada-engineering-cold-storage-automation-high-speed-cut-to-length-machines-and-g41"
+  },
+  {
+   "id": "a1474",
+   "title": "用 A2A + Flutter + Serverpod 4 搭一个家庭网络安全监测全栈应用",
+   "summary": "freeCodeCamp 实战教程：从后端 Serverpod 4 到 Flutter 前端，接入 A2A 协议让多个 Agent 协作监测家庭网络异常，完整走通一个可部署的全栈项目。",
+   "content": "信息安全方向的同学可以把它当作「全栈 + Agent 协作」的综合作业模板。教程用 Serverpod 4 起后端（Dart 写服务端，自带 ORM 与 API 生成），Flutter 做前端，通过 A2A 协议让不同 Agent 分工：一个负责采集网络流量特征，一个负责判定异常并触发告警，前端展示事件流。重点不在炫技，而在看清多 Agent 之间如何定义消息格式、如何做任务交接与失败重试。建议先跑通示例，再把「异常判定」换成自己写的简单规则（如端口扫描特征），体会 Agent 编排与普通微服务调用的差别。",
+   "source": "freeCodeCamp",
+   "date": "2026-12-08",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Flutter",
+    "Dart"
+   ],
+   "diff": 3,
+   "scene": "课设/简历加分",
+   "value": "**一个项目同时练到全栈开发与安全监测，适合写进简历**",
+   "courses": "《网络安全技术》《移动应用开发》：作为综合课程设计选题参考",
+   "tags": [
+    "信息安全",
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "Serverpod 4 用 Dart 写后端，自动生成 API 与 ORM",
+    "A2A 协议定义 Agent 间消息格式与任务交接",
+    "可把异常判定替换为自写规则，作为课设改造点"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How to Build an Agentic Home Network Security System with A2A, A2UI, Flutter, Serverpod 4 and Antigravity",
+   "link": "https://www.freecodecamp.org/news/how-to-build-an-agentic-home-network-security-system/",
+   "cover": "img/a1474.webp"
+  },
+  {
+   "id": "a1475",
+   "title": "Unsafe Rust 与 FFI 实战：裸指针、未定义行为、Miri 与 C 绑定",
+   "summary": "系统级编程教程：当 Rust 需要直接操作硬件、调系统调用或对接 C 库时，如何用 unsafe 块、裸指针与 FFI 安全地跨越边界，并用 Miri 检测未定义行为。",
+   "content": "工业软件与信息安全都会碰到「和 C 库/硬件打交道」的场景。这篇讲清三件事：unsafe 块里哪些操作会引入未定义行为（悬垂指针、别名违规、未初始化内存）；如何用 extern \"C\" 声明并调用 C 函数、传字符串与结构体时的内存所有权归属；以及用 Miri 在测试阶段捕获 UB，而不是等线上崩溃。建议配合《程序设计基础》里的指针章节对照学习，先写一个最小的 C 函数绑定，再用 Miri 跑一遍看它报什么。对做嵌入式或安全审计方向的同学，这是绕不开的基本功。",
+   "source": "DEV Community",
+   "date": "2026-12-09",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Rust",
+    "C"
+   ],
+   "diff": 3,
+   "scene": "练手/求职准备",
+   "value": "**跨语言调用与内存安全是系统岗面试的高频深水区**",
+   "courses": "《程序设计基础》《系统安全》：指针与内存安全章节的进阶阅读",
+   "tags": [
+    "通用开发",
+    "信息安全"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "unsafe 块常见 UB：悬垂指针、别名违规、未初始化内存",
+    "extern \"C\" 绑定 C 库时的内存所有权与字符串传递",
+    "用 Miri 在测试阶段捕获未定义行为"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Unsafe Rust and FFI: Raw Pointers, Undefined Behavior, Miri, and C Bindings",
+   "link": "https://dev.to/eaglebk/unsafe-rust-and-ffi-raw-pointers-undefined-behavior-miri-and-c-bindings-54i5",
+   "cover": "img/a1475.webp"
+  },
+  {
+   "id": "a1476",
+   "title": "把 WordPress 汽车交易平台重构成 Node.js + React 的完整迁移复盘",
+   "summary": "一个真实项目从 WordPress 迁移到 Node.js + React 的取舍记录：数据模型怎么重建、分期付款与换车业务逻辑如何落到后端、SEO 与旧链接怎么保住。",
+   "content": "适合正在做课程设计、准备把「能跑的原型」升级成「像样的工程」的同学。作者面对的是一个有真实业务（现金购车、分期付款、车辆置换）的二手车平台，原站基于 WordPress，插件堆叠导致业务逻辑散落。重构时他把车辆、经销商、订单、分期计划拆成独立数据模型，用 Node.js 提供 REST 接口，React 重做前端，并专门处理了旧 URL 重定向与 SEO 元数据迁移。值得学的是迁移顺序：先冻结旧站写入、双写校验、再切流量。建议对照自己的课设，想想数据模型该怎么拆。",
+   "source": "DEV Community",
+   "date": "2026-12-09",
+   "cat": "stack",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "Node.js",
+    "React"
+   ],
+   "value": "**看懂一次真实技术栈迁移的取舍，课设升级工程化有参照**",
+   "courses": "《Web 应用开发》《数据库原理》：数据建模与前后端分离案例",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "业务逻辑从 WordPress 插件中剥离，重建为独立数据模型与 REST 接口",
+    "迁移顺序：冻结写入 → 双写校验 → 切流量",
+    "旧 URL 重定向与 SEO 元数据是迁移中最易被忽略的部分"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Rebuilding a Car Marketplace: WordPress to Node.js and React",
+   "link": "https://dev.to/oluwaseyi_oshunwusi_e168a/rebuilding-a-car-marketplace-wordpress-to-nodejs-and-react-36fj",
+   "cover": "img/a1476.webp"
+  },
+  {
+   "id": "a1477",
+   "title": "信通院全球大模型评测：代码能力专项前十仅 MiniMax M4 一款国产模型",
+   "summary": "中国信通院公布全球大模型测试结果，代码能力专项 TOP10 中国产模型仅剩 MiniMax M4，各家代码能力强弱分化明显。",
+   "content": "这条对准备用 AI 辅助写代码的同学有直接参考价值：不同模型在代码任务上的差距比通用对话大得多。评测显示代码能力专项前十中，国产模型只有 MiniMax M4 入围，说明选模型时不能只看「谁家发布会的跑分」。实用建议：日常写 Java、前端时，同一段需求分别丢给两三个模型，看谁能一次给出可编译、边界处理完整的代码，再固定用那个；涉及安全审计类代码（如输入校验、加密调用）尤其要人工复核，别信模型自评。把评测维度（正确性、可维护性）当作你选工具的检查表。",
+   "source": "量子位",
+   "date": "2026-12-09",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**给你一个选 AI 编程助手的客观依据，别再只看发布会跑分**",
+   "courses": "《软件工程》：作为开发工具选型与代码质量保障的讨论素材",
+   "tags": [
+    "AI工具",
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "代码能力专项前十中国产模型仅 MiniMax M4 入围",
+    "模型间代码能力差距远大于通用对话差距",
+    "选型建议：用自己真实需求横向对比，安全相关代码必须人工复核"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/516148.html"
+  },
   {
    "id": "a1465",
    "title": "Spring Boot 4 升级踩坑：Redis 序列化报 tools.jackson.databind 不存在怎么修",
@@ -25,7 +236,7 @@
     "Java全栈",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "Spring Boot 4 默认 Jackson 3，包名迁移到 tools.jackson",
@@ -3890,208 +4101,6 @@
    ],
    "buzz": [],
    "link": "https://juejin.cn/post/7714514203587264575"
-  },
-  {
-   "id": "a1351",
-   "title": "ty 1.0 发布：Rust 写的 Python 类型检查器，已被 OpenAI 广泛部署",
-   "summary": "Astral（uv、Ruff 团队）推出 ty 1.0，Rust 实现的 Python 类型检查器兼语言服务器，定位替代 mypy/Pyright，已在 OpenAI 内部大规模使用。",
-   "content": "ty 用 Rust 重写类型检查，速度是卖点，但对你更实际的意义是：它同时是 LSP，能直接接进 VS Code、Neovim 做实时类型提示。安装只需 uv tool install ty 或 pipx，然后在项目里跑 ty check 就能看到和 mypy 类似的报错，配置走 pyproject.toml。如果你写过 Python 脚本做数据处理、爬虫或 AI 调用，加一层类型标注再用 ty 检查，能提前抓出 None 传参、返回值类型不符这类低级 bug。顺带一提，Astral 已被 OpenAI 收购整合进 Codex，说明「工具链 + AI」是当前明确的就业方向。",
-   "source": "开源中国",
-   "date": "2026-12-02",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Python",
-    "Rust"
-   ],
-   "diff": 1,
-   "scene": "练手/课设",
-   "value": "**给你的 Python 项目加一道静态类型防线，顺便认识现代工具链的工程思路。**",
-   "courses": "《Python 程序设计》——课程作业加类型标注并用 ty 检查",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "Rust 实现，检查速度显著快于 mypy",
-    "自带 LSP，可直接接入编辑器做实时提示",
-    "配置写在 pyproject.toml，迁移成本低"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503991/astral-ty-1-0"
-  },
-  {
-   "id": "a1352",
-   "title": "Claude Code hooks 静默失败的 7 个常见坑",
-   "summary": "hooks 是 agent 在长会话里唯一不会「忘记」的规则，但配置错了不会报错，只会悄悄失效——文章列出 .claude/settings 里最常见的七类错误。",
-   "content": "很多人给 Claude Code 配了 hook 想拦住危险命令，结果 agent 照做不误，因为 hook 根本没触发，而且没有任何报错。文章总结的坑包括：事件名大小写或拼写不符、matcher 正则没匹配到实际工具名、脚本没有可执行权限、脚本输出格式不符合约定导致判定被忽略、路径用了相对路径而工作目录不对、超时设置过短被静默跳过、以及多个 hook 冲突时后者覆盖前者。排查方法很土但有效：在脚本第一行加日志输出，确认到底有没有被调用。对已经在用 AI 编程工具写课设的同学，这是把「看起来安全」变成「真的安全」的必要一步。",
-   "source": "DEV Community",
-   "date": "2026-12-02",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Claude Code"
-   ],
-   "diff": 2,
-   "scene": "练手/求职准备",
-   "value": "**让你给 AI 编程工具设的护栏真正生效，而不是自我安慰。**",
-   "courses": "《信息安全导论》——讲访问控制与策略落地时作为案例",
-   "tags": [
-    "AI工具",
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "hook 失效不报错，必须靠日志确认是否被调用",
-    "重点检查事件名、matcher 正则、脚本权限三项",
-    "多 hook 并存时注意覆盖与执行顺序"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "7 mistakes that make Claude Code hooks fail silently",
-   "link": "https://dev.to/yeogreenji/7-mistakes-that-make-claude-code-hooks-fail-silently-9kn",
-   "cover": "img/a1352.webp"
-  },
-  {
-   "id": "a1353",
-   "title": "Discord 用 Rust 重写桌面与移动客户端，采用 Zed 的 GPU 加速渲染框架",
-   "summary": "Discord 放弃 Electron 路线，基于 Zed 的 GPUI 框架用 Rust 重写全平台客户端，换取更低内存占用与更高渲染帧率。",
-   "content": "这条对前端和通用开发方向的同学有直接参考价值：Electron 打包的桌面应用内存高、启动慢是老问题，Discord 的选择是换成 Rust + GPU 直接渲染的 GPUI。文章讲到的关键取舍是——UI 层从 Web 技术栈迁到自绘框架，意味着组件、布局、文本渲染都要重做，但换来的是滚动和动画不再掉帧。你不必照搬，但要知道这个趋势：桌面端「Web 套壳」正在被原生渲染方案分流。如果你在做毕业设计里的桌面工具，可以对比 Tauri（Rust + 系统 WebView）和 GPUI 两条路，前者迁移成本低得多，后者性能上限更高。",
-   "source": "InfoQ中文",
-   "date": "2026-12-02",
-   "cat": "industry",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "value": "**理解桌面客户端从 Web 套壳转向原生渲染的架构趋势，为技术选型提供依据。**",
-   "courses": "《人机交互界面设计》《Web 前端开发》——桌面应用技术选型讨论",
-   "tags": [
-    "前端开发",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "Electron 套壳 vs 原生 GPU 渲染的架构取舍",
-    "GPUI 是 Zed 开源的 Rust UI 框架",
-    "个人项目更现实的折中是 Tauri"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/9uzbbB9UVpvkRs5wgKXc?utm_source=rss&utm_medium=article",
-   "cover": "img/a1353.webp"
-  },
-  {
-   "id": "a1354",
-   "title": "JetBrains 把代码智能交给 Agent：走出 IDE 窗口",
-   "summary": "JetBrains 推进代码智能能力从 IDE 内部走向可被 Agent 调用的服务形态，改变「编辑器即入口」的既有格局。",
-   "content": "过去代码补全、重构、跳转定义都锁在 IDE 窗口里，JetBrains 的新方向是把这些能力做成 Agent 可调用的接口，让外部 agent 也能拿到语义级的代码理解。对学生的实际影响是：你未来写代码的入口可能不再只是打开 IDEA，而是一个能读你整个工程、按指令改多文件的 agent。这意味着基本功的重心在转移——读懂调用链、判断改动影响面、写好可被机器理解的注释与测试，比记快捷键更值钱。建议现在就在 IDEA 里练习用结构化方式组织代码（清晰的包结构、单一职责的类），因为 agent 越强，代码结构越乱的项目越难被正确修改。",
-   "source": "InfoQ中文",
-   "date": "2026-12-02",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "Java"
-   ],
-   "stack": [],
-   "value": "**看清 IDE 与 Agent 的边界正在消融，提前调整自己的编码习惯与能力重心。**",
-   "courses": "《软件工程》——讨论开发工具演进对工程规范的影响",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "代码智能从 IDE 内置能力变成可被 Agent 调用的服务",
-    "入口变化意味着工程结构清晰度更重要",
-    "多文件改动的审查能力成为核心竞争力"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/AMagQR0OG5ktWENMNg1R?utm_source=rss&utm_medium=article",
-   "cover": "img/a1354.webp"
-  },
-  {
-   "id": "a1355",
-   "title": "VS Code 1.143 把 Agent 设为默认，第一天该改的五个设置",
-   "summary": "新版 VS Code 默认开启 agent 能力，作者给出上手首日建议调整的五项配置，避免 agent 越权操作工作区。",
-   "content": "默认开启意味着你没主动同意，agent 就已经能读你的文件、跑命令了。文章建议第一天就改的五项大致围绕：把自动执行命令的权限收回到手动确认、限制 agent 可访问的目录范围、关闭不需要的自动上下文收集、明确哪些文件类型禁止修改、以及给敏感项目单独配一份工作区级设置。做法是在 settings.json 里逐项覆盖，而不是靠 UI 点选，这样配置能随项目走、进版本库。对正在用 AI 辅助写课设的同学，这是最省事的风险控制：五分钟配置，避免 agent 误删或误改你还没提交的代码。",
-   "source": "DEV Community",
-   "date": "2026-12-02",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "VS Code"
-   ],
-   "diff": 1,
-   "scene": "练手/课设",
-   "value": "**五分钟配置，把 AI 编程助手的权限关进笼子里。**",
-   "courses": "《程序设计基础》——课程项目配置开发环境时顺手完成",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "默认开启不等于默认安全，先收紧命令执行权限",
-    "用工作区级 settings.json 让配置随项目走",
-    "限制可访问目录，避免误改无关文件"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "VS Code 1.143 Makes Agents the Default. Five Settings I'd Change on Day One",
-   "link": "https://dev.to/mango7777/vs-code-1143-makes-agents-the-default-five-settings-id-change-on-day-one-574b",
-   "cover": "img/a1355.webp"
-  },
-  {
-   "id": "a1356",
-   "title": "Verre 0.5.1：14MB 原生 Rust 的 AI 编程 CLI 统一客户端",
-   "summary": "基于 Rust 与 Tauri 2 的轻量客户端，把本机已登录的 Claude Code、Codex、Cursor、Gemini CLI 等二十余种 AI 编程工具统一到一个界面。",
-   "content": "主程序约 14MB，不打包 Electron 也不带 Node 运行时，靠系统原生 WebView 渲染——这本身就是个值得学的技术选型案例。功能上它扫描你本机已安装并登录的各类 AI 编程 CLI，在一个窗口里切换调用，省去开一堆终端。对同时用多个免费额度工具的学生比较实用：哪个额度用完就切下一个。安装走 GitHub Release 下载对应平台包即可。注意它只是前端壳，实际调用仍走你本机已配置的 CLI 和密钥，所以安全性取决于你原本的配置。想学 Tauri 的同学也可以直接读它的源码，是个体量适中的实战样本。",
-   "source": "开源中国",
-   "date": "2026-12-01",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Rust",
-    "Tauri"
-   ],
-   "diff": 1,
-   "scene": "练手/课设",
-   "value": "**一个轻量壳把多个 AI 编程工具收进一个窗口，同时是 Tauri 的现成教材。**",
-   "courses": "《移动应用开发》《桌面应用开发》——Tauri 架构案例参考",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 54,
-   "brief": [
-    "14MB 体积，Tauri 2 + 系统 WebView，无 Electron",
-    "统一调度本机已登录的二十余种 AI 编程 CLI",
-    "源码可作为 Tauri 桌面开发的学习样本"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503963"
   }
  ],
  "jobs": [
