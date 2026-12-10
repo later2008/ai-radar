@@ -1,6 +1,178 @@
 {
- "updatedAt": "2026-12-10 12:14",
+ "updatedAt": "2026-12-10 21:59",
  "news": [
+  {
+   "id": "a1487",
+   "title": "LangChain Tools 实战：把函数调用写成可复用工具",
+   "summary": "掘金教程拆解 LangChain 中 Tools/Function Calling 的输入输出定义与调用方式，是给 Agent 接上「手脚」的第一课。",
+   "content": "很多同学做课设时把大模型当聊天框用，其实真正能落地的是「模型 + 工具」。这篇教程从 Tools 的概念讲起：工具就是明确定义了输入输出的可调用函数，模型负责决定调哪个、传什么参数，你的代码负责真正执行。跟着敲一遍，你能把「查数据库」「读本地文件」「调天气接口」封装成标准工具，再挂到 Agent 上跑通一次完整链路。建议用 Python 环境配合一个免费 API Key 练手，重点理解参数 schema 怎么写、返回值怎么回灌给模型。做完这一步，你的课设就能从「问答 Demo」升级成「能干活的小助手」。",
+   "source": "掘金",
+   "date": "2026-12-10",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "LangChain",
+    "Python"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**花两小时跑通工具调用，你的课设就能从聊天框变成能干活的 Agent。**",
+   "courses": "对应《人工智能导论》/《软件工程课程设计》，可作为智能应用模块的技术选型",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "Tools 本质是带输入输出 schema 的可调用函数",
+    "Function Calling 让模型决定调用哪个工具、传什么参数",
+    "建议亲手封装查库/读文件/调接口三类工具",
+    "是从聊天 Demo 迈向可用 Agent 的最小闭环"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717540726210150438"
+  },
+  {
+   "id": "a1488",
+   "title": "Spring AI Agent 解读：用 Java 把 Agent 写成类型安全的图",
+   "summary": "掘金长文剖析 Spring AI 的 Agent 抽象——模型加一套「挽具」，把流程编排成类型安全的图结构。",
+   "content": "Java 方向的同学注意：Agent 不是 Python 的专利。这篇文章的核心观点是「一个 agent = 一个模型 + 一套挽具（harness）」，而挽具里最难工程化的部分，Spring AI 用「图」来建模——节点是步骤，边是流转条件，全程类型安全、可测试、可调试。相比手写 if-else 串 Prompt，图结构让多步推理、条件分支、失败重试都有明确落点。建议结合你熟悉的 Spring Boot 项目改造一个小场景，比如「工单分类 → 查知识库 → 生成回复」，体会依赖注入和单元测试在 Agent 开发里的价值。这也是 Java 全栈简历上很能打的一个亮点。",
+   "source": "掘金",
+   "date": "2026-12-10",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring AI",
+    "Java"
+   ],
+   "diff": 3,
+   "scene": "简历加分/课设",
+   "value": "**Java 同学做 Agent 的正确姿势：用 Spring AI 的图结构替代手写 Prompt 拼接。**",
+   "courses": "对应《Java Web 开发》/《软件体系结构》，可作为课程设计中的智能工作流模块",
+   "tags": [
+    "Java全栈",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 82,
+   "brief": [
+    "Agent = 模型 + 挽具，工程难点在挽具",
+    "Spring AI 用类型安全的图描述多步流程",
+    "节点/边建模让分支、重试、调试有落点",
+    "适合把 Spring Boot 项目改造成智能工作流"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717523443017760811"
+  },
+  {
+   "id": "a1489",
+   "title": "AWS 押注 DuckDB：Agent 查数据将共用一套查询语言",
+   "summary": "re:Invent 上 AWS CEO 反复强调 DuckDB，目标是让开发者和 AI Agent 用同一套 SQL 调动云上数据分析服务。",
+   "content": "这条行业动态值得工业软件和通用开发方向的同学留意。DuckDB 是嵌入式分析型数据库，单机就能跑、无需部署服务，这几年在数据分析圈快速走红。AWS 在 re:Invent 上把它推到主舞台，释放的信号是：未来 Agent 要自己查数据，就需要一个轻量、标准、可嵌入的查询层，而不是让每个 Agent 各写一套取数逻辑。对你的直接用处是——课程设计里做数据分析模块，不必上重型数据库，DuckDB 加几行 SQL 就能处理 CSV/Parquet；面试聊「数据密集型应用」时，这也是个能讲出深度的话题。",
+   "source": "极客公园",
+   "date": "2026-12-10",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "DuckDB"
+   ],
+   "value": "**课设做数据分析别再上重型数据库，DuckDB 几行 SQL 就能搞定。**",
+   "courses": "对应《数据库原理》/《大数据分析》，可作为课程设计的数据处理层选型",
+   "tags": [
+    "通用开发",
+    "工业软件",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "DuckDB 是嵌入式分析库，单机可跑、无需部署",
+    "AWS 希望开发者与 Agent 共用一套查询语言",
+    "课设做数据分析可直接用 DuckDB 处理 CSV/Parquet",
+    "是面试聊数据架构时的加分话题"
+   ],
+   "buzz": [],
+   "link": "http://www.geekpark.net/news/375231",
+   "cover": "img/a1489.webp"
+  },
+  {
+   "id": "a1490",
+   "title": "谷歌放开企业级 Agent，把 OpenAI 与 Claude 变成自家插件",
+   "summary": "InfoQ 报道谷歌全面开放企业级 Agent 能力，并支持把竞品模型作为插件接入，Agent 平台的互操作性格局生变。",
+   "content": "这条对求职准备有实际参考价值。谷歌把企业级 Agent 平台放开，同时允许 OpenAI、Claude 作为插件接入，说明大厂在争的不是「谁的模型强」，而是「谁的 Agent 平台成为入口」。对软件工程和信息安全专业的同学意味着两件事：一是企业级应用会越来越多地围绕 Agent 编排层开发，掌握工具调用、权限控制、审计日志这些工程能力比背模型参数更有用；二是多模型接入意味着密钥管理、数据出境、调用链审计成为新的安全议题，信安方向可以顺着这条线找毕业设计题目。",
+   "source": "InfoQ中文",
+   "date": "2026-12-10",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**大厂争的是 Agent 平台入口，你要练的是编排、权限与审计这些工程能力。**",
+   "courses": "对应《软件工程》/《信息安全管理》，可作为毕业设计选题方向参考",
+   "tags": [
+    "通用开发",
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "竞争焦点从模型能力转向 Agent 平台入口",
+    "竞品模型可作为插件接入，互操作性增强",
+    "工程侧更看重工具调用、权限、审计能力",
+    "多模型接入带来密钥管理与调用链审计的新安全问题"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/dd9EKWeQLqQYxIRDAJYf?utm_source=rss&utm_medium=article",
+   "cover": "img/a1490.webp"
+  },
+  {
+   "id": "a1491",
+   "title": "金融科技场景下 React/Next.js 前后端错误追踪方案怎么选",
+   "summary": "DEV 文章从 React/Next.js 前端加 Node.js API 的实际形态出发，讨论可搜索的异常服务与业务实验台账如何配合。",
+   "content": "前端方向的同学做课设或实习时，最容易忽略的就是错误追踪——线上报错了只能靠用户截图。这篇文章给的判断标准很实用：一套错误追踪方案能不能用，取决于「捕获、聚合、复盘」三件事能否回答一次故障的来龙去脉。作者建议把可搜索的异常服务与业务侧自己的记录表结合，而不是指望一个工具包打天下。你可以先在 Next.js 项目里接入 Sentry 之类的免费额度，练习给错误打标签、按版本聚合、配置告警；再思考金融这类强合规场景为什么对数据留存和脱敏有额外要求。",
+   "source": "DEV Community",
+   "date": "2026-12-10",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "React",
+    "Next.js"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**给项目接上错误追踪，是从「能跑」到「能维护」的分水岭。**",
+   "courses": "对应《Web 前端开发》/《软件测试》，可作为课程设计的质量保障模块",
+   "tags": [
+    "前端开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "错误追踪要能回答捕获、聚合、复盘三件事",
+    "异常服务需与业务侧记录表配合使用",
+    "先在 Next.js 项目接入免费额度练手打标签与告警",
+    "强合规场景额外关注数据留存与脱敏"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Practical React Next.js Frontend Backend Error Tracking API Choice for Fintech",
+   "link": "https://dev.to/florianblake3536/practical-react-nextjs-frontend-backend-error-tracking-api-choice-for-fintech-4pa5",
+   "cover": "img/a1491.webp"
+  },
   {
    "id": "a1483",
    "title": "Vercel 为 AI Agent 重做前端基建：React/Vue/Svelte 共用一套交互行为",
@@ -25,7 +197,7 @@
     "前端开发",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "Agent UI 行为层与框架解耦，React/Vue/Svelte 共用",
@@ -3931,175 +4103,6 @@
    "lang": "en",
    "origTitle": "Agent harnesses need their eBPF",
    "link": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/"
-  },
-  {
-   "id": "a1365",
-   "title": "谷歌把 Agent Substrate 和 gVisor 捐给 CNCF：给大规模 AI 智能体加安全沙箱",
-   "summary": "谷歌将面向 AI 智能体的 Agent Substrate 与容器沙箱 gVisor 捐赠给 CNCF，为大规模智能体运行提供隔离与安全保障。",
-   "content": "智能体（Agent）能自己调工具、跑代码，一旦失控就是安全事故。这次捐赠的意义在于：Agent 的执行环境开始有开源、可审计的隔离方案，gVisor 用用户态内核拦截系统调用，把不可信代码关进沙箱。对信息安全专业的你，这是一份现成的「AI 系统安全」案例：沙箱边界怎么划、权限怎么最小化、审计日志留什么。做课设时若涉及「让程序自动执行外部输入」，可以照这个思路设计隔离层，而不是直接 exec。",
-   "source": "InfoQ中文",
-   "date": "2026-12-03",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "gVisor",
-    "Kubernetes"
-   ],
-   "value": "**理解 AI 智能体的安全隔离模型，是信安方向做 AI 系统时的核心加分项。**",
-   "courses": "对应《操作系统》《系统安全》，可作课程报告中的沙箱隔离案例分析。",
-   "tags": [
-    "信息安全",
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "gVisor 用用户态内核做系统调用隔离，是理解沙箱原理的好样本",
-    "Agent 执行外部代码/工具时必须有权限边界与审计",
-    "CNCF 托管意味着有开源文档和社区实践可跟"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/7KBTOH5BoUymFbTDxA0a?utm_source=rss&utm_medium=article",
-   "cover": "img/a1365.webp"
-  },
-  {
-   "id": "a1366",
-   "title": "用 FastAPI + Vue3 从零搭一个「一人公司」工作台，5 个阶段全跑通",
-   "summary": "作者用 FastAPI 后端加 Vue3 前端，把选题、草稿、数据统计等碎片流程做成一套自用工作台，并复盘了 5 个迭代阶段。",
-   "content": "这是一篇难得的「全链路小项目」实录：先设计三张表（账号、内容、状态），再写 FastAPI 接口，最后 Vue3 页面串起来。它解决的正是课设最容易翻车的地方——需求碎、状态乱、没有数据模型。你可以直接照搬它的做法：先画表结构再写代码，用状态字段驱动页面，接口按资源划分。技术栈轻、依赖少，一台笔记本就能跑，适合当《Web 开发》课程设计或简历里的个人项目，比 CRUD 商城更有说服力。",
-   "source": "掘金",
-   "date": "2026-12-03",
-   "cat": "tut",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "FastAPI",
-    "Vue3"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**一套可直接复用的「小团队工作台」全栈模板，课设和简历都能用。**",
-   "courses": "对应《Web 应用开发》《数据库原理》，可作课程设计参考架构。",
-   "tags": [
-    "前端开发",
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "先定数据表再写接口，避免边写边改",
-    "FastAPI 自动生成接口文档，前后端联调省事",
-    "状态字段驱动 UI，是工作流类项目的通用套路"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7714718621200908338"
-  },
-  {
-   "id": "a1367",
-   "title": "跟着 Rspack 源码学 Rust（八）：struct 存数据，impl 定义怎么用数据",
-   "summary": "从 Rspack 源码的模块图节点出发，讲清 struct 字段、初始化简写，以及 impl、Self、关联函数和方法接收者的用法。",
-   "content": "Rust 的数据与行为是分开的：struct 只描述「有什么」，impl 块才定义「能做什么」。这篇用真实工程代码讲三件事：字段简写初始化怎么写、Self 和关联函数（类似其他语言的静态方法）怎么区分、&self 与 self 接收者对所有权的影响。对工业软件实验班的同学，Rust 正在进入构建工具、嵌入式与高性能中间件，早一点把所有权和 impl 搞顺，后面读源码才不卡。建议边看边在本地把示例敲一遍，重点体会方法接收者不同带来的借用差异。",
-   "source": "掘金",
-   "date": "2026-12-03",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "练手/课设",
-   "value": "**用真实工程源码入门 Rust 的所有权与方法体系，比纯语法教程更抗遗忘。**",
-   "courses": "对应《程序设计基础》《系统级编程》，可作 Rust 选修或实验补充材料。",
-   "tags": [
-    "通用开发",
-    "工业软件"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "struct 管数据，impl 管行为，是 Rust 组织代码的基本单位",
-    "分清 self / &self / &mut self 才能过借用检查",
-    "关联函数不带 self，常用来做构造器"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7714700730655604745"
-  },
-  {
-   "id": "a1368",
-   "title": "Laravel 官方推出 Laravel Rust，宣称快 18 倍",
-   "summary": "Laravel 官方博客发布《Introducing Laravel Rust》，把 PHP 框架生态向 Rust 延伸，性能宣称提升显著。",
-   "content": "主流 Web 框架开始把热点迁到 Rust，这不是第一次，但 Laravel 这种「开发者体验优先」的框架动手，信号很明确：性能敏感路径用 Rust 写扩展、业务层继续用熟悉语言，正在成为常规做法。对学 Java/前端的你，启示是别把语言当身份——接口契约、分层设计、性能剖析这些能力跨语言通用。可以拿它当《软件工程》里的技术选型案例：什么该下沉、什么该留在上层，边界怎么定。不必现在就去学，但要能讲清这类架构取舍。",
-   "source": "掘金",
-   "date": "2026-12-03",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Rust",
-    "PHP"
-   ],
-   "value": "**看懂「框架 + 原生扩展」的混合架构取舍，面试聊技术选型时有话说。**",
-   "courses": "对应《软件工程》《Web 应用开发》，可作技术选型与架构演进案例。",
-   "tags": [
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "热点路径下沉到 Rust、业务层保留原语言，是常见混合架构",
-    "技术选型要看收益与维护成本，不是只看跑分",
-    "跨语言的核心能力是接口设计与性能分析"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7714700730655260681"
-  },
-  {
-   "id": "a1369",
-   "title": "CopilotKit/OpenBot：可自托管的开源 AI 机器人框架（1.4 万星）",
-   "summary": "TypeScript 编写的开源 AI Bot 方案，可自托管、可定制，号称能接入任意智能体、模型与工具。",
-   "content": "想做「自己的 AI 助手」而不是调个 API 就完事，这类框架值得读源码：它把模型调用、工具注册、会话状态、前端组件拆成可替换模块。对软件工程专业，价值在于看一个成熟 TS 项目怎么组织插件式架构、怎么做类型约束。建议用法：本地跑起来，接一个国产模型 API，把工具注册那层改成自己的课设业务（比如查课表、查图书），就是一个能演示的 AI 应用。注意自托管意味着安全责任也归你，鉴权和密钥管理别省。",
-   "source": "GitHub",
-   "date": "2026-12-03",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "TypeScript"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**拿现成开源框架改出自己的 AI 应用，比从零造轮子更快出成果。**",
-   "courses": "对应《Web 应用开发》《软件工程》，可作课程设计基础框架。",
-   "tags": [
-    "AI工具",
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "插件式架构：模型、工具、前端组件均可替换",
-    "适合作为「AI 应用开发」课设的骨架",
-    "自托管要自己负责鉴权与密钥安全"
-   ],
-   "buzz": [],
-   "link": "https://github.com/CopilotKit/OpenBot",
-   "cover": "img/a1369.webp"
   }
  ],
  "jobs": [
