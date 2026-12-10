@@ -1,6 +1,166 @@
 {
- "updatedAt": "2026-12-09 19:59",
+ "updatedAt": "2026-12-10 00:40",
  "news": [
+  {
+   "id": "a1478",
+   "title": "Spring Boot + Netty 手把手搭建高并发即时通讯服务",
+   "summary": "从 Java 三种 IO 模型讲到 Netty 事件驱动，再落到实时通讯选型与代码实现，是一条完整的 IM 服务练手链路。",
+   "content": "文章按「IO 基础 → Java 三种 IO 模型 → Netty 初识 → 实时通讯方案选型 → 代码实现」推进，正好补上课堂里讲得少、面试又爱问的 Netty 部分。建议这样用：先跑通文中的最小 Echo/心跳示例，再自己加三样东西——用户在线状态表、消息离线补发、简单鉴权握手，这三步做完就是一个能写进简历的 IM 小项目。重点理解为什么长连接比轮询省资源、粘包拆包怎么处理，这两点面试高频。",
+   "source": "掘金",
+   "date": "2026-12-09",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring Boot",
+    "Netty"
+   ],
+   "diff": 3,
+   "scene": "课设/简历加分",
+   "value": "**一个能独立跑通并写进简历的 Java 高并发长连接项目模板**",
+   "courses": "对应《Java 程序设计》《计算机网络》，可作课程设计或毕业设计的技术底座",
+   "tags": [
+    "Java全栈",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "覆盖 BIO/NIO/AIO 三种模型对比，是 Java 网络编程课的直接延伸",
+    "Netty 的 ChannelPipeline、编解码器是理解长连接的关键",
+    "建议在示例上自行扩展在线状态、离线消息、鉴权三个模块",
+    "粘包拆包与心跳机制是面试常考点"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717134246784565275"
+  },
+  {
+   "id": "a1479",
+   "title": "Copilot 每任务 4.13 美元 vs 12.61 美元：官方数据我重算了一遍",
+   "summary": "作者复算 GitHub Copilot Fusion 的成本对比，确认 67.2% 降幅成立，但提醒这是 API 列表价而非订阅账单。",
+   "content": "这类文章的价值不在结论，而在「敢自己算一遍」的方法。作者把 GitHub 公布的单任务成本拆开重算，指出 4.13 与 12.61 的差距成立，但口径是 API 列表价，不等于你实际付的订阅费——这正是很多技术宣传里最容易糊弄人的地方。对软件工程和信息安全同学都实用：以后评估任何 AI 工具、写选型报告、做毕设成本分析，都要先问「这个数字的计价口径是什么」。可以拿它当一次数据核验的练习范本。",
+   "source": "DEV Community",
+   "date": "2026-12-10",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**教你识破 AI 工具成本宣传的口径陷阱，选型报告不再被数字带跑**",
+   "courses": "对应《软件工程》中的成本估算与技术选型章节，可作案例分析素材",
+   "tags": [
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "演示如何对厂商公布的成本数据做独立复算",
+    "关键提醒：API 列表价 ≠ 实际订阅账单",
+    "可迁移到任何技术选型报告的成本论证",
+    "培养「先看口径再看结论」的工程判断力"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "$4.13 vs $12.61: Copilot Fusion math, checked",
+   "link": "https://dev.to/frankchu/413-vs-1261-copilot-fusion-math-checked-2l84",
+   "cover": "img/a1479.webp"
+  },
+  {
+   "id": "a1480",
+   "title": "4 分钟看懂：古法编程和 AI 编程，你属于哪个物种",
+   "summary": "用轻松的方式对比手写代码与 AI 辅助编程两类工作方式，适合当入门期的自我定位参考。",
+   "content": "视频不长，但抛出的问题值得认真想：你现在写的代码，有多少是「理解后写的」，有多少是「AI 生成后能跑就行」的？对软件工程学生来说，AI 编程提效是真的，但基本功塌方也是真的——调试、读源码、定位线上问题，这些能力 AI 替不了。建议看完做个小实验：挑一个课设功能，先自己手写一遍，再让 AI 写一遍，对比两者差异，你会清楚自己哪块在偷懒。",
+   "source": "B站·林粒粒呀",
+   "date": "2026-12-08",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 1,
+   "scene": "练手",
+   "value": "**帮你判断自己是在用 AI 提效，还是在用 AI 掩盖基本功缺口**",
+   "courses": "对应《程序设计基础》，可作为编程学习方法论的课外补充",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "对比手写与 AI 辅助两种编程工作方式",
+    "提醒 AI 提效不能替代调试与源码阅读能力",
+    "建议做「同一功能手写 vs AI 写」的对照实验",
+    "适合低年级学生建立学习节奏"
+   ],
+   "buzz": [],
+   "link": "https://www.bilibili.com/video/BV1D1k9z8EUT"
+  },
+  {
+   "id": "a1481",
+   "title": "从用插件到写插件：Agent 平台的自我扩展能力实测",
+   "summary": "介绍 JiuwenAgentOS 如何让 Agent 自行生成并加载插件，属于可动手跟做的 Agent 扩展实践。",
+   "content": "重点在「创造插件」这一步：Agent 不只是调用现成工具，而是按需生成新插件并接入自己的执行链路。对软件工程同学来说，这背后是插件协议设计、能力注册、沙箱隔离几个实打实的工程问题，不是玄学。建议跟做时关注三件事：插件接口怎么定义、生成出来的代码怎么校验、出错怎么回滚。信息安全方向的同学可以顺手想想：Agent 自己写代码自己执行，权限边界该划在哪。",
+   "source": "InfoQ中文",
+   "date": "2026-12-09",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "练手/简历加分",
+   "value": "**亲手体验 Agent 自扩展机制，理解插件化架构与执行边界**",
+   "courses": "对应《软件工程》《信息安全导论》，可用于 AI 应用类课程设计选题",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "演示 Agent 动态生成并加载插件的过程",
+    "涉及插件协议、能力注册、沙箱隔离等工程问题",
+    "安全视角：自生成代码的执行权限边界如何界定",
+    "可作为 AI 应用开发方向的入门实践"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/w5ANeToYmfJ3vmkF2WGJ?utm_source=rss&utm_medium=article",
+   "cover": "img/a1481.webp"
+  },
+  {
+   "id": "a1482",
+   "title": "Agent 上下文互通标准要来了：英伟达、微软、OpenAI 结盟",
+   "summary": "三家推动 Agent 上下文打通，Anthropic 缺席，意味着 Agent 工具链的接口标准正在被大厂重新划分。",
+   "content": "这条对做 AI 应用开发的同学有直接意义：上下文互通一旦成为事实标准，你写的 Agent 工具、记忆模块、会话状态管理，未来可能不用为每家模型各写一套适配层。现在就该留意接口抽象的设计——把模型调用和上下文存储解耦，别把业务逻辑焊死在某一家 SDK 上。Anthropic 缺席也提醒一句：押注单一生态有风险，抽象层是保命符。",
+   "source": "InfoQ中文",
+   "date": "2026-12-09",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**提前把模型调用做成可替换的抽象层，避免被单一生态绑死**",
+   "courses": "对应《软件体系结构》，可作接口抽象与解耦设计的现实案例",
+   "tags": [
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "Agent 上下文互通正在走向标准化",
+    "影响你如何设计模型调用与上下文存储的抽象层",
+    "建议业务逻辑与具体厂商 SDK 解耦",
+    "生态站队存在风险，抽象层是必要投入"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/9difPfS5lKqh2oeP6yJP?utm_source=rss&utm_medium=article",
+   "cover": "img/a1482.webp"
+  },
   {
    "id": "a1472",
    "title": "用原生 JavaScript + OpenAI API 手写 AI Agent 循环（不用框架）",
@@ -26,7 +186,7 @@
     "AI工具",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "不依赖框架，纯 JS + OpenAI API 手写 Agent 主循环",
@@ -3934,173 +4094,6 @@
    "origTitle": "Typesense body matches locate the service edge, not the Spring AI tenant filter",
    "link": "https://dev.to/sorrelthorncroft/typesense-body-matches-locate-the-service-edge-not-the-spring-ai-tenant-filter-34pn",
    "cover": "img/a1360.webp"
-  },
-  {
-   "id": "a1361",
-   "title": "OpenMono 开源等宽字体：90 种样式、55 个代码连字，专为编程 Agent 打造",
-   "summary": "Anomaly 为自家编程 Agent OpenCode 定制开源等宽字体 OpenMono，基于 Iosevka，SIL OFL 1.1 协议免费商用。",
-   "content": "OpenMono 基于 Iosevka 构建，提供 9 个字重、5 种宽度、90 种样式和 55 个代码连字，用自家字体编辑器 Punch 生成，SIL OFL 1.1 可免费商用。对学生最实际的两点：一是终端和编辑器里 `=>`、`!==`、`->` 这类连字能显著降低长时间读代码的疲劳，写课设调 bug 时体验提升明显；二是 OFL 协议允许你把它打包进自己的开源项目甚至课程作业的 UI 里，不用担心授权。安装就是下载 ttf 后在 VS Code 的 `editor.fontFamily` 里填字体名并开启 `fontLigatures`，五分钟搞定。",
-   "source": "开源中国",
-   "date": "2026-12-02",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**五分钟换一套更适合读代码的字体，顺带解决开源项目里的字体授权问题。**",
-   "courses": "《程序设计基础》等需要长时间读代码的课程环境配置",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "基于 Iosevka，9 字重 5 宽度 90 样式 55 连字",
-    "SIL OFL 1.1 协议，可免费商用、可打包进项目",
-    "VS Code 改 fontFamily + 开 fontLigatures 即可用"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504002"
-  },
-  {
-   "id": "a1362",
-   "title": "React 项目接 Google Translate 后购物车报错：一次真实的多语言踩坑复盘",
-   "summary": "作者在结账流程测试中发现接入 Google Translate 后购物车误报「为空」和「出错了」，问题集中在移动端。",
-   "content": "这篇复盘的价值不在结论，而在排查路径：页面接入 Google Translate 的 DOM 改写后，React 的虚拟 DOM 与真实 DOM 出现不一致，导致状态判断读到被翻译插件替换过的文本节点，于是「购物车为空」这类误报出现，且集中在手机端。对前端同学的可操作建议：一是不要在渲染逻辑里依赖 DOM 文本内容做业务判断，状态只从数据层取；二是给会被外部脚本改写的容器加 `translate=\"no\"` 或 `notranslate` class；三是把这类问题写进你的国际化测试用例。做课设时如果用了 i18n 方案，这段可以直接当避坑清单。",
-   "source": "DEV Community",
-   "date": "2026-12-02",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**国际化项目必踩的 DOM 改写坑，提前知道能省一整晚 debug。**",
-   "courses": "《Web 前端开发》中的 DOM 操作与状态管理章节",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "Google Translate 改写 DOM 导致 React 状态与视图不一致",
-    "业务判断不要依赖 DOM 文本，只从数据层取状态",
-    "关键容器加 notranslate，纳入国际化测试用例"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "React + Google Translate",
-   "link": "https://dev.to/shivanshshekhar11/react-google-translate-2p7h",
-   "cover": "img/a1362.webp"
-  },
-  {
-   "id": "a1363",
-   "title": "飞轮科技发布数据分析 Agent Cappy：自然语言查询数仓，准确率宣称 90%+",
-   "summary": "Cappy 基于 Apache Doris/SelectDB 数仓，用自然语言沉淀业务规则，提供 Web、IM、MCP 多入口的对话式分析与报表生成。",
-   "content": "Cappy 的定位是「企业数据分析 Agent」，底层跑在 Apache Doris 和 SelectDB 上，卖点是用自然语言沉淀和复用业务规则，官方称准确率 90% 以上，并支持 MCP 入口——这点对开发同学最有价值：MCP 意味着它可以被别的 Agent 当工具调用。工业软件实验班的同学可以这样用：拿一个课程里的生产/质检数据集灌进 Doris，用 Cappy 做对话式查询，再对比你自己手写 SQL 的结果，评估 NL2SQL 在真实脏数据上的边界。这比单纯调 API 更能写出有内容的实验报告。",
-   "source": "开源中国",
-   "date": "2026-12-02",
-   "cat": "industry",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "Apache Doris",
-    "MCP"
-   ],
-   "value": "**给你一个能接 MCP 的 NL2SQL 靶子，用来做数据分析类课设的对比实验。**",
-   "courses": "《数据库原理》《数据仓库》中的 SQL 查询与数据分析实践",
-   "tags": [
-    "工业软件",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 48,
-   "brief": [
-    "基于 Doris/SelectDB 的对话式数据分析 Agent",
-    "支持 MCP 入口，可被其他 Agent 当工具调用",
-    "适合用课程数据集做 NL2SQL 准确率对比实验"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/503998"
-  },
-  {
-   "id": "a1364",
-   "title": "量子位：云计算的客户正在从人变成 Agent",
-   "summary": "文章讨论云服务的消费主体从人类开发者转向 AI Agent，接口设计、计费与权限模型随之变化。",
-   "content": "核心判断是：未来调用云 API 的主力不再是写代码的人，而是替你干活的 Agent。这对软件工程学生的直接影响在接口设计层面——你写的服务要能被 Agent 读懂和调用，意味着要有结构化的工具描述（如 MCP/OpenAPI schema）、幂等语义、细粒度权限和可审计日志。做课设时不妨换个思路：把你写的后端接口同时导出一份 OpenAPI 描述，让一个 Agent 去调用完成一条完整业务流程，这就是一个能讲清楚的「面向 Agent 的服务设计」项目。",
-   "source": "InfoQ中文",
-   "date": "2026-12-02",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "OpenAPI",
-    "MCP"
-   ],
-   "value": "**提醒你把接口设计成 Agent 能用的样子，这是下一轮后端岗位的隐性要求。**",
-   "courses": "《软件工程》中的接口设计与系统架构章节",
-   "tags": [
-    "通用开发",
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 44,
-   "brief": [
-    "云服务消费主体从人类转向 Agent",
-    "接口需具备结构化描述、幂等、细粒度权限与审计",
-    "课设可做「让 Agent 调用你的 OpenAPI」完整链路"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/mvJSvvFuH4gGI9h3AZCh?utm_source=rss&utm_medium=article",
-   "cover": "img/a1364.webp"
-  },
-  {
-   "id": "a1350",
-   "title": "Spring Boot 4 + Spring AI 2.0 迁移实战：先算清版本债再动手",
-   "summary": "一篇从真实项目出发的迁移复盘：Boot 3.5/Jackson 2 老工程升到 Spring Boot 4 + Spring AI 2.0 时，依赖冲突、配置变更和隐性债务怎么排查。",
-   "content": "业务方催着上智能客服，你打开 pom.xml 才发现欠了一堆债：Jackson 版本被传递依赖锁死、自动配置类改名、Spring AI 的 ChatClient 接口与旧版不兼容。文章给出的路径是「先盘点再升级」——用 mvn dependency:tree 找出所有被 Spring 传递引入的旧版本，把 Jackson、Reactor 等基础件先对齐，再逐模块替换 Spring AI 的调用点，最后补一组回归测试兜底。对正在做课设或实习项目的同学，这篇能让你少踩「改个版本号全崩」的坑，也是面试里讲工程化迁移的好素材。",
-   "source": "掘金",
-   "date": "2026-12-02",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Spring Boot",
-    "Spring AI"
-   ],
-   "diff": 3,
-   "scene": "课设/求职准备",
-   "value": "**教你用工程化方法完成一次真实框架大版本迁移，而不是盲目改版本号。**",
-   "courses": "《Java Web 开发》《软件工程》——课程项目升级框架时按此文流程走一遍",
-   "tags": [
-    "Java全栈",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "先跑依赖树盘点传递依赖，别直接改版本号",
-    "Spring AI 2.0 的 ChatClient/Advisor 接口与 1.x 有破坏性变更",
-    "升级后必须补回归测试，尤其是序列化相关用例"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7714514203587264575"
   }
  ],
  "jobs": [
