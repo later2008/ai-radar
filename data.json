@@ -1,6 +1,143 @@
 {
- "updatedAt": "2026-12-10 00:40",
+ "updatedAt": "2026-12-10 12:14",
  "news": [
+  {
+   "id": "a1483",
+   "title": "Vercel 为 AI Agent 重做前端基建：React/Vue/Svelte 共用一套交互行为",
+   "summary": "Vercel 重构面向 Agent 的 UI 基础设施，让 React、Vue、Svelte 三大框架共享同一套行为层，减少多框架适配成本。",
+   "content": "做课设时你是否遇到过：同一套交互逻辑，在 React 和 Vue 里要写两遍？Vercel 这次把 Agent 场景下的 UI 行为抽成框架无关的公共层，意味着以后写 AI 对话、流式输出、工具调用面板这类组件，可以跨框架复用。对软件工程同学来说，这是理解「行为与渲染分离」架构的活教材：把状态机、事件流、渲染层拆开，正是工业级前端工程化的核心思路。建议在毕业设计里尝试用这种分层思路重构你的聊天界面，简历上能写出「跨框架组件抽象」这种有分量的点。",
+   "source": "InfoQ中文",
+   "date": "2026-12-10",
+   "cat": "stack",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "React",
+    "Vue"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**掌握跨框架行为抽象，是前端工程化能力的硬通货**",
+   "courses": "《Web前端开发》《软件体系结构》——用分层思想重构课设界面",
+   "tags": [
+    "前端开发",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "Agent UI 行为层与框架解耦，React/Vue/Svelte 共用",
+    "适合学习状态机与渲染分离的架构设计",
+    "可迁移到毕设中的 AI 对话界面开发"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/WWjEM1e1DwkN2rurjtje?utm_source=rss&utm_medium=article",
+   "cover": "img/a1483.webp"
+  },
+  {
+   "id": "a1484",
+   "title": "谷歌把 GKE API 超时追到 Linux 内核 TCP 漏洞：一次教科书级排障",
+   "summary": "谷歌工程师从 GKE 集群 API 超时现象一路下钻到 Linux 内核 TCP 实现缺陷，完整展示生产环境疑难问题定位链路。",
+   "content": "线上服务偶发超时，多数人第一反应是加日志、重启、扩容。谷歌这次的做法值得信息安全与后端同学细读：从应用层超时指标出发，逐层排除负载均衡、容器网络，最终定位到内核 TCP 协议栈的边界条件。这条链路用到的工具和方法——抓包分析、内核 tracepoint、协议状态机比对——正是《计算机网络》《操作系统》课上的知识在真实故障中的落地。建议你在课程实验里用 tcpdump + Wireshark 复现一次 TCP 异常握手，把课本上的三次握手、重传机制真正看懂。",
+   "source": "InfoQ中文",
+   "date": "2026-12-10",
+   "cat": "tut",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Linux"
+   ],
+   "diff": 3,
+   "scene": "求职准备/练手",
+   "value": "**学会分层排障方法论，比记住某个 bug 更值钱**",
+   "courses": "《计算机网络》《操作系统》——用抓包工具复现 TCP 异常握手",
+   "tags": [
+    "信息安全",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "从应用超时逐层下钻到内核 TCP 缺陷的完整排障链路",
+    "涉及抓包、内核 trace、协议状态机分析",
+    "是网络与操作系统知识的实战范本"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/yO0cECe8FEjuJZODrFM2?utm_source=rss&utm_medium=article",
+   "cover": "img/a1484.webp"
+  },
+  {
+   "id": "a1485",
+   "title": "用 JavaScript 在浏览器里做图片校验与修复：上传失败的根因与解法",
+   "summary": "很多图片在本地看着正常却上传失败，本质是尺寸、格式、体积与后端校验规则不匹配，可在浏览器端提前校验并修复。",
+   "content": "做课设时用户上传头像失败，你排查半天发现是图片超过 2MB 或 EXIF 方向不对？这篇文章给出完整思路：用 Canvas 读取图片实际像素尺寸，用 FileReader 检查 MIME 与文件头是否一致，再用 canvas.toBlob 做压缩和格式转换，把「看起来正常但传不上去」的图片在客户端就修好。涉及的知识点全在《Web前端开发》里：File API、Canvas、异步 Promise 链。建议直接把它做成一个可复用上传组件，放进你的课程项目，面试时能讲清楚「为什么校验要放前端也放后端」。",
+   "source": "DEV Community",
+   "date": "2026-12-10",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**前端图片处理是课设里最容易做出效果的实用技能**",
+   "courses": "《Web前端开发》——File API 与 Canvas 综合练习",
+   "tags": [
+    "前端开发"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "用 Canvas + File API 在浏览器端校验图片尺寸与格式",
+    "客户端压缩与格式转换，减少上传失败率",
+    "可封装为通用上传组件用于课设"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Why Image Uploads Fail: Building a Browser-Based Image Validation and Repair Tool with JavaScript",
+   "link": "https://dev.to/ranjith_r_c9233a6377594f6/why-image-uploads-fail-building-a-browser-based-image-validation-and-repair-tool-with-javascript-4g7h",
+   "cover": "img/a1485.webp"
+  },
+  {
+   "id": "a1486",
+   "title": "Hikyuu 3.0.3 发布：C++/Python 开源量化交易框架，强调策略正确性",
+   "summary": "Hikyuu 3.0.3 更新多市场数据支持，框架以金融语义正确性优先，策略可嵌套、部件可替换。",
+   "content": "想练手又不想做烂大街的增删改查？量化交易框架是个好方向。Hikyuu 用 C++ 做高性能内核、Python 做策略层，3.0.3 新增多市场数据支持。它的设计理念值得工业软件方向同学琢磨：策略与组合同构、可任意深度嵌套、部件自由替换——这正是模块化与可组合架构的典型实践。你可以用 Python 接口写一个简单均线策略，理解回测引擎如何保证「能跑通」和「策略成立」是两回事。注意：这是工程练手项目，不构成任何投资建议。",
+   "source": "开源中国",
+   "date": "2026-12-09",
+   "cat": "tool",
+   "tracks": [
+    "工业软件",
+    "通用开发"
+   ],
+   "stack": [
+    "Python",
+    "C++"
+   ],
+   "diff": 3,
+   "scene": "练手/简历加分",
+   "value": "**用真实框架理解模块化架构，比背设计模式有用**",
+   "courses": "《软件工程》《面向对象程序设计》——观察可组合架构的落地",
+   "tags": [
+    "工业软件",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "C++ 内核 + Python 策略层的混合架构范例",
+    "策略可嵌套、部件可替换的模块化设计",
+    "适合作为工业软件架构学习的练手项目"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504173"
+  },
   {
    "id": "a1478",
    "title": "Spring Boot + Netty 手把手搭建高并发即时通讯服务",
@@ -25,7 +162,7 @@
     "Java全栈",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "覆盖 BIO/NIO/AIO 三种模型对比，是 Java 网络编程课的直接延伸",
@@ -3963,137 +4100,6 @@
    "buzz": [],
    "link": "https://github.com/CopilotKit/OpenBot",
    "cover": "img/a1369.webp"
-  },
-  {
-   "id": "a1370",
-   "title": "密码学要完了？后量子时代普通开发者该做什么",
-   "summary": "文章讨论量子计算对现有密码体系的冲击，并给出面向普通用户的密码与账号安全防范建议。",
-   "content": "标题夸张，但内核值得信安专业认真读：RSA/ECC 这类公钥算法在足够强的量子计算机面前会失效，迁移到后量子算法是行业既定路线。对学生的实际动作有三条：一是理解「先存后解」的威胁——现在被截获的密文未来可能被解开；二是代码里别自己实现加密，用标准库并关注算法可替换性；三是把密钥管理、口令强度、多因素认证这些基本功做扎实。做课设涉及登录、传输加密时，至少要知道哪些参数不能硬编码。",
-   "source": "爱范儿",
-   "date": "2026-12-02",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**建立后量子迁移的基本认知，知道现在写的加密代码未来要改哪里。**",
-   "courses": "对应《密码学》《网络安全》，可作课程论文或安全讲座素材。",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "后量子迁移是长期趋势，重点是算法可替换与密钥管理",
-    "别自造加密算法，用成熟库并留好升级接口",
-    "口令强度与多因素认证仍是最有效的防线"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1697692?utm_source=rss&utm_medium=rss&utm_campaign",
-   "cover": "img/a1370.webp"
-  },
-  {
-   "id": "a1371",
-   "title": "用 Amazon Bedrock AgentCore 优化智能体系统提示",
-   "summary": "介绍在 Bedrock AgentCore 上系统性调优 Agent 系统提示的方法，涉及提示结构、约束与迭代验证。",
-   "content": "系统提示不是「写一段话就完事」，它本质是智能体的行为规范：角色、可用工具、输出格式、禁止事项、失败兜底。这篇文章的价值在于把提示当工程对象——分块组织、加约束、用测试用例回归验证。做 AI 相关课设时，建议你建一个小型评测集（10 条典型输入），每次改提示都跑一遍，记录通过率，而不是凭感觉说「好像变好了」。这套方法不依赖 AWS，任何模型都能用。",
-   "source": "InfoQ中文",
-   "date": "2026-12-03",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Amazon Bedrock"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**把提示词当代码管理：有结构、有测试、有迭代记录。**",
-   "courses": "对应《人工智能导论》《软件测试》，可作 AI 应用实验的工程规范。",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 45,
-   "brief": [
-    "系统提示要分块：角色、工具、格式、边界、兜底",
-    "改提示必须配回归测试集，否则无法判断好坏",
-    "方法可迁移到任意大模型平台"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/6JfK06PfhRoV4f28gTcE?utm_source=rss&utm_medium=article",
-   "cover": "img/a1371.webp"
-  },
-  {
-   "id": "a1359",
-   "title": "英伟达开源旗舰模型更新，主攻 Coding 与 Agent",
-   "summary": "英伟达更新旗舰开源模型，重点强化代码生成与 Agent 能力，对写代码、做智能体项目有直接参考价值。",
-   "content": "英伟达在 GTC 上更新了自家旗舰开源模型，方向明确押在 Coding 和 Agent 两条线上。对软件工程学生来说，这意味着两件事：一是本地可部署的代码补全/生成模型又多了一个可选项，做课设时可以拿它接进 VS Code 或 JetBrains 插件链；二是 Agent 能力增强后，写「工具调用 + 多步任务编排」的 demo 门槛更低。建议做法：拉下模型权重跑一次推理，对比你常用的 Copilot 类工具在同一个算法题上的表现，把差异写进实验报告，比空谈「AI 辅助编程」有说服力。",
-   "source": "量子位",
-   "date": "2026-12-02",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "LLM",
-    "Agent"
-   ],
-   "value": "**给你一个可本地部署的编码 Agent 底座，课设和简历项目都能直接用。**",
-   "courses": "《人工智能导论》《软件工程》课程项目中的 AI 辅助开发环节",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "旗舰开源模型更新，主打代码生成与 Agent 编排",
-    "可本地部署，适合接进 IDE 插件或自建 Agent demo",
-    "建议做同题对比实验，量化 AI 编码工具差异"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/12/514331.html",
-   "cover": "img/a1359.webp"
-  },
-  {
-   "id": "a1360",
-   "title": "Spring AI Typesense 过滤器爆 CVE-2026-59369：用户元数据可越权注入过滤条件",
-   "summary": "Spring AI 的 Typesense 过滤器转换器存在注入漏洞，用户可控的元数据值能突破子句边界，追加额外过滤条件。",
-   "content": "这个漏洞对信息安全与管理专业很典型：应用把用户输入的 metadata 拼进 Typesense 的过滤表达式，转换器没做好转义，攻击者就能闭合原条件、追加自己的过滤子句，实现越权检索。复现思路：本地起一个 Spring AI + Typesense 的最小服务，构造含引号/逻辑运算符的元数据值，观察最终生成的 filter 字符串。修复要点是白名单字段名、对值做严格转义、拒绝拼接式构造。这类「表达式注入」和 SQL 注入同源，正好拿来练代码审计和 SAST 规则编写。",
-   "source": "DEV Community",
-   "date": "2026-12-02",
-   "cat": "industry",
-   "tracks": [
-    "Java",
-    "信息安全"
-   ],
-   "stack": [
-    "Spring AI",
-    "Typesense"
-   ],
-   "value": "**一个能写进安全实验报告的 Java 生态注入漏洞，复现成本低、教学价值高。**",
-   "courses": "《Web 安全》《Java Web 开发》中的注入漏洞与输入校验章节",
-   "tags": [
-    "信息安全",
-    "Java全栈",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "Spring AI Typesense 过滤器转换器存在注入类漏洞",
-    "用户可控元数据可越界追加过滤条件，导致越权查询",
-    "复现与修复可练代码审计、输入校验、SAST 规则"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Typesense body matches locate the service edge, not the Spring AI tenant filter",
-   "link": "https://dev.to/sorrelthorncroft/typesense-body-matches-locate-the-service-edge-not-the-spring-ai-tenant-filter-34pn",
-   "cover": "img/a1360.webp"
   }
  ],
  "jobs": [
