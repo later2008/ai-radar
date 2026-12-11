@@ -1,6 +1,138 @@
 {
- "updatedAt": "2026-12-10 21:59",
+ "updatedAt": "2026-12-11 03:05",
  "news": [
+  {
+   "id": "a1492",
+   "title": "Vue3 列表 key 用 index 到底错在哪：1000 项头部插入的 DOM 账",
+   "summary": "用同一份 1000 项列表对比 :key=\"i\" 与 :key=\"it.id\" 在头部插入时的 DOM 操作差异，讲清 diff 复用逻辑。",
+   "content": "很多人写 v-for 时随手 :key=\"index\"，平时看不出问题，一旦做「头部插入/删除/排序」就露馅：index 作为 key 时，Vue 认为第 0 项还是第 0 项，于是把新数据 patch 到旧 DOM 上，导致所有节点的文本、组件内部状态（输入框内容、展开状态）整体错位，DOM 更新量从 1 次变成 N 次。文章用 1000 项列表实测头部插入，对比两种 key 的 DOM 操作次数，并给出结论：key 必须绑定业务唯一 id；列表会变动时 index 只在「纯静态渲染、永不重排」场景勉强可用。建议你打开自己课设里的表格/评论列表，把 index 全换成 id 再观察 Vue DevTools 的更新情况。",
+   "source": "掘金",
+   "date": "2026-12-11",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "Vue3"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**一个 key 写错就让列表性能翻车，这是前端面试和课设都会被追问的细节。**",
+   "courses": "《Web前端开发》Vue 列表渲染与虚拟 DOM diff 章节，可直接作为实验对照案例",
+   "tags": [
+    "前端开发"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "index 作 key 在头部插入时会导致全列表 patch，DOM 更新量放大",
+    "组件内部状态（输入框、展开态）会随 index 错位",
+    "结论：key 绑业务唯一 id，静态列表才可考虑 index",
+    "动手验证：改 key 后用 Vue DevTools 看组件更新次数"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717612663693672498"
+  },
+  {
+   "id": "a1493",
+   "title": "RuoYi-Vue 3.9.3 发布：多 sheet 导出、代码生成详情页、全局数据库异常提示",
+   "summary": "若依前后端分离版更新，新增多 sheet 导出、代码生成详情页、密码规则自定义、数据权限自定义字段等实用能力。",
+   "content": "若依是国内高校课设和中小项目里出现频率最高的 Java 后台脚手架之一，这次 3.9.3 的更新点对做毕设/课设的人很直接：多 sheet 导出省去自己写 POI 分页逻辑；代码生成新增详情页模板，CRUD 三件套变四件套；数据库异常全局提示让你少写一层 try-catch；密码规则可配置、数据权限注解支持自定义字段名，适合做「不同角色看不同数据」的权限模块。另外修了禁止上传 html 后缀文件、删除头像地址校验等安全问题，值得在你自己项目的文件上传处对照检查。建议拉下新版本，用代码生成器生成一张表，对比你手写的 Controller 差在哪。",
+   "source": "开源中国",
+   "date": "2026-12-11",
+   "cat": "tool",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring Boot",
+    "Vue"
+   ],
+   "diff": 1,
+   "scene": "课设/简历加分",
+   "value": "**想快速搭出一个像样的 Java 后台，若依仍是性价比最高的起点。**",
+   "courses": "《Java Web 开发》《软件项目实训》可直接用作后台脚手架，观察分层与权限设计",
+   "tags": [
+    "Java全栈",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "多 sheet 导出、代码生成详情页模板，减少手写样板代码",
+    "数据权限注解支持自定义字段名，权限模块更灵活",
+    "修复 html 后缀上传等安全问题，可对照自查文件上传",
+    "适合作为课设/毕设后台骨架直接起步"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504201"
+  },
+  {
+   "id": "a1494",
+   "title": "Java 字节码探秘：Fieldref、Methodref、InterfaceMethodref、NameAndType 常量池结构",
+   "summary": "逐字节拆解 Classfile 常量池中四种引用常量的表示与写入方式，理解 JVM 如何定位字段和方法。",
+   "content": "平时写 Java 很少碰常量池，但一旦遇到 NoSuchMethodError、版本不兼容、字节码增强（AOP、热部署、插件化）问题，就必须知道 Methodref 是怎么由「类索引 + NameAndType 索引」拼出来的。这篇把 Fieldref、Methodref、InterfaceMethodref、NameAndType 四种结构在 Classfile 里的字节布局和写入方式讲清楚，配合 javap -v 输出对照看效果最好。建议动手：写一个最简单的类，javap -v 导出常量池，手动找出某个方法调用对应的 Methodref 和它指向的 NameAndType，再想想为什么接口方法调用要单独用 InterfaceMethodref。这对理解 JVM 和后续做字节码插桩是基础功。",
+   "source": "掘金",
+   "date": "2026-12-11",
+   "cat": "tut",
+   "tracks": [
+    "Java"
+   ],
+   "stack": [
+    "JVM"
+   ],
+   "diff": 3,
+   "scene": "课设/求职准备",
+   "value": "**看懂常量池，才真正理解 Java 方法调用在字节码层是怎么发生的。**",
+   "courses": "《Java 程序设计》《JVM 原理》字节码与类加载章节的配套阅读",
+   "tags": [
+    "Java全栈"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "讲清 Fieldref/Methodref/InterfaceMethodref/NameAndType 的字节结构",
+    "配合 javap -v 对照常量池，理解方法调用如何被定位",
+    "是排查 NoSuchMethodError、理解 AOP 字节码增强的基础",
+    "建议动手手算一条 Methodref 的索引链"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717586073410322458"
+  },
+  {
+   "id": "a1495",
+   "title": "uni-app 从 Vue 2 升 Vue 3：先判断项目版本，再改 main.js、index.html 和 .env",
+   "summary": "给出老 uni-app 项目升级 Vue 3 的排查顺序：先确认当前版本，再动入口文件与环境变量配置。",
+   "content": "接手学长留下的 uni-app 项目想升 Vue 3，最容易犯的错是上来就改代码。正确顺序是：先看 package.json 里 vue 版本和 main.js 里是 new Vue(...) 还是 createSSRApp(...)，确认项目真实版本；再改 main.js 的实例创建方式、index.html 的挂载点与构建注入、.env 里的编译环境变量；最后才处理 API 差异（Vue.prototype 改 app.config.globalProperties、过滤器移除、v-model 用法变化）。这类「迁移类」工作在企业里很常见，也是简历上能讲的项目经历。建议拿一个旧模板项目走一遍全流程，把踩到的坑记成清单。",
+   "source": "掘金",
+   "date": "2026-12-11",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "uni-app",
+    "Vue3"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**框架迁移是真实工作中的高频任务，走通一遍比看十篇教程有用。**",
+   "courses": "《移动应用开发》《Web前端开发》跨端框架章节的实践补充",
+   "tags": [
+    "前端开发"
+   ],
+   "featured": false,
+   "heat": 50,
+   "brief": [
+    "升级第一步是判断项目当前是 Vue 2 还是 Vue 3，而非直接改代码",
+    "改动集中在 main.js 实例创建、index.html、.env 三处",
+    "后续再处理 globalProperties、过滤器移除等 API 差异",
+    "迁移经验可作为简历项目亮点"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717591358976639019"
+  },
   {
    "id": "a1487",
    "title": "LangChain Tools 实战：把函数调用写成可复用工具",
@@ -24,7 +156,7 @@
     "通用开发",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 86,
    "brief": [
     "Tools 本质是带输入输出 schema 的可调用函数",
@@ -3971,138 +4103,6 @@
    ],
    "buzz": [],
    "link": "https://www.oschina.net/news/504036/laravel-for-rust-golang"
-  },
-  {
-   "id": "a1375",
-   "title": "八大巨头罕见联手：呼吁紧急升级密码体系，为后量子时代做准备",
-   "summary": "OpenAI、Anthropic 等八家巨头联合呼吁加速密码体系升级，类比 HTTP 到 HTTPS 的十余年迁移。",
-   "content": "这条对信息安全与管理专业是硬相关：密码算法迁移不是学术话题，而是未来几年企业要落地的工程任务。文章给出的类比很实用——HTTPS 普及花了十余年，而这次留给行业的时间更短。建议你在《密码学》课上把 RSA/ECC 与后量子算法（如格密码）做对比实验，理解密钥交换与签名环节分别受什么影响；找实习时，「了解 PQC 迁移路径」会是加分项。",
-   "source": "爱范儿",
-   "date": "2026-12-03",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**后量子密码迁移是未来几年安全岗的实打实需求**",
-   "courses": "《密码学》《网络与信息安全》中对比经典与后量子算法",
-   "tags": [
-    "信息安全",
-    "行业动态",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "八大 AI 巨头联合呼吁升级密码体系",
-    "核心驱动是后量子计算对现有公钥算法的威胁",
-    "迁移涉及密钥交换、签名、证书全链路"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1698121?utm_source=rss&utm_medium=rss&utm_campaign",
-   "cover": "img/a1375.webp"
-  },
-  {
-   "id": "a1376",
-   "title": "MCP 服务器怎么写才灵活：受控工具编排的框架设计",
-   "summary": "InfoQ 文章讨论如何用受控工具编排的方式构建 MCP 服务器，在灵活性与可控性之间取得平衡。",
-   "content": "MCP 正在成为 AI 应用接入外部工具的事实标准，这篇文章讲的是「怎么把工具编排做得既灵活又可控」——权限边界、调用顺序、失败回退。对软件工程和信息安全同学都实用：前者可照着给课设里的 AI 助手加一个自定义 MCP 工具（比如查课表、读数据库）；后者可关注工具权限收敛，避免 Agent 越权调用。建议先跑通一个最小 MCP server 再读设计取舍。",
-   "source": "InfoQ中文",
-   "date": "2026-12-03",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "MCP"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**学会写 MCP 工具，让你的 AI 课设真正能操作外部系统**",
-   "courses": "《软件工程》综合课设中为 AI 助手接入自定义工具",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "MCP 是 AI 应用接入外部工具的主流协议",
-    "受控编排关注权限边界、调用顺序与失败回退",
-    "可先实现最小 MCP server 再理解设计取舍"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/YBiVbbKDeakkZug3Fyts?utm_source=rss&utm_medium=article",
-   "cover": "img/a1376.webp"
-  },
-  {
-   "id": "a1377",
-   "title": "registreasy：单容器自托管 Docker 镜像仓库，两个账号密码搞定",
-   "summary": "一个极简自托管 Docker Registry，单容器部署、仅需设置两个账号密码，适合个人和小团队。",
-   "content": "课设做微服务、毕业设计要部署多个镜像时，公共仓库限流和私有镜像暴露都是麻烦。registreasy 定位在「裸 CLI 太麻烦」和「企业级权限系统太重」之间：一个容器起来，配两个密码就能 push/pull。建议在《云计算/容器技术》实验课上，用它在自己服务器或虚拟机搭私有仓库，配合 docker-compose 走一遍构建—推送—拉取—部署全流程，顺便理解镜像仓库的认证机制。",
-   "source": "Hacker News",
-   "date": "2026-12-03",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Docker"
-   ],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**十分钟搭起私有镜像仓库，课设部署不再受公共仓库限流**",
-   "courses": "《云计算与容器技术》实验：私有 Registry 搭建与镜像发布",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "单容器部署，配置成本极低",
-    "适合个人项目与小组课设的私有镜像托管",
-    "可配合 docker-compose 练习完整部署链路"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
-   "link": "https://github.com/dellarb/registreasy",
-   "cover": "img/a1377.webp"
-  },
-  {
-   "id": "a1378",
-   "title": "Agent 运行框架需要自己的 eBPF：可观测与安全边界的新思路",
-   "summary": "文章提出 Agent harness 应借鉴 eBPF 思路，对 Agent 的系统调用与工具行为做细粒度观测和约束。",
-   "content": "Agent 能执行命令、读写文件之后，「它到底干了什么、能不能越界」就成了安全问题。文章类比 eBPF 的内核可观测与沙箱机制，主张在 Agent 运行框架层做系统调用级别的监控与拦截。信息安全同学可把它当作「AI  Agent 安全」的入门视角：理解最小权限、行为审计、沙箱隔离三件事在 Agent 场景怎么落地；开发同学则能明白为什么工具调用要加白名单和资源限制。",
-   "source": "Hacker News",
-   "date": "2026-12-03",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**从 eBPF 视角理解 AI Agent 的沙箱与审计该怎么做**",
-   "courses": "《操作系统》《网络与信息安全》中结合系统调用与沙箱机制理解",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "Agent 执行外部操作后需要系统级可观测与约束",
-    "借鉴 eBPF 的沙箱与拦截思路",
-    "核心是权限最小化、行为审计、资源限制"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Agent harnesses need their eBPF",
-   "link": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/"
   }
  ],
  "jobs": [
