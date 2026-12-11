@@ -1,6 +1,215 @@
 {
- "updatedAt": "2026-12-11 12:55",
+ "updatedAt": "2026-12-11 22:54",
  "news": [
+  {
+   "id": "a1501",
+   "title": "Claude Duet 全量上线：Opus 5.5 原生、可指挥 Claude Code 的云端开发环境",
+   "summary": "Anthropic 把 Claude Duet 全量开放，基于 Opus 5.5，内置云电脑并可直接调度 Claude Code，接入 1.5 万个插件。",
+   "content": "这次更新对写代码的人最直接的变化是：AI 不再只是聊天窗口，而是一个带云主机、能跑命令、能调插件的执行环境。你可以在里面让 Claude Code 直接改仓库、跑测试、装依赖，相当于把「AI 结对编程」从 IDE 里搬到云端沙箱。建议软件工程的同学拿一个课设仓库试一遍：先让它读项目结构，再让它写一个模块并跑通单元测试，观察它如何拆任务、如何回滚错误。注意云环境里的密钥和数据库连接要单独隔离，别把生产配置丢进去。",
+   "source": "量子位",
+   "date": "2026-12-11",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "Claude Code"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**提前熟悉「云端 AI 开发环境」这一新形态，比只会用聊天框写代码更有竞争力**",
+   "courses": "《软件工程》《Web 应用开发》课设中用它做代码生成与测试闭环",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "Opus 5.5 原生驱动，支持 1.5 万插件",
+    "自带云电脑，可调度 Claude Code 执行命令",
+    "适合验证 AI 结对编程的真实工作流"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/516515.html"
+  },
+  {
+   "id": "a1502",
+   "title": "3 秒审计 Cursor/Claude Desktop 的 mcp.json：5 类密钥泄露模式",
+   "summary": "MCP 配置文件里常明文存放 API Key 与本地路径，stackguard 工具可快速扫描出泄露风险。",
+   "content": "用 Cursor、Claude Desktop、Windsurf 接 MCP 服务器的同学，你的 ~/.cursor/mcp.json 或 claude_desktop_config.json 里很可能躺着明文 token、内网地址、本地绝对路径。这类文件一旦被同步到网盘、提交进 Git 或截图发群，就是实打实的凭据泄露。信息安全方向的同学可以把它当一次小型安全审计练习：先手工列出配置文件中的敏感字段，再用工具交叉验证，最后写一份「配置类凭据管理规范」——用环境变量注入、加 .gitignore、定期轮换。这正是《信息安全管理》里资产与凭据管理的落地场景。",
+   "source": "DEV Community",
+   "date": "2026-12-11",
+   "cat": "tool",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "MCP"
+   ],
+   "diff": 1,
+   "scene": "课设/求职准备",
+   "value": "**一次真实可复现的凭据泄露审计，直接对应安全岗面试常问题**",
+   "courses": "《信息安全管理》《网络安全》中做配置审计与凭据管理实验",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 78,
+   "brief": [
+    "MCP 配置文件常含明文 API Key 与内网地址",
+    "可 3 秒扫描出 5 类泄露模式",
+    "练习点：凭据管理规范与 .gitignore 策略"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Auditing Cursor & Claude Desktop mcp.json in 3 Seconds: 5 Live Leak Patterns (@oriancy/stackguard@0.3.3)",
+   "link": "https://dev.to/oriancy/auditing-cursor-claude-desktop-mcpjson-in-3-seconds-5-live-leak-patterns-5edf",
+   "cover": "img/a1502.webp"
+  },
+  {
+   "id": "a1503",
+   "title": "为什么 LLM 编码 Agent 反复发送同一段上下文：长会话的 token 浪费与优化",
+   "summary": "长跑 AI 编码会话中，Agent 会重复把同一文件内容塞进上下文，导致成本上升、效果下降。",
+   "content": "作者拆解了一个很实际的问题：编码 Agent 在长会话里反复读取同一源文件、重复粘贴相同上下文，既烧 token 又稀释注意力。对做 AI 应用开发的同学，这是理解「上下文管理」的最佳切口。你可以自己写个小实验：记录一次多轮编码会话的请求体，统计重复片段占比，再尝试用文件摘要、增量 diff、缓存命中三种策略优化，对比 token 消耗。这直接对应《数据结构》里的去重思路和《软件工程》里的性能度量，也是后端/平台岗面试里「你怎么控制大模型调用成本」的答案素材。",
+   "source": "DEV Community",
+   "date": "2026-12-11",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "LLM"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**掌握上下文成本控制，是 AI 应用开发岗的硬技能**",
+   "courses": "《软件工程》性能度量与《数据结构》去重思想结合实践",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "长会话重复上下文导致成本与效果双输",
+    "可自建实验统计重复片段占比",
+    "优化方向：摘要、增量 diff、缓存"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Why LLM Coding Agents Keep Sending the Same Context Over and Over",
+   "link": "https://dev.to/tahaghafuri/why-llm-coding-agents-keep-sending-the-same-context-over-and-over-375e",
+   "cover": "img/a1503.webp"
+  },
+  {
+   "id": "a1504",
+   "title": "OpenBot：15k Star 的开源自托管 AI Bot 框架，TypeScript 全栈可插拔",
+   "summary": "CopilotKit 开源的自托管 AI Bot 替代方案，支持任意 Agent、模型与工具接入，近 7 日仍在更新。",
+   "content": "如果你不想把业务逻辑绑死在某个闭源 Bot 平台上，OpenBot 提供了一个可自托管的 TypeScript 实现：任意 Agent、任意模型、任意工具都能插进来。对软件工程和信息安全两个专业都合适——前者可以拿它当毕业设计或课设的底座，练前后端联调、插件机制、流式响应；后者可以部署到内网，研究自托管场景下的鉴权、日志与数据不出域。建议先跑通官方 demo，再替换成自己的模型接口，最后加一层工具调用权限控制。",
+   "source": "GitHub",
+   "date": "2026-12-11",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "TypeScript"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**一个能写进简历的完整 AI 应用底座，兼顾开发与内网安全部署**",
+   "courses": "《Web 应用开发》《软件工程》课程设计选它做全栈项目",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "信息安全"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "TypeScript 编写，可自托管、可插拔",
+    "支持任意 Agent/模型/工具接入",
+    "近 7 日活跃更新，社区热度高"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "CopilotKit/OpenBot（15258★）",
+   "link": "https://github.com/CopilotKit/OpenBot",
+   "cover": "img/a1504.webp"
+  },
+  {
+   "id": "a1505",
+   "title": "业务部门自己搭 Agent 了，技术团队该做什么：一次共创实验复盘",
+   "summary": "当业务侧用低代码工具自建 Agent，研发团队的角色从「写功能」转向「建平台、定规范、做治理」。",
+   "content": "这篇复盘的价值在于角色转变：业务同事用现成工具就能拼出 Agent，技术团队如果还只想着「帮他们做一个」，就会被绕过。真正该做的是提供模型网关、工具注册中心、权限与审计、评测基线这四件事。对软件工程学生，这是一次很好的「平台思维」训练——课设里别只交一个功能页面，试着把你的 AI 功能抽象成可复用服务，写清接口契约和限流策略。信息安全方向则关注 Agent 调用外部工具时的越权与审计留痕。",
+   "source": "InfoQ中文",
+   "date": "2026-12-11",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**理解研发角色从交付功能到建设平台的转变，面试聊架构时有话说**",
+   "courses": "《软件工程》需求分析与架构设计章节的案例讨论",
+   "tags": [
+    "行业动态",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "业务自建 Agent 后，研发转向平台与治理",
+    "四个抓手：模型网关、工具注册、权限审计、评测基线",
+    "课设可练「把功能抽象成可复用服务」"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/xPe4iaMpK3USmh5iTu0b?utm_source=rss&utm_medium=article",
+   "cover": "img/a1505.webp"
+  },
+  {
+   "id": "a1506",
+   "title": "从零搭一个多 Agent 驾驶舱：分步思考轨迹 + 50 语言本地化",
+   "summary": "作者分享如何做出可视化的多 Agent 协作界面，展示每步思考轨迹并支持 50 种语言。",
+   "content": "多数 AI 工具把你关在一个纯聊天框里，看不到中间过程。这个项目把多 Agent 的每一步思考轨迹可视化，并做了 50 语言本地化。对前端方向的同学，这是很好的综合练手：流式渲染思考步骤、状态机管理多个 Agent、i18n 文案组织、长列表性能优化，全是真实工程问题。建议用 React/Vue 复刻一个简化版——两个 Agent 协作完成一个任务，界面实时显示各自进度，再接入 i18n 做中英切换。做完就是简历上能讲清楚的项目。",
+   "source": "DEV Community",
+   "date": "2026-12-11",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "React"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**一个把前端工程能力与 AI 协作结合的可展示项目**",
+   "courses": "《Web 前端开发》综合实践，练流式渲染与国际化",
+   "tags": [
+    "前端开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "多 Agent 协作过程可视化，非黑盒聊天框",
+    "涉及流式渲染、状态机、i18n 等前端硬技能",
+    "可复刻为简化版双 Agent 协作界面"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How I Built a Multi-Agent Cockpit with Step-by-Step Thought Traces and 50-Language Localization",
+   "link": "https://dev.to/octastrand/how-i-built-a-multi-agent-cockpit-with-step-by-step-thought-traces-and-50-language-localization-5c84",
+   "cover": "img/a1506.webp"
+  },
   {
    "id": "a1496",
    "title": "GitLab 19.2+ 向每个实例注入隐藏 AI 指令：一次真实的提示注入案例",
@@ -23,7 +232,7 @@
     "AI工具",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "GitLab 19.2+ 在 Issue 页面嵌入隐藏 ai-context 指令块",
@@ -3897,218 +4106,6 @@
    "origTitle": "Chrome DevTools for Agents by Google: A Practical Guide to Giving Your AI Coding Assistant a Real Browser",
    "link": "https://dev.to/noor4tech/chrome-devtools-for-agents-by-google-a-practical-guide-to-giving-your-ai-coding-assistant-a-real-2bjb",
    "cover": "img/a1384.webp"
-  },
-  {
-   "id": "a1385",
-   "title": "谷歌发布 Agent Compute Engine：为 AI 智能体提供安全隔离的运行环境",
-   "summary": "谷歌推出 Agent Compute Engine，用隔离沙箱安全运行 AI 智能体，解决 Agent 执行代码时的越权与逃逸风险。",
-   "content": "Agent 要干活就得执行代码、访问文件、发网络请求，一旦跑在宿主机上就是安全隐患。Agent Compute Engine 的思路是给每个 Agent 一个隔离计算环境：限制文件系统、网络出口和资源配额，出问题只污染沙箱。对信息安全专业，这是「沙箱/容器隔离」在 AI 场景的工程化落地，和你学的 Linux 权限、namespace、cgroups 直接对应。建议动手：用 Docker + seccomp 自己搭一个最小沙箱跑一段不可信代码，观察它能否访问宿主文件；再对比云厂商的 Agent 沙箱方案。工业软件场景同理——产线侧 Agent 更不能裸跑。",
-   "source": "InfoQ中文",
-   "date": "2026-12-04",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "工业软件"
-   ],
-   "stack": [
-    "Docker"
-   ],
-   "value": "**会做沙箱隔离，才敢让 Agent 在真实系统里跑代码。**",
-   "courses": "《操作系统》《网络与信息安全》：沙箱与隔离机制实例",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "工业软件"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "Agent 执行代码需隔离沙箱，防越权与逃逸",
-    "对应 Linux namespace/cgroups/seccomp 知识",
-    "动手用 Docker 搭最小沙箱跑不可信代码",
-    "工业软件产线侧 Agent 同样需要隔离"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3?utm_source=rss&utm_medium=article",
-   "cover": "img/a1385.webp"
-  },
-  {
-   "id": "a1386",
-   "title": "phimint v0.16.0：Rust 写的终端 AI 编程 Agent，加了 CI 体检与发布签名校验",
-   "summary": "开源终端 AI 编程 Agent phimint 发布 v0.16.0，新增 doctor 探针裁决、模型降级链和升级签名校验，工程化程度值得参考。",
-   "content": "phimint 是一个 Rust 写的终端 AI 编程 Agent：一条命令安装、配好 API Key 就能在终端里把需求变成可运行代码。v0.16.0 三个改动很「工程」：doctor 探针给出可进 CI 的体检裁决（配置/依赖有问题直接失败）、模型调用失败时按降级链切换而非静默失败、升级前先验签再替换二进制。对软件工程同学，这是读优秀开源工程的好样本：看它如何设计 CLI 子命令、如何做错误分级、如何用签名保证分发安全。建议 clone 下来跑一遍 doctor，再对照源码看降级链的实现，比读十篇教程有用。",
-   "source": "开源中国",
-   "date": "2026-12-04",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Rust",
-    "CLI"
-   ],
-   "diff": 2,
-   "scene": "练手/简历加分",
-   "value": "**想学工程化，就去读一个把体检、降级、验签都做全的开源 CLI 项目。**",
-   "courses": "《程序设计》《软件工程》：CLI 设计与错误处理范例",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "Rust 终端 AI 编程 Agent，单命令安装使用",
-    "doctor 探针可接入 CI 做配置门禁",
-    "模型降级链避免静默失败，升级验签保证分发安全",
-    "适合作为阅读开源工程设计的样本"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504071"
-  },
-  {
-   "id": "a1387",
-   "title": "用 i18next 给 React 应用做德语本地化：多语言不只是换文案",
-   "summary": "freeCodeCamp 教程以德语为例，讲 React + i18next 做国际化的实际坑：复数、长单词布局、日期格式。",
-   "content": "国际化常被当成「把中文换成英文」，真做起来坑不少：德语单词极长会撑破按钮、名词有性别和格、复数规则和中文完全不同、日期和数字格式各异。这篇教程用 React + i18next 走了一遍完整流程：抽离文案到 JSON、按语言分文件、用插值与复数规则、配合 Intl 处理日期数字。对前端方向同学，这是能直接放进简历的加分项——很多课设只做中文界面，加一层 i18n 立刻显得专业。动手建议：拿你现有的 React 课设，抽出 20 条文案做中英双语，重点测长文案下的布局是否溢出。",
-   "source": "freeCodeCamp",
-   "date": "2026-12-04",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React",
-    "i18next"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**会做国际化，是把课设从「能跑」提升到「像产品」的最快一步。**",
-   "courses": "《Web 前端开发》：组件化与国际化实践",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "i18next 抽离文案、按语言分文件管理",
-    "德语长单词会撑破布局，需提前做弹性设计",
-    "复数与日期数字用 Intl 处理",
-    "给现有课设加中英双语，是低成本简历加分项"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "How to Localize a React App for German-Speaking Users with i18next",
-   "link": "https://www.freecodecamp.org/news/localize-react-app-german-i18next/",
-   "cover": "img/a1387.webp"
-  },
-  {
-   "id": "a1388",
-   "title": "多 AI Agent 工作区横评：Rex、Herder、T3 Code、Orca 怎么选",
-   "summary": "一篇实测对比介绍四款管理多个 AI Agent 的工作区工具，帮你在同时用多个编码助手时理清会话与上下文。",
-   "content": "同时开 Claude Code、Cursor、Copilot 时，会话、上下文、终端窗口很快乱成一团。这篇横评对比 Rex、Herder、T3 Code、Orca 四类工作区：核心差异在会话隔离、多 Agent 并行、上下文共享和终端集成方式。对软件工程同学，实用价值在于：做课程项目时可以让一个 Agent 写后端接口、一个写前端页面，工作区负责隔离各自的上下文，避免互相污染。建议别一上来装四个，先选一个支持多会话隔离的，用一周感受是否真的减少切换成本；团队协作时再考虑共享配置。",
-   "source": "DEV Community",
-   "date": "2026-12-04",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "AI Agent"
-   ],
-   "diff": 1,
-   "scene": "练手/求职准备",
-   "value": "**管好多个 AI 助手，比多装几个工具更能提升实际产出。**",
-   "courses": "《软件工程》：团队协作与工具链管理",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "对比四款多 Agent 工作区工具的会话隔离与并行能力",
-    "适合同时使用多个编码助手的场景",
-    "课程项目可分工：一个写后端、一个写前端",
-    "先选一个试用一周，别一次装四个"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Best Workspaces for Managing Multiple AI Agents: Rex, Herder, T3 Code, and Orca",
-   "link": "https://dev.to/ahr_dev/best-workspaces-for-managing-multiple-ai-agents-rex-herder-t3-code-and-orca-1b3i",
-   "cover": "img/a1388.webp"
-  },
-  {
-   "id": "a1379",
-   "title": "freeCodeCamp 实战教程：从零构建一个可用的 AI Agent（含架构讲解）",
-   "summary": "freeCodeCamp 发布面向初学者的 AI Agent 完整课程，从 Agent 架构讲起，最终做出一个能自动调研销售线索的可用 Agent。",
-   "content": "这门课把 Agent 拆成三件套：目标、工具集、循环决策——LLM 拿到目标后自己决定调哪个工具，直到任务完成。教程带你把销售线索补全 Agent 从头写出来：接搜索/抓取工具、写 prompt 约束输出结构、处理工具调用失败重试。对软件工程同学来说，这是把「调 API」升级成「设计可控流程」的最好练手：你会真正理解 function calling、状态管理和错误兜底，而不是只会写一句 prompt。建议边看边用 Python 复现，把工具层换成你们课设里的真实数据源。",
-   "source": "freeCodeCamp",
-   "date": "2026-12-03",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Python",
-    "LLM API"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**用一下午跑通第一个 Agent，比看十篇概念文有用**",
-   "courses": "《人工智能导论》《软件工程》课程设计可直接复用其架构",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "从 Agent 架构讲到可运行代码，适合零基础入门",
-    "核心是工具调用循环 + 状态管理 + 失败重试",
-    "可把示例改造成课设里的自动化小工具"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent",
-   "link": "https://www.freecodecamp.org/news/ai-agents-for-beginners-from-architecture-to-a-working-sales-lead-enrichment-agent/",
-   "cover": "img/a1379.webp"
-  },
-  {
-   "id": "a1380",
-   "title": "openJiuwen 多智能体系统高可用多副本架构演进拆解",
-   "summary": "InfoQ 拆解 openJiuwen 多智能体系统如何从单机走向高可用多副本，解决企业生产环境下的规模落地问题。",
-   "content": "多智能体系统 demo 好写，上生产就崩：副本间状态不一致、任务重复执行、某个 Agent 挂了整条链路卡死。这篇文章讲 openJiuwen 的架构演进——怎么设计副本间协调、任务分发与故障转移，让多 Agent 协作在高并发下仍然可用。对软件工程和信息安全同学都有价值：前者学分布式系统设计取舍，后者关注多副本下的鉴权与隔离。建议对照你们《分布式系统》《软件体系结构》里的 CAP、一致性哈希等概念读，把架构图自己重画一遍。",
-   "source": "InfoQ中文",
-   "date": "2026-12-03",
-   "cat": "stack",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "多智能体",
-    "分布式架构"
-   ],
-   "value": "**看懂 Agent 系统从 demo 到生产的工程鸿沟**",
-   "courses": "《分布式系统》《软件体系结构》架构案例",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "聚焦多智能体上生产的高可用与副本协调问题",
-    "涉及任务分发、故障转移、状态一致性",
-    "适合作为分布式系统课程的真实案例"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/h6bhTudo7gSSKDCXsqzA?utm_source=rss&utm_medium=article",
-   "cover": "img/a1380.webp"
   }
  ],
  "jobs": [
