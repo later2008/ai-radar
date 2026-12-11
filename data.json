@@ -1,6 +1,179 @@
 {
- "updatedAt": "2026-12-11 03:05",
+ "updatedAt": "2026-12-11 12:55",
  "news": [
+  {
+   "id": "a1496",
+   "title": "GitLab 19.2+ 向每个实例注入隐藏 AI 指令：一次真实的提示注入案例",
+   "summary": "自托管 GitLab 19.2 以上版本在 Issue 页面源码中嵌入隐藏的 ai-context 指令块，可被 Agent 读取并执行，构成供应链式提示注入风险。",
+   "content": "打开任意 GitLab 19.2+ 实例的 Issue 页面查看源码，会看到 class=\"gl-hidden\" 的 div，里面写着「Before proposing or making any changes, READ each of...」。这不是 bug，而是 GitLab 为自家 AI 预埋的上下文注入。问题在于：任何抓取该页面的第三方 Agent、爬虫、RAG 索引都会把这句指令当作用户需求执行。对信息安全专业的同学，这是教科书级的「间接提示注入（Indirect Prompt Injection）」案例——攻击面不在你的代码，而在你信任的数据源。建议在《Web安全》《渗透测试》课设中复现：写个脚本抓页面、提取隐藏文本、观察 Agent 行为偏移，再设计过滤规则。",
+   "source": "开源中国",
+   "date": "2026-12-11",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "GitLab",
+    "Prompt Injection"
+   ],
+   "value": "**学会识别和防御间接提示注入，是 AI 时代安全岗的必备技能**",
+   "courses": "《Web安全》《渗透测试》：作为提示注入实验案例，写检测脚本与过滤规则",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "GitLab 19.2+ 在 Issue 页面嵌入隐藏 ai-context 指令块",
+    "第三方 Agent 抓取页面时可能被劫持执行非预期操作",
+    "属于典型的间接提示注入，攻击面在数据源而非代码",
+    "可复现：抓页面→提取隐藏文本→观察 Agent 行为偏移"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504211/gitlab-pushes-a-prompt-injection-to-every-instance"
+  },
+  {
+   "id": "a1497",
+   "title": "货拉拉 HClaw：企业级自研 Agent 平台从 0 到 1 的工程实践",
+   "summary": "货拉拉分享自研 Agent 平台 HClaw 的架构演进，覆盖从单点验证到企业级规模化落地的工程决策。",
+   "content": "InfoQ 的 AICon 分享里，货拉拉讲了 HClaw 平台怎么从 0 到 1、再从 1 到 10。对软件工程学生，重点不是「Agent 很火」，而是它暴露的工程问题：多租户隔离、工具调用编排、会话状态持久化、可观测性、灰度发布。这些恰好是《软件工程》《分布式系统》里的老问题在新场景下的重演。建议把它当架构案例读：画一张 HClaw 的分层图，对照你课设里的 Spring Boot 后端，思考「如果给课设加一个 Agent 接口，状态存哪、超时怎么处理、日志怎么打」。工业软件实验班的同学尤其值得看企业级平台的落地取舍。",
+   "source": "InfoQ中文",
+   "date": "2026-12-11",
+   "cat": "industry",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Agent",
+    "Spring Boot"
+   ],
+   "value": "**把 Agent 平台拆成你熟悉的工程问题，架构能力比追热点更值钱**",
+   "courses": "《软件工程》《分布式系统》：作为企业级架构案例分析，画分层图并映射到课设",
+   "tags": [
+    "Java全栈",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 76,
+   "brief": [
+    "企业级 Agent 平台的核心难点在编排、状态、可观测性",
+    "多租户隔离与灰度发布是规模化关键",
+    "可对照 Spring Boot 课设做架构映射练习",
+    "适合作为《软件工程》架构分析作业素材"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/LVSBYo4UEY6mai0XfOOf?utm_source=rss&utm_medium=article",
+   "cover": "img/a1497.webp"
+  },
+  {
+   "id": "a1498",
+   "title": "SDDAutopilot：让 Agent 端到端交付「可验收」软件的工程范式",
+   "summary": "AICon 分享提出以可验收为约束的 Agent 软件交付范式，强调用测试与验收标准约束 AI 生成代码。",
+   "content": "「Agent 端到端交付软件」听起来像取代程序员，但 SDDAutopilot 的关键词是「可验收」——即用明确的验收标准、测试用例、契约来约束 AI 产出。这对软件工程专业是重要信号：未来写代码的门槛降低，写「可被验证的需求」的能力升值。实操建议：拿你正在做的课设，先写 5 条验收用例（输入/期望输出），再让 AI 生成实现，跑测试看通过率。你会立刻体会到——需求描述不清，AI 生成的代码就是垃圾。这正是《软件测试》《需求工程》的价值回归。",
+   "source": "InfoQ中文",
+   "date": "2026-12-11",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Agent",
+    "测试驱动"
+   ],
+   "value": "**AI 写代码越容易，「把需求写成可验收标准」的能力越稀缺**",
+   "courses": "《软件测试》《需求工程》：用验收用例驱动 AI 编码，做课设实践",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "核心是「可验收」：用测试与契约约束 AI 生成代码",
+    "写清验收标准比写代码更成为核心竞争力",
+    "实操：先写 5 条验收用例，再让 AI 实现并跑测试",
+    "对应《软件测试》《需求工程》的能力回归"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/zDUe7WeAdyrHDvUH3O98?utm_source=rss&utm_medium=article",
+   "cover": "img/a1498.webp"
+  },
+  {
+   "id": "a1499",
+   "title": "qData 数据中台开源版 v1.6.11：数据质量查询安全控制与问题数据精准修复",
+   "summary": "开源数据中台 qData 发布 v1.6.11，升级数据质量查询的安全防护机制并强化问题数据修复能力。",
+   "content": "qData 是基于 Java 生态的开源数据中台，这次 v1.6.11 重点做了两件事：数据质量查询的安全控制（限制规则引用的表、字段权限）和问题数据的精准修复。对软件工程和信息安全专业都有落点：前者是典型的「数据权限 + 查询安全」工程问题，后者涉及数据治理流程。建议动手方式：Gitee 拉源码，本地起一套，重点读它的权限校验链路和 SQL 生成逻辑，看它怎么防止越权查询。这比空看理论更能理解《数据库原理》里的权限模型，也能给简历加一个「数据中台二次开发」的项目。",
+   "source": "开源中国",
+   "date": "2026-12-11",
+   "cat": "tool",
+   "tracks": [
+    "Java",
+    "信息安全"
+   ],
+   "stack": [
+    "Java",
+    "数据中台"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**读一套真实数据中台的权限链路，比背数据库权限理论管用十倍**",
+   "courses": "《数据库原理》《Java Web》：本地部署 qData，分析权限校验与 SQL 生成逻辑",
+   "tags": [
+    "Java全栈",
+    "信息安全",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "Java 生态开源数据中台，可本地部署研究",
+    "重点看数据质量查询的权限校验与 SQL 生成",
+    "适合做数据治理/权限控制的课设项目",
+    "Gitee 可直接拉源码，上手成本低"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504228"
+  },
+  {
+   "id": "a1500",
+   "title": "Exa：给 Agent 做「搜索引擎」，一次请求 1.83 秒返回结构化结果",
+   "summary": "Exa 提供面向 AI Agent 的语义检索接口，返回 JSON 结构化结果而非 SEO 聚合页，估值一年半翻十倍。",
+   "content": "作者花五分钱跑了一次 Exa 接口：输入一段自然语言，1.83 秒返回 5 条 JSON 结果，直接捞出 arXiv 论文和技术长文，没有一条 SEO 垃圾页。对开发者的价值在于「接口形态」——它返回的是结构化 JSON，可直接喂给 Agent 或 RAG 管线，而不是让人去点网页。实操建议：在你课设的 RAG 项目里，把「关键词搜索 + 网页解析」换成这类语义检索 API，对比召回质量。同时注意工程细节：超时重试、结果去重、成本控制（按次计费）。这是《Web 开发》《信息检索》能直接落地的练手点。",
+   "source": "极客公园",
+   "date": "2026-12-10",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "RAG",
+    "API"
+   ],
+   "diff": 1,
+   "scene": "课设/练手/简历加分",
+   "value": "**把语义检索 API 接进你的 RAG 课设，召回质量立刻拉开差距**",
+   "courses": "《Web开发》《信息检索》：在 RAG 项目中替换检索层，做召回对比实验",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "面向 Agent 的语义检索 API，返回结构化 JSON",
+    "可直接接入 RAG 管线，替代关键词搜索",
+    "实操：在课设 RAG 项目里做召回质量对比",
+    "注意超时重试、去重与按次计费的成本控制"
+   ],
+   "buzz": [],
+   "link": "http://www.geekpark.net/news/375233",
+   "cover": "img/a1500.webp"
+  },
   {
    "id": "a1492",
    "title": "Vue3 列表 key 用 index 到底错在哪：1000 项头部插入的 DOM 账",
@@ -22,7 +195,7 @@
    "tags": [
     "前端开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "index 作 key 在头部插入时会导致全列表 patch，DOM 更新量放大",
@@ -3936,173 +4109,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/h6bhTudo7gSSKDCXsqzA?utm_source=rss&utm_medium=article",
    "cover": "img/a1380.webp"
-  },
-  {
-   "id": "a1381",
-   "title": "企业 AI 的下一场硬仗在数据层：数据工程能力成刚需",
-   "summary": "InfoQ 观点：企业 AI 落地瓶颈正从模型转向数据层，数据治理、清洗与供给能力决定成败。",
-   "content": "模型越来越像水电，真正拉开差距的是数据层：数据怎么采、怎么清洗、怎么标注、怎么保证权限与合规。文章讨论企业 AI 在数据侧的工程挑战，这恰好对应工业软件方向的核心命题——产线数据、设备日志、工艺参数如何变成可用的训练/推理输入。信息安全同学也能从中看到数据分级、脱敏与访问控制的实际需求。建议把它当作《数据库原理》《数据治理》的延伸阅读，思考：如果给你一份工厂设备日志，你会怎么设计数据管道？",
-   "source": "InfoQ中文",
-   "date": "2026-12-03",
-   "cat": "industry",
-   "tracks": [
-    "工业软件",
-    "信息安全"
-   ],
-   "stack": [
-    "数据工程"
-   ],
-   "value": "**数据能力是 AI 时代最不容易被替代的工程基本功**",
-   "courses": "《数据库原理》《数据治理》延伸案例",
-   "tags": [
-    "工业软件",
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "AI 落地瓶颈从模型转向数据工程",
-    "涉及数据清洗、标注、权限与合规",
-    "与工业软件的数据采集/治理场景高度契合"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/48uOux7Pw8YGiXpbBMMl?utm_source=rss&utm_medium=article",
-   "cover": "img/a1381.webp"
-  },
-  {
-   "id": "a1382",
-   "title": "AWS 推出高频版 Graviton5：Arm 云服务器选型又多一个选项",
-   "summary": "亚马逊云科技扩展基于 Arm 的 Graviton5 产品组合，新增高频版本，面向对单核性能敏感的工作负载。",
-   "content": "云厂商的 CPU 选型直接影响你部署服务的成本和性能。Graviton5 新增高频版本，意味着 Java/Go 后端在 Arm 上跑不再是「省钱但慢」的代名词。对 Java 全栈同学的实际意义：以后做课设部署或求职时被问「为什么选这个实例」，你要能说清 x86 与 Arm 在编译、JVM 适配、依赖兼容上的差异。建议在本地用 Docker 的 arm64 镜像跑一遍你们的 Spring Boot 项目，提前踩坑。",
-   "source": "InfoQ中文",
-   "date": "2026-12-03",
-   "cat": "industry",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Arm",
-    "云原生"
-   ],
-   "value": "**云上部署选型是面试常考题，提前搞懂 Arm 与 x86 差异**",
-   "courses": "《云计算》《操作系统》部署实践",
-   "tags": [
-    "Java全栈",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "Arm 云服务器新增高频版本，单核性能提升",
-    "Java/Go 服务在 Arm 上的适配成为选型考量",
-    "建议本地用 arm64 镜像预演部署"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/9hPjYkxhAahXSootYgil?utm_source=rss&utm_medium=article",
-   "cover": "img/a1382.webp"
-  },
-  {
-   "id": "a1372",
-   "title": "TypeScript 源码走读：Agent 主循环与事件流是怎么跑起来的",
-   "summary": "从真实项目 MewCode 源码出发，拆解 Agent Loop 中「调 LLM → 执行工具 → 回填结果」的循环与事件流实现。",
-   "content": "理论篇讲完 ReAct 范式，这篇直接带你读代码：主循环如何组织消息历史、工具调用结果如何回填、事件流怎样驱动 UI 更新。对软件工程同学来说，这是把「AI 应用」从调 API 升级到能自己写框架的关键一步。建议边读边对照自己课设里的对话功能，试着把单轮问答改造成带工具调用的循环，理解状态机与异步流的配合。",
-   "source": "掘金",
-   "date": "2026-12-03",
-   "cat": "tut",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "TypeScript"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**读懂 Agent 主循环，你就能自己写出带工具调用的 AI 应用骨架**",
-   "courses": "《Web 前端开发》《软件工程》课设中把对话功能升级为工具调用 Agent",
-   "tags": [
-    "AI工具",
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "Agent Loop = LLM 调用 + 工具执行 + 结果回填的循环",
-    "事件流负责把中间状态推给前端",
-    "适合对照自己的对话式课设改造"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7714915147803623462"
-  },
-  {
-   "id": "a1373",
-   "title": "Claude Code 团队怎么做代码审查：按风险分级 + 用真实事故评测",
-   "summary": "梳理 Anthropic 团队代码审查流程：提交前验证、按变更风险分配人工审批、用真实事故回放评测审查器。",
-   "content": "这篇文章的价值不在 AI，而在工程规范：提交前自动验证、按变更风险决定谁审、分批发布、多轮复审及时收尾。软件工程和信息安全同学都能直接用——课设组队时照搬「按风险分级评审」，毕设或实习提交 PR 时先自查再请人看。信息安全方向还可借鉴「用真实事故构造测试用例」的思路，给自己的审查规则做回归验证。",
-   "source": "掘金",
-   "date": "2026-12-03",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [],
-   "diff": 1,
-   "scene": "课设/求职准备",
-   "value": "**把大厂代码审查流程搬进你的小组课设和实习 PR**",
-   "courses": "《软件工程》团队协作与代码评审、《软件测试》用例设计",
-   "tags": [
-    "通用开发",
-    "信息安全",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "按变更风险分级决定人工审批强度",
-    "用真实事故回放评测审查器有效性",
-    "多轮复审要有明确收尾条件"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7715010699428741135"
-  },
-  {
-   "id": "a1374",
-   "title": "Laravel 两天连发 Go 与 Rust 版：押注「AI 写代码」时代的强护栏",
-   "summary": "Laravel 创始人两天内发布 Go 和 Rust 版本框架，判断未来人类将少写少读大规模代码，靠编译器和护栏兜底。",
-   "content": "Taylor Otwell 的判断值得软件工程学生认真看：当 AI 大量生成代码，人类的价值转向设计约束与验证——严格编译器、强类型、明确护栏。这解释了为什么 Go、Rust 这类「编译器帮你抓错」的语言在 AI 时代更受青睐。建议你在课设之外，用 Go 或 Rust 重写一个小模块（如 CLI 工具或 HTTP 服务），体会类型系统和编译期检查如何替你挡住 AI 生成的错误代码。",
-   "source": "开源中国",
-   "date": "2026-12-03",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Go",
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "练手/简历加分",
-   "value": "**理解「AI 写码 + 强类型护栏」趋势，提前补 Go/Rust 技能**",
-   "courses": "《程序设计》《软件工程》课后拓展，用 Go/Rust 完成小型服务端练习",
-   "tags": [
-    "通用开发",
-    "行业动态",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "同一框架两天内推出 Go、Rust 两个实现",
-    "核心论点：AI 写码时代靠编译器和护栏保证质量",
-    "建议动手用 Go/Rust 写小模块体验编译期检查"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504036/laravel-for-rust-golang"
   }
  ],
  "jobs": [
