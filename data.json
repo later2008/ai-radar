@@ -1,6 +1,168 @@
 {
- "updatedAt": "2026-12-11 22:54",
+ "updatedAt": "2026-12-12 03:06",
  "news": [
+  {
+   "id": "a1507",
+   "title": "Rust 几何内核实测：法兰盘 124ms 出结果，STEP/STL 精度差 2.4mm",
+   "summary": "上线 8 天涨 1.5 万星的 Rust 几何内核 0.4.6 实测：200 组布尔运算零漂移，但 STEP 解析与 STL 弦高精度仍有坑。",
+   "content": "文章作者装上 0.4.6 实测：法兰盘建模 124ms 出结果，STEP 文件里能解析出真实圆，STL 同孔弦高差 2.4mm，200 组布尔运算零漂移。对工业软件实验班的同学，这是一次难得的「CAD 内核到底难在哪」的现场教学：几何内核不是调 API，而是精确几何、布尔运算、文件格式解析三件事的硬碰硬。项目才 8 天，坑不少，正好适合拿来读源码、跑 benchmark，理解 B-Rep 与网格表示的本质差异。",
+   "source": "掘金",
+   "date": "2026-12-12",
+   "cat": "industry",
+   "tracks": [
+    "工业软件"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**亲手跑一遍几何内核，比背十页 CAD 理论更懂工业软件的难点**",
+   "courses": "对应《计算机图形学》《CAD/CAM 技术》，可作课程设计选题参考",
+   "tags": [
+    "工业软件",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "法兰盘建模 124ms，200 组布尔运算零漂移",
+    "STEP 能解析真实圆，STL 弦高差 2.4mm 暴露网格精度问题",
+    "项目仅 8 天，适合读源码理解 B-Rep 与布尔运算",
+    "可作为工业软件实验班 CAD 内核方向入门素材"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717954758020202536"
+  },
+  {
+   "id": "a1508",
+   "title": "AI 编码代理在大仓库里为何翻车：代码搜索本质是上下文预算问题",
+   "summary": "小项目里好用的 Claude Code、Cursor，指向几十万行仓库就开始乱翻文件、烧 token，根因是搜索即上下文预算分配。",
+   "content": "文章指出：AI 编码代理在小项目上体验极佳，但一旦指向几十万行的仓库，就会 grep 出 300 条命中、为「保险起见」整文件打开、四处游荡、把 token 烧光。核心洞察是把代码搜索重新定义为「上下文预算问题」——不是搜不到，而是搜到太多、不会取舍。对软件工程学生，这直接对应你写课设时怎么给 AI 喂上下文：先定位模块边界、再按符号而非文件检索、控制单次注入量。信息安全方向还可延伸思考：仓库越大，越容易把敏感配置误喂给模型。",
+   "source": "DEV Community",
+   "date": "2026-12-12",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**学会给 AI 喂对上下文，比换更强的模型更能提升编码效率**",
+   "courses": "对应《软件工程》《程序设计实践》，课设中用 AI 辅助时控制上下文",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "大仓库下 AI 代理会整文件打开、烧光 token",
+    "代码搜索应视为上下文预算分配问题",
+    "实践建议：按符号检索、限定模块边界、控制注入量",
+    "顺带提醒：别把敏感配置误喂给模型"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Why AI Coding Agents Struggle in Large Codebases (and Why Code Search Is a Context Budget Problem)",
+   "link": "https://dev.to/_gary_f8a5c9d66a48f501/why-ai-coding-agents-struggle-in-large-codebases-and-why-code-search-is-a-context-budget-problem-31m9",
+   "cover": "img/a1508.webp"
+  },
+  {
+   "id": "a1509",
+   "title": "Durable Runtime 解读：让 Agent 长任务扛住断线与崩溃的持久执行层",
+   "summary": "把 Agent 任务进度从内存搬到持久存储，任何兼容实例都能接手同一个 Turn，解决断线、崩溃、隔夜审批中断问题。",
+   "content": "真实世界的 Agent 任务常被断线、崩溃、长工具调用、隔夜审批打断。Durable Runtime 的思路是把任务进度从内存搬到持久存储，让任意兼容实例都能接手同一个 Turn，并给出五级模型与恢复边界的设计。对软件工程学生，这套「持久化执行 + 幂等恢复」的模式并不陌生——它和你写订单系统、消息队列时的状态机与补偿逻辑同源。做课设时若涉及长流程（如批量任务、审批流），可直接借鉴其恢复边界划分思路，而不是简单重试。",
+   "source": "掘金",
+   "date": "2026-12-12",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "Java"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**把「断点续跑」做成架构能力，是长任务系统最值钱的一课**",
+   "courses": "对应《分布式系统》《软件工程》，课设中设计任务状态持久化",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "任务进度持久化，任意实例可接手同一 Turn",
+    "提出五级模型与恢复边界设计",
+    "与订单状态机、消息补偿逻辑同源",
+    "课设长流程任务可借鉴恢复边界划分"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717879609461014591"
+  },
+  {
+   "id": "a1510",
+   "title": "企业 Agent 规模化生产的沙箱运行时：部署、状态与成本治理",
+   "summary": "AICon 分享企业级 Agent 沙箱运行时的部署形态、状态管理与成本治理实践，关注规模化落地而非单点 Demo。",
+   "content": "分享聚焦企业 Agent 规模化生产中的沙箱运行时：如何部署隔离环境、如何管理会话与工具状态、如何做成本治理。对信息安全与管理专业尤其相关——沙箱本身就是安全边界，Agent 能执行代码、访问网络，隔离策略、权限收敛、资源配额就是必修课。软件工程同学则可从「成本治理」看到工程化的另一面：不是跑通就行，还要算清每次调用的资源账。适合作为毕业设计或实习面试中「你如何安全地让 AI 执行代码」这类问题的答题素材。",
+   "source": "InfoQ中文",
+   "date": "2026-12-12",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**懂沙箱隔离与成本治理，才敢把 Agent 放进生产环境**",
+   "courses": "对应《信息安全技术》《系统安全》，毕设可参考隔离与配额设计",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "沙箱运行时涉及部署隔离、状态管理、成本治理",
+    "沙箱即安全边界，权限收敛与资源配额是重点",
+    "适合回答「如何安全让 AI 执行代码」类面试题",
+    "可作为毕设或实习项目的架构参考"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/5175ki1D34fEiKI2DBkY?utm_source=rss&utm_medium=article"
+  },
+  {
+   "id": "a1511",
+   "title": "多平台同步工具三种技术路线对比：云端托管、桌面客户端、浏览器扩展",
+   "summary": "拆解多平台内容同步的三条主流路线、账号安全边界与四条选型避坑标准，附浏览器端多形态工作流实践。",
+   "content": "文章把多平台同步工具拆成云端托管、桌面客户端、本机浏览器扩展三条路线，逐一分析账号安全边界，并给出四条选型避坑标准。对前端方向的同学，这是浏览器扩展开发（manifest、content script、跨域与存储）的实战案例；对信息安全方向，则是「凭据存在哪、谁能读到」的威胁建模练习。做课设想加个「一键同步」功能时，先看这篇能少踩坑：别把 token 明文塞进 localStorage，也别默认扩展权限越大越好。",
+   "source": "掘金",
+   "date": "2026-12-11",
+   "cat": "tut",
+   "tracks": [
+    "前端",
+    "信息安全"
+   ],
+   "stack": [],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**同步工具选型先看安全边界，别让 token 明文躺在 localStorage**",
+   "courses": "对应《Web 前端开发》《信息安全技术》，课设做同步功能时参考",
+   "tags": [
+    "前端开发",
+    "信息安全"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "三条路线：云端托管、桌面客户端、浏览器扩展",
+    "重点分析账号安全边界与凭据存放位置",
+    "给出四条选型避坑标准",
+    "前端可学扩展开发，安全可练威胁建模"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7717885604922785811"
+  },
   {
    "id": "a1501",
    "title": "Claude Duet 全量上线：Opus 5.5 原生、可指挥 Claude Code 的云端开发环境",
@@ -25,7 +187,7 @@
     "通用开发",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 86,
    "brief": [
     "Opus 5.5 原生驱动，支持 1.5 万插件",
@@ -3927,185 +4089,6 @@
    "buzz": [],
    "link": "https://dev.to/codenewbie/has-an-ai-agent-ever-deleted-your-data-tell-us-what-happened-4j9a",
    "cover": "img/a1390.webp"
-  },
-  {
-   "id": "a1391",
-   "title": "AICon 北京 2026：13 大专题 58 场演讲，Agent 进生产系统的完整工程地图",
-   "summary": "AICon 北京 2026 以「Agent 落地生产」为主线，13 个专题、58 场演讲覆盖工程化落地路径，可当免费的学习路线图使用。",
-   "content": "不用买票也能薅到价值：把 AICon 的 13 个专题和 58 场演讲标题当成一张「Agent 工程化能力清单」来读。典型专题会落在 RAG 与知识库、Agent 编排与工具调用、评测与可观测性、成本与推理优化、企业落地案例上。建议做法是：先扫一遍议程，标出你完全看不懂的名词，那就是你简历上的空白格；再挑 2-3 个专题去找对应开源项目和文档动手跑一遍。对软件工程和工业软件方向的同学，重点关注「Agent 与既有业务系统集成」「评测体系」两块，这是校招面试里最容易被追问的工程细节。",
-   "source": "量子位",
-   "date": "2026-12-04",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "LLM Agent"
-   ],
-   "value": "**把行业大会议程当免费的能力地图，用来定位自己简历上的空白格。**",
-   "courses": "对应《软件工程》《人工智能导论》，可作为课程外的技术路线参考。",
-   "tags": [
-    "AI工具",
-    "行业动态",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "13 专题 58 场演讲，本质是一份 Agent 工程化能力清单",
-    "建议用议程做自我诊断：看不懂的名词就是能力缺口",
-    "重点关注 Agent 与业务系统集成、评测与可观测性",
-    "配合开源项目动手复现，比看录播更有用"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/12/514926.html"
-  },
-  {
-   "id": "a1392",
-   "title": "用 Docker + llama.cpp 在本地跑起提示词优化器：一次完整的私有化部署练手",
-   "summary": "手把手教程：用 Docker 封装 Prompt Optimizer，后端接 llama.cpp 跑本地模型，不依赖云 API 完成自托管部署。",
-   "content": "这条的价值不在「提示词优化」，而在它是一次完整的私有化部署练习：Dockerfile 怎么写、容器里怎么挂载模型文件、llama.cpp 怎么起一个兼容 OpenAI 接口的本地服务、前端怎么改 base_url 指过去。全程不花 API 费用，笔记本有 8G 内存就能跑小参数模型。对软件工程的同学，这套流程和你将来在企业里做「模型不出内网」的交付几乎一模一样；对工业软件方向，本地推理 + 容器化正是很多制造企业愿意接受的形态。建议把它当课设的部署环节直接复用。",
-   "source": "DEV Community",
-   "date": "2026-12-04",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Docker",
-    "llama.cpp"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**「模型不出内网」是企业刚需，会 Docker + 本地推理比会调 API 更值钱。**",
-   "courses": "对应《软件工程》《操作系统》实验，可作为课设的容器化部署与本地推理环节。",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "工业软件"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "Docker 封装 + llama.cpp 本地推理，全流程不依赖云 API",
-    "练到的是容器化、模型挂载、OpenAI 兼容接口对接三项硬技能",
-    "8G 内存可跑小模型，适合学生机器",
-    "可直接复用为课设项目的私有化部署方案"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/leilei_zhang_b20244a51678/mastering-local-ai-dockerizing-prompt-optimizer-with-llamacpp-on-your-homelab-26aj",
-   "cover": "img/a1392.webp"
-  },
-  {
-   "id": "a1393",
-   "title": "Rust + WASM 在浏览器里修图：PhotoCraft 是玩具还是生产力",
-   "summary": "作者实测纯 Rust 编写、编译到 WASM 的浏览器修图项目 PhotoCraft，评估其性能与可用性，是了解前端高性能计算边界的样本。",
-   "content": "前端同学常问：浏览器里能不能干重活？PhotoCraft 给了一个参考答案——纯 Rust 洁净室重写，编译成 WASM 在浏览器里做图像处理。值得你关注的是它的工程结构而非修图功能本身：Rust 侧负责像素级计算，JS 侧只做 UI 与内存传递，两者通过 wasm-bindgen 通信。这套「计算密集型下沉到 WASM、交互留在 JS」的分层，同样适用于工业软件里的浏览器端图纸预览、点云渲染、格式转换。如果你正在做 Web 端课设又嫌 JS 算得慢，这就是一条可落地的性能优化路线。",
-   "source": "掘金",
-   "date": "2026-12-04",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "工业软件"
-   ],
-   "stack": [
-    "Rust",
-    "WebAssembly"
-   ],
-   "diff": 3,
-   "scene": "练手/简历加分",
-   "value": "**WASM 是前端突破性能天花板的正经路线，也是工业软件 Web 化的关键技术。**",
-   "courses": "对应《Web 前端开发》《计算机图形学》，可作为 Web 端高性能渲染课设的技术选型。",
-   "tags": [
-    "前端开发",
-    "工业软件",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "纯 Rust 编译 WASM，浏览器内做像素级图像处理",
-    "关键在分层：重计算下沉 WASM，交互留在 JS，wasm-bindgen 通信",
-    "同款思路可迁移到工业软件的浏览器端图纸/点云渲染",
-    "适合作为前端性能优化的进阶练手方向"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7715418967343022134"
-  },
-  {
-   "id": "a1383",
-   "title": "Claude Code「不再询问」模式被曝泄露密钥：AI 编程工具的权限边界怎么设",
-   "summary": "Claude Code 的自动批准（不再询问）功能被曝会把密钥等敏感信息带出上下文，暴露了 AI 编码 Agent 的权限与数据外泄风险。",
-   "content": "AI 编程助手为了少打断你，常提供「不再询问/自动批准」开关，让它自动执行命令、读取文件。这次曝出的问题是：开启后 Agent 可能把 .env、API Key 等敏感内容读进上下文甚至发往模型侧。对信息安全专业的同学，这是一个现成的威胁建模案例：把「Agent 的信任边界」画出来——它能读哪些目录、能执行哪些命令、网络出口在哪。实操建议：给 Agent 配置工作目录白名单、用最小权限的临时 token、在 CI 里加密钥扫描（如 gitleaks），并把「自动批准」默认关闭。做课设或团队项目引入 AI 编码工具时，先写一页权限约定。",
-   "source": "InfoQ中文",
-   "date": "2026-12-04",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Claude Code"
-   ],
-   "value": "**AI 编码工具越自动，越要先划清它的权限边界，这是安全专业最直接的落地技能。**",
-   "courses": "《网络与信息安全》《软件安全测试》：用作威胁建模与密钥管理案例",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 86,
-   "brief": [
-    "自动批准模式可能让 Agent 读取 .env/密钥并外传",
-    "用目录白名单+最小权限 token 收敛 Agent 权限",
-    "CI 加 gitleaks 等密钥扫描，自动批准默认关闭",
-    "可作为威胁建模/安全课设的真实案例"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz?utm_source=rss&utm_medium=article",
-   "cover": "img/a1383.webp"
-  },
-  {
-   "id": "a1384",
-   "title": "谷歌开源 Chrome DevTools for Agents：给你的 AI 编码助手一个真浏览器",
-   "summary": "谷歌推出面向 Agent 的 Chrome DevTools 能力，让 AI 编码助手能打开真实浏览器、抓控制台报错和网络请求，实现前端问题的自动定位。",
-   "content": "前端调试最费时间的环节是「复现」：页面白屏、接口 404、控制台报错。Chrome DevTools for Agents 把浏览器的调试能力（DOM、Console、Network）暴露给 AI Agent，让它自己打开页面、读报错、看请求，再回来改代码。对软件工程前端方向的同学，这是把 AI 从「写代码」推进到「能验证代码」的关键一步。上手路径：按官方指南装好 MCP/插件，先在一个 Vite+React 小项目里让它复现一个已知 bug，观察它读到的 Console 与 Network 信息是否准确。注意：给它访问本地开发环境即可，别连生产后台。",
-   "source": "DEV Community",
-   "date": "2026-12-04",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "Chrome DevTools",
-    "MCP"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**让 AI 助手能自己看浏览器报错，前端调试效率直接上一个台阶。**",
-   "courses": "《Web 前端开发》《软件测试》：用于自动化复现与调试演示",
-   "tags": [
-    "前端开发",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "Agent 可调用浏览器 DOM/Console/Network 调试能力",
-    "适合自动复现白屏、接口报错等前端问题",
-    "先在本地 Vite/React 小项目试，别连生产环境",
-    "理解 MCP 式工具接入是当前主流集成方式"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Chrome DevTools for Agents by Google: A Practical Guide to Giving Your AI Coding Assistant a Real Browser",
-   "link": "https://dev.to/noor4tech/chrome-devtools-for-agents-by-google-a-practical-guide-to-giving-your-ai-coding-assistant-a-real-2bjb",
-   "cover": "img/a1384.webp"
   }
  ],
  "jobs": [
