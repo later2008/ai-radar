@@ -1,6 +1,218 @@
 {
- "updatedAt": "2026-12-13 01:52",
+ "updatedAt": "2026-12-13 10:55",
  "news": [
+  {
+   "id": "a1529",
+   "title": "RScode：用 Rust 复刻一个 VS Code，源码可读可改",
+   "summary": "GitHub 上出现用 Rust 重写的 VS Code 克隆项目 RScode，HN 讨论热度不错，适合拿来读编辑器架构源码。",
+   "content": "编辑器是软件工程里最典型的「大型前端+系统层」混合体：文本缓冲、增量解析、语法高亮、LSP 通信、渲染调度，每一块都能单独拆出来学。RScode 用 Rust 重写 VS Code 的核心交互，等于给你一份可编译、可断点的编辑器实现。建议做法：先 clone 跑起来，然后带着问题读代码——它怎么做文件树的增量更新？高亮是走 Tree-sitter 还是正则？命令面板的模糊匹配用什么算法？把答案整理成笔记，就是你简历上「读过并改造过编辑器内核」的实证。别只看 README，动手改一个快捷键或加一个状态栏插件，收获最大。",
+   "source": "Hacker News",
+   "date": "2026-12-13",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 3,
+   "scene": "简历加分/进阶练手",
+   "value": "**想搞懂 IDE 内部怎么运转，读一个能跑起来的编辑器源码比看十篇博客管用。**",
+   "courses": "《数据结构与算法》《编译原理》课程设计可对照其词法/语法处理实现",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "Rust 实现的 VS Code 克隆，源码开放可编译",
+    "适合学习编辑器架构：文本缓冲、语法高亮、LSP",
+    "建议动手加一个小功能而非只读代码",
+    "可作为简历里「读过大型开源项目」的实证"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "RScode: A VSCode Clone in Rust",
+   "link": "https://github.com/rokartur/rscode",
+   "cover": "img/a1529.webp"
+  },
+  {
+   "id": "a1530",
+   "title": "零上传文件修复引擎：Rust + WebAssembly 把隐私计算搬进浏览器",
+   "summary": "作者用 Rust 编译到 WebAssembly，在浏览器本地完成图片/PDF 修复，文件不出本机，是 WASM 落地隐私场景的完整案例。",
+   "content": "这个项目的技术点对信息安全专业特别对口：传统在线修复工具要你把私密文件上传到别人服务器，再靠付费墙卡你；而 WASM 方案把解析和修复逻辑全部跑在浏览器沙箱里，网络层根本不存在上传请求。你可以顺着学三件事：一是 Rust 到 wasm32 目标的编译链路与内存模型；二是浏览器沙箱的安全边界——WASM 能做什么、不能碰什么；三是如何用 DevTools 的 Network 面板验证「真的零上传」。课设可以照这个思路做一个本地化的敏感文件处理小工具，既练前端又练安全思维。",
+   "source": "DEV Community",
+   "date": "2026-12-13",
+   "cat": "tool",
+   "tracks": [
+    "前端",
+    "信息安全"
+   ],
+   "stack": [
+    "Rust",
+    "WebAssembly"
+   ],
+   "diff": 3,
+   "scene": "课设/简历加分",
+   "value": "**WASM 让「隐私数据不出本机」从口号变成可验证的工程实现，安全方向同学值得吃透。**",
+   "courses": "《Web 安全》《Web 前端开发》可作本地化安全处理案例",
+   "tags": [
+    "信息安全",
+    "前端开发"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "Rust 编译为 WebAssembly，在浏览器本地处理文件",
+    "文件不上传服务器，隐私数据不出本机",
+    "可学习 WASM 沙箱边界与内存模型",
+    "用 Network 面板即可验证零上传"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "I Built a Zero-Upload File Repair Engine in Rust & WebAssembly",
+   "link": "https://dev.to/aravinthkumar_dev/i-built-a-zero-upload-file-repair-engine-in-rust-webassembly-28p0",
+   "cover": "img/a1530.webp"
+  },
+  {
+   "id": "a1531",
+   "title": "用 curl 测 404：状态码对不代表页面能用，SSR 与 CSR 的坑",
+   "summary": "作者用 curl 逐个请求站点六个不存在的路由，发现三个返回空白页、h1 要等 JS 执行后才出现，暴露 SEO 与可访问性问题。",
+   "content": "这是一次非常便宜但极有说服力的测试方法：关掉浏览器，用 curl 请求不存在的路径，看返回的 HTML 里到底有没有内容。结果很典型——HTTP 状态码是 404 没错，但 body 是空的，标题和 h1 全靠客户端 JavaScript 渲染出来。对搜索引擎爬虫、屏幕阅读器、以及禁用了 JS 的用户，这个页面等于不存在。你写课设或实习项目时，可以照抄这套检查：curl -i 看状态码，curl -s 看 body，再对比浏览器渲染后的 DOM。修法也不难：路由层做服务端兜底渲染，保证 404 页面在首字节里就有可读文案和返回首页的链接。",
+   "source": "DEV Community",
+   "date": "2026-12-13",
+   "cat": "tut",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 1,
+   "scene": "课设/求职准备",
+   "value": "**一条 curl 命令就能查出你项目的 404 是不是「假页面」，成本极低、收益极高。**",
+   "courses": "《Web 前端开发》课程项目验收前自查清单",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "用 curl 请求不存在路由，检查返回 body 是否有真实内容",
+    "状态码 404 正确但页面空白，属于典型的 CSR 过度依赖",
+    "影响 SEO、可访问性与无 JS 环境用户",
+    "修法：服务端兜底渲染 404 内容"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Our 404 is a blank page for 3 of 6 routes I tried: the status is right, the h1 only exists after JavaScript runs, and the title changes under you",
+   "link": "https://dev.to/daniel_pertu/our-404-is-a-blank-page-for-3-of-6-routes-i-tried-the-status-is-right-the-h1-only-exists-after-3ccf",
+   "cover": "img/a1531.webp"
+  },
+  {
+   "id": "a1532",
+   "title": "13 岁用 React 19 + TypeScript 做的 3D USB 桌面作品集",
+   "summary": "一个 13 岁开发者把简历做成可交互的 3D USB 桌面场景，技术栈是 React 19 与 TypeScript，可作为作品集交互设计参考。",
+   "content": "抛开年龄不谈，这个项目的可借鉴点在于「作品集不是静态简历」：它把项目入口做成桌面上的 USB 设备，点击展开内容，用 3D 场景承载导航。技术上是 React 19 + TypeScript，重点不在 3D 库本身，而在状态管理与交互分层——场景状态、选中状态、内容面板状态怎么拆。你可以只抄它的信息架构：一个主场景 + 若干可点击对象 + 统一的内容抽屉，用 CSS 3D 或轻量库就能实现，不必上重型引擎。提醒一句：花哨交互要配加载优化，否则面试官打开先等五秒，效果适得其反。",
+   "source": "DEV Community",
+   "date": "2026-12-13",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "React",
+    "TypeScript"
+   ],
+   "diff": 2,
+   "scene": "简历加分/练手",
+   "value": "**作品集的价值在信息组织，3D 只是外壳——学会拆状态比堆特效更重要。**",
+   "courses": "《Web 前端开发》课程设计可参考其组件分层",
+   "tags": [
+    "前端开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "React 19 + TypeScript 实现的可交互 3D 作品集",
+    "可借鉴的是信息架构而非 3D 渲染本身",
+    "建议用 CSS 3D 轻量实现，控制首屏加载",
+    "交互炫技必须配性能优化，否则减分"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How I Built a 3D USB Desk Portfolio at 13 Using React 19 and TypeScript",
+   "link": "https://dev.to/saad_agha/how-i-built-a-3d-usb-desk-portfolio-at-13-using-react-19-and-typescript-5gm8",
+   "cover": "img/a1532.webp"
+  },
+  {
+   "id": "a1533",
+   "title": "Azure HorizonDB 上线：内置向量检索的 PostgreSQL，RAG 不用再拼三套系统",
+   "summary": "微软推出内置向量检索与 AI 能力的 PostgreSQL 服务，把 embedding 存储和相似度查询收进数据库层。",
+   "content": "做 RAG 类课设时最常见的麻烦是：业务数据在 PostgreSQL，向量在专用向量库，两边同步一崩就查不到。HorizonDB 的思路是把向量列和相似度检索做成数据库原生能力，SQL 里直接 order by 距离，事务和权限沿用原有体系。对软件工程同学的实际意义：一是数据建模课上的「索引」概念延伸到向量索引，可以对比 HNSW 与 B-tree 的取舍；二是做毕业设计时少维护一个中间件，部署和演示都更稳。注意它是云托管服务，本地练手可先用 pgvector 插件模拟同样写法，迁移成本很低。",
+   "source": "InfoQ中文",
+   "date": "2026-12-13",
+   "cat": "stack",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "PostgreSQL"
+   ],
+   "value": "**向量检索下沉到数据库，意味着 RAG 项目的架构可以少一层、少一类故障。**",
+   "courses": "《数据库原理》索引章节可对比向量索引与传统索引",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "PostgreSQL 原生支持向量列与相似度检索",
+    "减少业务库与向量库双写同步的故障点",
+    "本地可用 pgvector 插件练同样的 SQL 写法",
+    "适合 RAG 类课设与毕设的数据层选型"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/E9ODYueYlXEEwaXj3Yuj?utm_source=rss&utm_medium=article",
+   "cover": "img/a1533.webp"
+  },
+  {
+   "id": "a1534",
+   "title": "CircleCI 扩展智能测试能力，瞄准 CI/CD 成本与 AI 生成代码的验证",
+   "summary": "CI 平台把测试选择与失败归因做得更智能，核心是减少无效流水线运行、加快反馈。",
+   "content": "这类工具对学生最直接的价值是「流水线思维」：不是每次提交都跑全量测试，而是根据改动范围挑选受影响的用例。你在课设里可以先用 GitHub Actions 手工实现简化版——按改动目录决定跑哪组测试，把耗时从十分钟压到两分钟。理解了这个逻辑，再看商业 CI 的智能测试功能就不会被术语唬住。另外 AI 生成代码变多后，测试覆盖和失败归因的重要性只会上升，面试聊到 CI/CD 时能讲清「为什么不能全量跑」和「怎么定位偶发失败」，比背工具名有用得多。",
+   "source": "InfoQ中文",
+   "date": "2026-12-13",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**CI 的智能不在工具，而在「只跑该跑的测试」这套判断逻辑，自己动手实现一遍就懂了。**",
+   "courses": "《软件工程》持续集成章节的实践补充",
+   "tags": [
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 42,
+   "brief": [
+    "智能测试的核心是按改动选择用例、降低流水线成本",
+    "学生可用 GitHub Actions 手工实现简化版",
+    "AI 生成代码增多，测试验证环节权重上升",
+    "面试可讲清全量测试的代价与失败归因思路"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/q3t1Hl9l6I6jbFSPvClt?utm_source=rss&utm_medium=article",
+   "cover": "img/a1534.webp"
+  },
   {
    "id": "a1524",
    "title": "讯飞AIKit三项离线语音能力实测：让物联网设备断网也能听会说",
@@ -132,7 +344,7 @@
     "通用开发",
     "前端开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "调用额度提升至三倍，长上下文和多轮调用成本下降",
@@ -3901,201 +4113,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/sv3K1cqbPgtwBoPfdAyL?utm_source=rss&utm_medium=article",
    "cover": "img/a1416.webp"
-  },
-  {
-   "id": "a1417",
-   "title": "鸿蒙设备破亿，生态进入应用开发窗口期",
-   "summary": "华为何刚称鸿蒙设备破亿是全新起点，鸿蒙生态持续扩容。",
-   "content": "对软件工程学生来说，这条的实际意义是「多一个可投的岗位方向」：设备量破亿意味着鸿蒙原生应用有真实需求，企业会招ArkTS/ArkUI开发。怎么用：如果你已有前端基础（TS、组件化、状态管理），转ArkUI的学习成本不高，可以拿一个已有的课设（比如校园二手交易App）用ArkTS重写一遍，作为简历上的第二个技术栈。对应《移动应用开发》课程，也可作为毕业设计选题。提醒：先判断目标就业城市是否有鸿蒙岗位需求，别盲目投入。",
-   "source": "极客公园",
-   "date": "2026-12-06",
-   "cat": "industry",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "ArkTS",
-    "HarmonyOS"
-   ],
-   "value": "**用已有课设重写成鸿蒙版，是低成本扩充技术栈的务实做法**",
-   "courses": "《移动应用开发》：作为课程设计或毕设选题，练ArkTS/ArkUI",
-   "tags": [
-    "前端开发",
-    "行业动态",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "设备破亿意味着鸿蒙原生应用有真实招聘需求",
-    "有TS/前端基础者转ArkTS成本较低",
-    "可用已有课设重写为鸿蒙版，扩充简历技术栈",
-    "先确认目标城市岗位需求再投入"
-   ],
-   "buzz": [],
-   "link": "http://www.geekpark.net/news/374941",
-   "cover": "img/a1417.webp"
-  },
-  {
-   "id": "a1418",
-   "title": "15B开源模型手机可跑，端侧推理给工业软件带来新思路",
-   "summary": "MiniCPM5-15B-A2.5B国产开源模型宣称手机端可运行，主打小体积强推理。",
-   "content": "对工业软件实验班的同学，这条的价值不在「模型多强」，而在「端侧部署」这条工程路径：工厂设备、检测终端往往不能联网，本地小模型做质检辅助、日志异常识别是现实需求。怎么用：拿这个开源模型在实验室机器上跑一次量化部署（llama.cpp或类似推理框架），测一下延迟和内存占用，写份部署报告；再对比云端API方案的成本与隐私差异。这直接对应《嵌入式/边缘计算》与工业软件方向的选题，也是面试时能讲清楚的实操经历。",
-   "source": "量子位",
-   "date": "2026-12-05",
-   "cat": "industry",
-   "tracks": [
-    "工业软件"
-   ],
-   "stack": [
-    "llama.cpp"
-   ],
-   "value": "**会做端侧小模型部署，是工业软件方向区别于纯AI调包党的硬技能**",
-   "courses": "《边缘计算》《工业软件导论》：以离线部署与性能测试作为课设实践",
-   "tags": [
-    "工业软件",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "重点在端侧/离线部署路径，而非模型跑分",
-    "工业场景常需离线推理：质检辅助、日志异常识别",
-    "动手做量化部署并测延迟/内存，产出报告",
-    "可作为工业软件方向课设或毕设选题"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/12/515458.html"
-  },
-  {
-   "id": "a1408",
-   "title": "ECC P-256 被确认存在弱点：Chrome 2027 年起不再信任其签名证书，现在就该查你的证书链",
-   "summary": "加密专家 Bruce Schneier 确认 ECC P-256 安全性低于预期，Chrome 宣布 2027-03-15 起不再信任使用该算法签名的证书，CA 与站点运营者需提前迁移。",
-   "content": "这条对信息安全与管理专业是实打实的「现在就要动手」：P-256 是 HTTPS 证书、TLS 握手、签名验签里最常见的曲线之一，一旦浏览器不信任，站点会直接报证书错误。你需要做三件事：一是用 openssl s_client -connect 域名:443 -showcerts 或浏览器开发者工具的 Security 面板，看清证书链用的是 ECDSA P-256 还是 P-384/RSA；二是把「证书链自检」写进课程实验的检查清单；三是理解为什么「算法被削弱」比「密钥泄露」更麻烦——它影响的是所有依赖该曲线的存量系统。比特币同期暴跌也与此传言相关，可作课堂案例讨论密码学假设失效的连锁反应。",
-   "source": "Solidot",
-   "date": "2026-12-05",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "TLS",
-    "OpenSSL"
-   ],
-   "value": "**把「证书链自检」变成你的肌肉记忆，这是信安岗面试和实习第一天就会用到的技能。**",
-   "courses": "《密码学》《网络安全协议》——把 P-256 弱点作为椭圆曲线章节的现实案例，实验课加一节证书链排查。",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "Chrome 2027-03-15 起不再信任 ECC P-256 签名证书",
-    "用 openssl s_client -showcerts 自检证书链曲线类型",
-    "迁移方向：ECDSA P-384 或 RSA 密钥",
-    "比特币因相关传言 24 小时清算 36.2 亿美元"
-   ],
-   "buzz": [],
-   "link": "https://www.solidot.org/story?sid=86085"
-  },
-  {
-   "id": "a1409",
-   "title": "同一套多 Agent 研究循环，在 Google ADK、Strands、微软 Agent Framework 上各写一遍的对比实录",
-   "summary": "作者用「研究员搜索→评审最多三轮→内容生成」这一条流水线，在三大云厂商原生 Agent 框架上分别实现并逐步对比差异。",
-   "content": "比「哪个框架更强」更有用的是：同一份需求在三个框架里的写法差异。这条流水线包含搜索工具调用、带轮次上限的评审循环、条件分支和状态传递，正好覆盖你在课设里写 Agent 时最容易卡住的四件事。建议做法：先只读它的目录结构，挑一个框架（有 Java 背景可先看微软的，偏 Python 就看 ADK）把「最多三轮评审」的循环自己复现一遍，重点体会框架怎么表达「循环+终止条件」和「工具返回值如何进入下一轮上下文」。别三个都写，写一个再对照读另外两个，效率最高。",
-   "source": "DEV Community",
-   "date": "2026-12-05",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Google ADK",
-    "Strands"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**用一条真实流水线横向对比 Agent 框架，比看十篇「框架介绍」更快建立选型判断力。**",
-   "courses": "《人工智能导论》《软件工程课程设计》——把多 Agent 流水线作为课设架构参考，练习状态管理与循环控制。",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "流水线：搜索→评审（≤3 轮）→内容生成",
-    "重点看循环终止条件与工具返回值如何进上下文",
-    "选一个框架复现，再对照读另两个",
-    "适合作为课设里 Agent 模块的参考架构"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared",
-   "link": "https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479",
-   "cover": "img/a1409.webp"
-  },
-  {
-   "id": "a1410",
-   "title": "亚马逊云要把云「围绕 Agent 重做」：20 年后 S3/EC2 那套抽象正在被重新定义",
-   "summary": "极客公园回顾 AWS 二十年，指出这一轮云厂商的改造方向是让存储、计算、权限等基础设施原生面向 Agent 调用而非人类开发者。",
-   "content": "不用追它的产品发布，抓一个判断就够：云 API 的「调用者」正在从人变成 Agent，这会改变接口设计的基本假设——幂等、可审计、细粒度权限、按任务而非按实例计费。对软件工程和工业软件方向的同学，这直接影响你未来写后端时的设计习惯：给 Agent 用的接口必须能重放、能限流、能追溯每一次调用的来源。建议在课设的 API 设计文档里加一节「如果调用方是自动化 Agent，我的接口要改什么」，写出三条具体改动，比空谈架构有用得多。",
-   "source": "极客公园",
-   "date": "2026-12-05",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [],
-   "value": "**提前用「Agent 是调用方」的视角设计接口，是后端和工业软件岗位的差异化加分项。**",
-   "courses": "《软件体系结构》《云计算》——作为 API 设计原则的补充案例，讨论调用方变化如何影响接口契约。",
-   "tags": [
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "云 API 的调用者从人变成 Agent",
-    "新假设：幂等、可审计、细粒度权限、按任务计费",
-    "课设 API 文档加一节「Agent 调用方适配」",
-    "工业软件上云同样面临这套改造"
-   ],
-   "buzz": [],
-   "link": "http://www.geekpark.net/news/374937",
-   "cover": "img/a1410.webp"
-  },
-  {
-   "id": "a1411",
-   "title": "加州立法：大公司不得把聊天机器人伪装成真人，用户有权要求转人工",
-   "summary": "《The Right to Human Customer Service Act》2027-01-01 生效，适用年营收 5 亿美元以上企业，要求 AI 客服显著告知身份并在 15 分钟内响应转人工请求。",
-   "content": "这条是「AI 产品合规」的现成教材，对信安和软件开发都直接可用：它把两件事写成了法律义务——AI 身份必须显著披露，转人工请求必须有 SLA。你在做课程项目里的智能客服、问答机器人时，可以照着加两个设计点：对话入口固定展示「本服务由 AI 提供」标识，以及一个可被审计的转人工按钮（记录请求时间、响应时间）。再往深一层想：如何证明「响应了」？这就需要日志与审计链路，正好接上信息安全里的不可否认性。加州法规常成为事实上的全球标准，值得提前熟悉。",
-   "source": "Solidot",
-   "date": "2026-12-05",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**AI 产品合规正在从「最佳实践」变成「法律义务」，会写可审计的 AI 交互是求职硬通货。**",
-   "courses": "《信息安全法律法规》《人机交互》——作为 AI 合规与用户知情权的案例，课设中落地 AI 标识与转人工审计日志。",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "2027-01-01 生效，适用年营收 ≥5 亿美元企业",
-    "AI 客服必须显著告知非真人",
-    "转人工请求 15 分钟内响应或次工作日安排",
-    "课程项目可照抄：AI 标识 + 可审计转人工按钮"
-   ],
-   "buzz": [],
-   "link": "https://www.solidot.org/story?sid=86086"
   }
  ],
  "jobs": [
