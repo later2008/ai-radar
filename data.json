@@ -1,6 +1,207 @@
 {
- "updatedAt": "2026-12-14 01:38",
+ "updatedAt": "2026-12-14 04:21",
  "news": [
+  {
+   "id": "a1546",
+   "title": "手写最小 Agent：用 Node.js 从零实现 ReAct 循环，不靠 LangChain",
+   "summary": "抛开框架，用 Node.js 手写一个 ReAct 模式的最小 Agent，讲清 Thought-Action-Observation 循环到底怎么转。",
+   "content": "很多人一上来就用 LangChain 几行跑通 Agent，却说不清内部发生了什么。这篇用 Node.js 从零实现：定义工具（查天气、算数）、拼 prompt 让模型输出「思考→动作→参数」的结构化文本、解析后调用工具、把结果回填进上下文再循环，直到模型给出最终答案。核心就一个 while 循环加正则解析，几十行代码。建议你跟着敲一遍，再对比 LangChain 的 AgentExecutor 源码，会突然看懂框架在替你做什么。做完可以扩展成「查课表+算绩点」的小助手，直接当课设。",
+   "source": "掘金",
+   "date": "2026-12-14",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "Node.js"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**亲手写一遍 Agent 循环，比调框架更能让你在面试里讲清楚原理**",
+   "courses": "《Web 开发》《人工智能导论》：作为课程项目原型或大模型应用实验",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 88,
+   "brief": [
+    "ReAct = 思考→调工具→看结果→再思考的循环",
+    "用正则解析模型输出的结构化动作，无需 function calling",
+    "几十行 Node.js 即可跑通，便于理解框架本质",
+    "可扩展成个人小助手作为课设项目"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7718643211417370624"
+  },
+  {
+   "id": "a1547",
+   "title": "Vue3 computed 缓存到底何时失效？三层依赖链实测拆解",
+   "summary": "用三层依赖链计数器实测 computed 的缓存失效与下游触发次数，再进 refreshComputed 看关键那行代码。",
+   "content": "「computed 有缓存」人人会背，但缓存何时失效、失效后通知下游几次，面试常被追问。这篇搭了三层依赖链（computed A → computed B → 渲染副作用），用计数器把每次求值次数打印出来，再钻进 Vue3 源码的 refreshComputed，看 dirty 标志和 dep 触发那行决定性逻辑。读完你能准确回答：为什么链式 computed 不会重复计算、什么操作会让缓存失效。建议边读边在本地 Vue3 项目打断点验证，前端面试的响应式原理题基本稳了。",
+   "source": "掘金",
+   "date": "2026-12-14",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "Vue3"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**把 Vue3 响应式原理从「背结论」变成「讲得清」，前端面试直接加分**",
+   "courses": "《Web 前端开发》：响应式原理章节的配套深入阅读",
+   "tags": [
+    "前端开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 80,
+   "brief": [
+    "三层依赖链实测，直观看到缓存命中与失效",
+    "深入 refreshComputed 的 dirty 标志机制",
+    "解决「链式 computed 会不会重复算」的常见疑问",
+    "配合断点调试效果最好"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7718754917670961202"
+  },
+  {
+   "id": "a1548",
+   "title": "gzip 从 6 调到 9：多花 3 倍时间只省 5.8%，实测九个压缩级别",
+   "summary": "12MB JSON 本机跑遍 gzip 九个级别，附 bz2、lzma 对照数据，给出压缩级别选择的经验值。",
+   "content": "12MB 的 JSON 在本机跑遍 gzip 1-9 级：级别 9 比级别 6 只小 5.8%，压缩时间却多 3.1 倍；级别 8 和 9 之间只差 69 字节。文章还给了 bz2、lzma 的对照数字。结论很实用：线上服务默认用 6，追求极致再上 8，9 基本没意义；lzma 压缩率高但解压慢，适合冷备不适合实时接口。这类「用数据说话」的调优思路，比记住某个参数更值钱。建议你在自己的项目里用同样方法测一遍静态资源压缩，把数据写进简历或课设报告。",
+   "source": "掘金",
+   "date": "2026-12-14",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**掌握「用数据选参数」的工程习惯，性能调优不再靠拍脑袋**",
+   "courses": "《计算机网络》：HTTP 传输优化与内容压缩章节的实践案例",
+   "tags": [
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "gzip 9 级比 6 级仅小 5.8%，耗时多 3.1 倍",
+    "8 与 9 级差距仅 69 字节，9 级基本无意义",
+    "附 bz2/lzma 对照，冷备与实时场景选择不同",
+    "学会用实测数据支撑参数决策"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7718713422657339446"
+  },
+  {
+   "id": "a1549",
+   "title": "多开 Git Worktree 跑多个 AI 编码代理：撞行、孤儿目录、端口冲突怎么防",
+   "summary": "用 WorktreeRadar 零依赖方案，在多个 worktree 并行跑 Claude Code/Codex 时提前拦截合并冲突与配置漂移。",
+   "content": "同时开几个 Git worktree 跑 Claude Code、Codex 并行改代码，很容易踩坑：两个分支改同一行导致合并撞车、删分支留下孤儿目录、各 worktree 的 AI 规则文件不一致、本地服务端口打架。这篇介绍 WorktreeRadar 的零依赖做法：预合并预测（不写盘先算冲突）、AI 配置比对、端口雷达。即使你不用这个工具，思路也值得学——并行开发前先做冲突预检、给每个 worktree 分配独立端口段。适合做多人协作课设或想提效的同学，Git 分支管理能力是工业软件岗的硬要求。",
+   "source": "掘金",
+   "date": "2026-12-14",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "Git"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**学会并行开发下的 Git 冲突预防，团队协作课设少踩坑**",
+   "courses": "《软件工程》：版本控制与多人协作实践环节",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "并行 worktree 的四大坑：撞行、孤儿目录、规则漂移、端口冲突",
+    "零写入预合并预测，提前发现冲突",
+    "AI 配置文件跨 worktree 比对",
+    "思路可迁移到任何并行开发场景"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7718684472342544425"
+  },
+  {
+   "id": "a1550",
+   "title": "JetBrains 复盘：IDE 退居二线，自家 Coding Agent 打不过 Claude Code",
+   "summary": "JetBrains 承认编码代理战场失利，IDE 正从主入口退为底层能力，这对未来开发者的工具选择有直接参考。",
+   "content": "JetBrains 复盘自家 Coding Agent 难敌 Claude Code，并判断 IDE 将退居二线、编码代理成为新入口。对在校生的实际含义：第一，IDEA/PyCharm 的调试、重构、索引能力仍是学习期打基础的最佳工具，别急着全交给 AI；第二，要开始练「用代理改代码」的工作流——写清需求、给足上下文、审查 diff，这正在成为岗位默认技能；第三，工具会换，读代码和判断对错的能力不会贬值。建议你现在就用 AI 代理做一个完整小功能，体会它的边界在哪。",
+   "source": "InfoQ中文",
+   "date": "2026-12-14",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "求职准备",
+   "value": "**看清工具格局变化，把学习重心放在代理协作与代码判断力上**",
+   "courses": "《软件工程》：开发工具链与工程效率专题讨论",
+   "tags": [
+    "AI工具",
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "JetBrains 承认编码代理竞争失利，IDE 定位下移",
+    "学习期仍应靠 IDE 打好调试与重构基本功",
+    "「指挥代理+审查 diff」正成为岗位默认技能",
+    "工具会变，读代码与判断力不贬值"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh?utm_source=rss&utm_medium=article",
+   "cover": "img/a1550.webp"
+  },
+  {
+   "id": "a1551",
+   "title": "浏览器里跑起 MIT CADR Lisp 机器：老式硬件模拟器开源可玩",
+   "summary": "有人在浏览器里用 JS 模拟了 MIT CADR Lisp 机器，可直接在线体验 1970 年代的 Lisp 操作系统。",
+   "content": "webcadr 项目用浏览器模拟 MIT CADR——70 年代那台著名的 Lisp 机器，打开网页就能进它的 Lisp 操作系统敲代码。对软件工程和工业软件方向的同学，价值不在「怀旧」，而在看一个完整系统的抽象层次：指令模拟、内存模型、设备 I/O 如何用 JS 一层层搭出来。想练手的可以读它的模拟器循环代码，理解 CPU 取指-译码-执行在代码里长什么样；对嵌入式、仿真类工业软件是很好的入门参照。花半小时在线玩一下，比看十页计算机组成原理更直观。",
+   "source": "Hacker News",
+   "date": "2026-12-14",
+   "cat": "tool",
+   "tracks": [
+    "工业软件",
+    "通用开发"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 2,
+   "scene": "练手",
+   "value": "**在线玩转老式机器模拟器，把组成原理的抽象概念变成看得见的代码**",
+   "courses": "《计算机组成原理》：指令执行流程的直观演示",
+   "tags": [
+    "工业软件",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "浏览器内模拟 1970 年代 Lisp 机器，开箱即玩",
+    "可读指令模拟循环，理解取指-译码-执行",
+    "对仿真类工业软件是入门参照",
+    "配合计算机组成原理课程食用更佳"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "MIT CADR Lisp Machine Emulator in the Browser",
+   "link": "https://stass.github.io/webcadr/"
+  },
   {
    "id": "a1540",
    "title": "Spring Cloud Function 新漏洞：用 ZoomEye 摸清自家 Spring Boot 暴露面",
@@ -26,7 +227,7 @@
     "Java全栈",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "用指纹识别定位公网 Spring Boot 资产",
@@ -3907,217 +4108,6 @@
    "origTitle": "Steer Your Coding Agents, Don't Babysit Them",
    "link": "https://dev.to/helderberto/steer-your-coding-agents-dont-babysit-them-3l0m",
    "cover": "img/a1428.webp"
-  },
-  {
-   "id": "a1429",
-   "title": "前核心研究员万字揭秘：OpenAI/Anthropic 底层架构接近 Kimi，后训练靠 30 人熬夜打补丁",
-   "summary": "一位前核心研究员披露大模型后训练的真实工程状态：架构趋同，差距主要靠小团队手工调优堆出来。",
-   "content": "这篇揭秘最值得软件工程和信息安全学生看的是「工程现实」而非八卦：头部模型的底层架构已经趋同，真正拉开差距的是后训练阶段的小团队工程能力——数据管线、评测集、回归测试、版本回滚，全靠几十人高强度打补丁。这和我们做工业软件、做后端系统是一回事：架构选型不是壁垒，工程规范、可复现的测试与迭代流程才是。建议在《软件工程》《机器学习导论》课程项目里，刻意练习「评测集 + 回归测试」这套方法，而不是只调模型参数。",
-   "source": "InfoQ中文",
-   "date": "2026-12-04",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [],
-   "value": "**看清「工程规范与评测体系」才是 AI 与软件项目的真正壁垒**",
-   "courses": "《软件工程》测试与迭代流程、《机器学习导论》模型评测",
-   "tags": [
-    "行业动态",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "头部大模型底层架构趋同，差距在后训练工程能力",
-    "后训练依赖数据管线、评测集、回归测试与版本管理",
-    "对工业软件/后端开发的启示：工程规范 > 架构选型",
-    "课程项目里应刻意练习评测集与回归测试"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/lohZSy8mWjkDdF4NXeUr?utm_source=rss&utm_medium=article",
-   "cover": "img/a1429.webp"
-  },
-  {
-   "id": "a1430",
-   "title": "电商广告模型的生成式演进与后训练实践（AICon 北京演讲）",
-   "summary": "一场面向工程落地的分享：生成式广告模型如何做后训练与线上部署。",
-   "content": "广告推荐是工业界最成熟的「模型 + 工程」场景之一，这场分享讲的是生成式模型在电商广告里的演进路径和后训练实践。对软件工程（工业软件实验班）的同学，价值在于看一个真实业务系统如何把模型嵌进在线服务：特征管线、离线训练、在线推理、A/B 实验、效果回滚，这套链路和工业软件里的数据采集—分析—控制闭环结构高度相似。建议在《数据库系统》《软件体系结构》课程设计里，参考它的分层思路画一遍自己的系统架构图，面试聊推荐/后端时也有话可说。",
-   "source": "InfoQ中文",
-   "date": "2026-12-05",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "推荐系统"
-   ],
-   "value": "**借广告推荐看清「模型如何嵌进在线业务系统」的完整链路**",
-   "courses": "《软件体系结构》分层设计、《数据库系统》数据管线",
-   "tags": [
-    "行业动态",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "生成式广告模型的后训练与线上部署实践",
-    "链路：特征管线→离线训练→在线推理→A/B 实验→回滚",
-    "与工业软件的数据闭环结构可类比",
-    "适合用来练习系统架构图与面试表达"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/KbBK5m4pi2umEDcbMzOm?utm_source=rss&utm_medium=article",
-   "cover": "img/a1430.webp"
-  },
-  {
-   "id": "a1431",
-   "title": "用了 AI 之后，我变得不幸福了：年轻人的 AI 困境",
-   "summary": "一篇讨论 AI 工具依赖如何影响工作节奏与心理状态的观察文章。",
-   "content": "这篇文章讲的不是技术，而是使用方式：AI 让产出变快，但也让人陷入「不断检查、不断重来」的循环，反而更累。对天天用 Copilot、Cursor 写课设的同学有现实意义——如果你发现自己 80% 时间在改 AI 生成的代码而不是想设计，说明用法错了。建议做两件事：一是给 AI 任务设定明确边界（只让它写测试、写样板、写文档），二是保留手写核心逻辑的习惯，面试手撕代码时不会露馅。信息安全方向同理：让 AI 生成扫描脚本可以，但漏洞判断必须自己过一遍。",
-   "source": "爱范儿",
-   "date": "2026-12-05",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "AI Coding Agent"
-   ],
-   "diff": 1,
-   "scene": "课设/求职准备",
-   "value": "**给 AI 划边界，别让工具反过来消耗你的时间**",
-   "courses": "《程序设计基础》核心逻辑手写训练、课程设计时间管理",
-   "tags": [
-    "AI工具",
-    "求职就业",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "AI 提速不等于省心，容易陷入反复检查的循环",
-    "给 AI 划定任务边界：测试、样板、文档优先",
-    "核心业务逻辑坚持手写，保住面试手撕能力",
-    "安全方向：AI 可写脚本，漏洞判定必须人工复核"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1698631?utm_source=rss&utm_medium=rss&utm_campaign",
-   "cover": "img/a1431.webp"
-  },
-  {
-   "id": "a1432",
-   "title": "鸿蒙生态共建：底座与应用如何互相托举",
-   "summary": "鸿蒙生态强调「好底座托举好应用」，共建者规模成为生态竞争关键。",
-   "content": "这条对前端方向的同学有实际参考价值：鸿蒙生态正在用「底座 + 伙伴应用」的方式扩张，意味着 ArkTS/ArkUI 相关岗位需求会跟着生态走。如果你在做课程设计或想加简历亮点，可以考虑用 ArkUI 写一个跨端小应用（如校园课表、实验室设备预约），既练声明式 UI，又能写进简历。注意别只停留在「跑通 Demo」：把状态管理、网络请求、本地存储三件套做完整，才经得起面试追问。对工业软件方向，可关注鸿蒙在设备侧的应用，但当前资料仍偏少。",
-   "source": "爱范儿",
-   "date": "2026-12-05",
-   "cat": "industry",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "HarmonyOS",
-    "ArkTS"
-   ],
-   "value": "**鸿蒙生态扩张带来前端新赛道，课设可顺手做简历项目**",
-   "courses": "《移动应用开发》声明式 UI 与跨端实践",
-   "tags": [
-    "前端开发",
-    "行业动态",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "鸿蒙以「底座 + 伙伴应用」扩张，ArkTS/ArkUI 岗位需求随之增长",
-    "课设可做校园类跨端小应用作为简历亮点",
-    "至少做完整状态管理、网络请求、本地存储三件套",
-    "工业设备侧鸿蒙资料仍偏少，谨慎投入"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1698898?utm_source=rss&utm_medium=rss&utm_campaign",
-   "cover": "img/a1432.webp"
-  },
-  {
-   "id": "a1425",
-   "title": "用 LangChain+LangGraph+Gemini+PostgreSQL 搭一个能调工具的 AI Agent（附完整系列）",
-   "summary": "DEV 系列第 5 篇，从零演示如何用 LangGraph 编排工具调用、用 PostgreSQL 做持久化会话，是少见的端到端可跑通教程。",
-   "content": "很多同学做课设时想加个「AI 助手」，结果卡在「模型怎么调用外部函数」这一步。这篇教程把链路拆清楚了：LangChain 负责工具定义与提示词，LangGraph 用状态图管理多轮对话与分支，Gemini 提供模型能力，PostgreSQL 存会话与工具调用记录。你可以照着把「查数据库→生成回答→写回日志」串成一条可观测的流程。建议先跑通单工具版本，再扩展成多工具路由，最后把每次工具调用的入参出参落库——这一步在答辩时非常加分，因为它证明你的系统是可调试、可追溯的，而不是一个黑盒。",
-   "source": "DEV Community",
-   "date": "2026-12-06",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "Java"
-   ],
-   "stack": [
-    "LangChain",
-    "PostgreSQL"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「AI 助手」从 demo 做成可调试系统的完整链路，课设直接能用。**",
-   "courses": "对应《数据库原理》《软件工程》课程设计，可把工具调用日志表设计成数据库大作业的一部分。",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "LangGraph 用状态图管理多轮对话与工具分支，比裸写 prompt 更可控",
-    "PostgreSQL 存会话与工具调用日志，便于调试和答辩演示",
-    "建议路径：单工具→多工具路由→调用记录落库"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Building Tool-Calling AI Agents with LangChain, LangGraph, Gemini and PostgreSQL | AI Engineering Series #5",
-   "link": "https://dev.to/jayakrishna_chadalawada/building-tool-calling-ai-agents-with-langchain-langgraph-gemini-and-postgresql-ai-engineering-159a",
-   "cover": "img/a1425.webp"
-  },
-  {
-   "id": "a1426",
-   "title": "Node.js 做 B2B SaaS：用「按次成本账本 + 错误追踪 API」管住 Agent 的账单",
-   "summary": "面向 Node.js 后端的 MVP 架构建议：先做按次调用的成本账本和轻量错误追踪，再考虑上 Sentry 这类重型方案。",
-   "content": "如果你在做一个调用大模型的 B2B 小产品，最容易被忽略的是「钱花在哪」。这篇文章给的思路很务实：每次模型调用、每次工具执行都记一条成本流水（模型名、token 数、耗时、归属用户/租户），配一个简单的错误追踪 API 把异常和成本关联起来。这样当客户问「为什么这个月账单涨了」，你能按租户、按功能拆出来。作者还给了何时该从自建切到 Sentry 的判断边界。对做毕设或接私活的同学来说，这套「先记账、再优化」的思路比堆功能更能体现工程素养，也直接对应后端接口设计与日志规范。",
-   "source": "DEV Community",
-   "date": "2026-12-06",
-   "cat": "stack",
-   "tracks": [
-    "通用开发",
-    "Java"
-   ],
-   "stack": [
-    "Node.js"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**学会给 AI 调用「记账」，是后端岗面试里很能打的工程细节。**",
-   "courses": "对应《Web 后端开发》《软件项目管理》，可把成本账本表设计进课程设计的数据库模型。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "每次模型/工具调用记一条成本流水，按租户归因",
-    "错误追踪与成本账本关联，异常时能定位到具体调用",
-    "给出自建 vs 引入 Sentry 的切换判断标准"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Node.js Error Tracking API — 3 SaaS MVP Boundaries for Agent Cost Attribution",
-   "link": "https://dev.to/sullivanreed1247/nodejs-error-tracking-api-3-saas-mvp-boundaries-for-agent-cost-attribution-10k7",
-   "cover": "img/a1426.webp"
   }
  ],
  "jobs": [
