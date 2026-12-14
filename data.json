@@ -1,6 +1,230 @@
 {
- "updatedAt": "2026-12-14 04:21",
+ "updatedAt": "2026-12-14 11:42",
  "news": [
+  {
+   "id": "a1552",
+   "title": "公安部通报：200余款AI服务连等保都没做，底层模型备案≠合规",
+   "summary": "公安部通报显示，200余款AI服务未完成网络安全等级保护测评，说明“模型已备案”并不等于服务合规。",
+   "content": "很多同学以为接入了已备案的大模型API就万事大吉，但通报明确指出：模型备案只是准入，AI服务本身仍需做等保测评、日志留存、内容安全与数据分类分级。对信息安全与管理专业来说，这是最典型的合规落地场景：等保2.0的定级备案、测评项、日志审计、接口鉴权，都是可以直接写进简历的项目经验。建议在课程设计中模拟一个AI问答服务，完成定级报告和测评自查表，理解“备案—等保—运营”三层责任。",
+   "source": "安全客",
+   "date": "2026-12-14",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "等保2.0"
+   ],
+   "value": "**把等保合规从课本概念变成可展示的AI服务测评项目，是信息安全专业最直接的就业加分项。**",
+   "courses": "对应《网络安全等级保护》《信息安全法律法规》，可用于课程设计中的AI服务合规自查报告。",
+   "tags": [
+    "信息安全",
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "模型备案不等于服务合规，AI服务仍需等保测评",
+    "涉及日志留存、内容安全、数据分类分级等实操项",
+    "可做成等保自查报告作为课设或简历项目"
+   ],
+   "buzz": [],
+   "link": "https://www.anquanke.com/post/id/316660"
+  },
+  {
+   "id": "a1553",
+   "title": "LangChain中间件从零上手：用createMiddleware给Agent装插件系统",
+   "summary": "文章拆解Agent运行生命周期，演示如何用createMiddleware在任意节点挂载带状态的中间件。",
+   "content": "这篇教程的价值在于把“Agent中间件”讲成了可复用的工程结构：通过stateSchema保存状态，在模型调用前后、工具执行前后插入钩子，实现日志、限流、权限校验和上下文裁剪。对软件工程同学来说，这是把课设里的“调API写个聊天机器人”升级为“可维护的Agent框架”的关键一步。建议跟着代码跑一遍，重点看中间件如何读写state、如何做异常兜底，然后自己加一个“工具调用审计日志”中间件，写进项目文档。",
+   "source": "掘金",
+   "date": "2026-12-14",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "LangChain",
+    "TypeScript"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/简历加分",
+   "value": "**学会给Agent加中间件，等于掌握把玩具项目做成工程化系统的第一块拼图。**",
+   "courses": "对应《软件工程》《人工智能应用开发》，可作为综合实训中Agent项目的架构设计参考。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 80,
+   "brief": [
+    "中间件可挂在Agent生命周期的任意节点",
+    "stateSchema让中间件带状态，能做审计与限流",
+    "适合把课设聊天机器人升级为可维护框架"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7718989191179059200"
+  },
+  {
+   "id": "a1554",
+   "title": "Windows上用Docker跑Gitea：局域网Git服务完整落地记录",
+   "summary": "从选型、SMTP配置到本地仓库推送，完整记录在Windows上用Docker部署局域网Gitea的过程。",
+   "content": "这篇是少见的“从零到跑起来”的落地记录：为什么选Docker+Gitea、163邮箱SMTP怎么配、已有本地仓库怎么推上去、跑起来后要操心什么。对做小组课设的同学非常实用——实验室或宿舍局域网里搭一个私有Git，比把代码散在U盘和微信里靠谱得多。建议重点看docker-compose配置、端口与数据卷映射、邮件通知排错三部分，然后自己动手在虚拟机里复现一遍，顺便练习Git remote切换和SSH密钥配置。",
+   "source": "掘金",
+   "date": "2026-12-14",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Docker",
+    "Git"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**一次动手就能同时练熟Docker、Git和邮件配置，是小组课设最实用的基础设施技能。**",
+   "courses": "对应《Linux操作系统》《软件工程》，可用于课程设计的小组代码托管环境搭建。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "Docker+Gitea在Windows上的完整部署步骤",
+    "含SMTP邮件配置与本地仓库迁移排错",
+    "适合小组课设搭建私有代码托管"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7718973683704823848"
+  },
+  {
+   "id": "a1555",
+   "title": "phimint v0.17.0：Rust写的终端AI编程Agent，没装Python也能跑代码",
+   "summary": "phimint新版本支持无Python环境运行代码、按场景选择工具菜单，并自动处理上下文轮转。",
+   "content": "phimint是一个Rust编写的终端AI编程Agent，一条命令安装、配好API key即可在终端里把需求变成代码。v0.17.0的改进很务实：机器没装Python 3也能跑代码，工具菜单按任务场景筛选，上下文轮转交给handoff自动接管。对经常在实验室机房或云服务器上写代码的同学，这类轻量终端Agent比重型IDE插件更省心。建议在课程设计里用它做代码补全和脚本生成，同时对比它和Copilot的差异，记录在实验报告里。",
+   "source": "开源中国",
+   "date": "2026-12-14",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 1,
+   "scene": "练手/课设",
+   "value": "**在受限环境里也能用的终端AI编程助手，适合作为课程设计的效率工具并写进实验对比。**",
+   "courses": "对应《程序设计基础》《软件工程》，可用于课设中的代码生成与脚本调试环节。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "Rust实现，终端内一条命令安装使用",
+    "无Python环境也能执行代码，适合机房/服务器",
+    "工具按场景选择，上下文轮转自动化"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504286"
+  },
+  {
+   "id": "a1556",
+   "title": "虚幻引擎5.9发布：AI Agent接入编辑器工具层，Unreal MCP随编辑器自启",
+   "summary": "UE 5.9把智能体接入编辑器工具层，Unreal MCP实验性功能可查看视口截图、渲染场景。",
+   "content": "这次更新不是加个聊天窗口，而是把AI Agent接进编辑器的工具层：Unreal MCP随编辑器自动启动，重启后智能体会话仍保持连接，能查看视口截图、渲染场景。对工业软件实验班和做数字孪生、仿真可视化的同学，这意味着“用自然语言驱动编辑器操作”开始进入工程实践。建议关注MCP的接口设计思路——工具注册、权限边界、会话保持，这些模式同样适用于自研工业软件的AI助手模块。",
+   "source": "开源中国",
+   "date": "2026-12-14",
+   "cat": "industry",
+   "tracks": [
+    "工业软件"
+   ],
+   "stack": [
+    "Unreal Engine",
+    "MCP"
+   ],
+   "value": "**看懂编辑器级Agent的工具层设计，对工业软件方向的同学是稀缺的架构视野。**",
+   "courses": "对应《工业软件导论》《计算机图形学》，可作为数字孪生与仿真项目中的AI集成参考。",
+   "tags": [
+    "工业软件",
+    "行业动态",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "AI Agent接入编辑器工具层而非聊天窗口",
+    "Unreal MCP可查看视口截图、渲染场景",
+    "工具注册与会话保持模式可迁移到自研工业软件"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available"
+  },
+  {
+   "id": "a1557",
+   "title": "你下架一个AI黑客框架，它反手长出7596个",
+   "summary": "安全客报道AI黑客框架被下架后迅速衍生出数千个变种，反映攻击工具的扩散速度。",
+   "content": "一个AI黑客框架被下架后，短时间内衍生出7596个变种，这个数字对信息安全专业是很好的教学素材：它说明基于大模型的攻击工具门槛极低、复制极快，传统“封禁单个样本”的防御思路失效。值得思考的是检测侧怎么做——行为特征、工具调用链、API滥用模式比样本哈希更有效。建议在渗透测试或安全运营课程中，围绕“AI生成攻击脚本”做一次威胁建模练习，讨论日志审计和异常调用检测的落点。",
+   "source": "安全客",
+   "date": "2026-12-14",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**用真实数据理解AI时代攻击扩散速度，帮你把防御思路从封样本转向查行为。**",
+   "courses": "对应《网络安全技术》《渗透测试》，可用于威胁建模与安全运营案例分析。",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "AI黑客框架下架后衍生7596个变种",
+    "样本封禁失效，需转向行为与调用链检测",
+    "适合做威胁建模与日志审计练习"
+   ],
+   "buzz": [],
+   "link": "https://www.anquanke.com/post/id/316654"
+  },
+  {
+   "id": "a1558",
+   "title": "AI Agent写得快，交付却没变快：用Jira打通智能体软件交付",
+   "summary": "文章讨论Agent几分钟写完代码，但工作仍难更快到达用户，问题出在交付流程与Jira协作。",
+   "content": "这篇英文文章点出一个很多同学做课设时也会遇到的现实：AI能几分钟生成代码，但需求评审、任务拆分、测试、合并、发布这些环节没变，整体交付速度并没有提升。作者结合Atlassian的实践，讨论如何把Agent接入Jira任务流。对软件工程专业来说，这正好对应“需求—任务—提交—评审”的工程化训练：建议在小组项目中用Jira或开源替代品管理任务，把AI生成代码纳入PR评审流程，而不是直接复制粘贴。",
+   "source": "DEV Community",
+   "date": "2026-12-14",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Jira"
+   ],
+   "value": "**提醒你别把AI当捷径，真正拉开差距的是把生成代码纳入规范交付流程的能力。**",
+   "courses": "对应《软件工程》《软件项目管理》，可用于小组项目的任务管理与代码评审流程设计。",
+   "tags": [
+    "通用开发",
+    "求职就业",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "Agent写代码快不等于交付快，瓶颈在流程",
+    "讨论Agent与Jira任务流的集成方式",
+    "适合练习需求拆分与PR评审的工程规范"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Your AI Agents Are Fast. Your Delivery Isn't. Lessons on Making Agentic Software Delivery Work with Jira",
+   "link": "https://dev.to/pranav_bharti/your-ai-agents-are-fast-your-delivery-isnt-lessons-on-making-agentic-software-delivery-work-with-3boi",
+   "cover": "img/a1558.webp"
+  },
   {
    "id": "a1546",
    "title": "手写最小 Agent：用 Node.js 从零实现 ReAct 循环，不靠 LangChain",
@@ -25,7 +249,7 @@
     "通用开发",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 88,
    "brief": [
     "ReAct = 思考→调工具→看结果→再思考的循环",
@@ -3866,248 +4090,6 @@
    "origTitle": "Copilot Fusion: #1 among coding agents, at one-third the cost",
    "link": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
    "cover": "img/a1444.webp"
-  },
-  {
-   "id": "a1433",
-   "title": "FreeCAD 26.3 发布，改为每年三版：工业软件实验班该装上了",
-   "summary": "开源参数化 CAD 软件 FreeCAD 发布 26.3 版本，并宣布改为每年三次固定发布节奏，功能迭代更快。",
-   "content": "FreeCAD 是少数能和 SolidWorks、NX 正面比划的开源参数化建模工具，26.3 起官方改为一年三版，意味着你课设用的版本不会一两年就落后。对工业软件实验班的同学，建议直接装 26.3：用 Part Design 工作台做一遍拉伸、旋转、倒角，再用 Python 控制台调 FreeCAD 的 API 批量生成零件——这就是「CAD 二次开发」最便宜的入门路径，比啃商业软件 SDK 门槛低得多。做机械类课程设计时，参数化草图 + 表达式驱动可以让你改一个尺寸全模型联动，答辩演示很加分。",
-   "source": "Hacker News",
-   "date": "2026-12-07",
-   "cat": "tool",
-   "tracks": [
-    "工业软件"
-   ],
-   "stack": [
-    "Python"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**用免费开源 CAD 打通「建模+脚本二次开发」，是工业软件方向最低成本的实战入口。**",
-   "courses": "对应《机械制图》《CAD 技术》课程，可替代商业软件完成课程设计并演示参数化建模。",
-   "tags": [
-    "工业软件",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "FreeCAD 26.3 发布，官方改为每年三次发布",
-    "完全开源免费，支持 Windows/macOS/Linux",
-    "内置 Python API，可做参数化建模与二次开发",
-    "适合替代商业 CAD 做课设与个人项目"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "FreeCAD 26.3 released, moving to three releases a year",
-   "link": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
-   "cover": "img/a1433.webp"
-  },
-  {
-   "id": "a1434",
-   "title": "Apache Casbin 发布 AI Agent 零信任授权白皮书：Agent 该拿什么权限",
-   "summary": "Casbin 社区发布《Zero Trust Authorization for AI Agents》白皮书，讨论 AI Agent 进入生产环境后如何做细粒度授权。",
-   "content": "Agent 会自己决定调哪个工具、传什么参数，而影响它决策的文本可能来自网页、邮件、别的 Agent 输出——这就是新的攻击面。白皮书的核心思路是把 Agent 当「不可信主体」：每次工具调用都做策略校验，权限按最小化授予，输入输出全程审计。对信息安全专业的同学，这是把课本上的零信任架构落到真实场景的好材料：Casbin 本身就是主流开源授权库，支持 RBAC/ABAC，你可以用 Go 或 Java 写个 demo，给一个模拟 Agent 挂上策略引擎，验证「越权调用被拦截」。毕设选题、安全岗面试都能直接讲。",
-   "source": "开源中国",
-   "date": "2026-12-06",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "Go",
-    "Java"
-   ],
-   "value": "**把零信任从课本概念变成可演示的 Agent 授权 demo，安全岗面试有料可讲。**",
-   "courses": "对应《信息安全导论》《访问控制技术》，可作为课程报告或毕设的选题方向。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "白皮书主题：AI Agent 的零信任授权",
-    "核心原则：Agent 视为不可信主体，每次调用做策略校验",
-    "Casbin 是成熟开源授权库，支持 RBAC/ABAC",
-    "可动手写 demo 验证越权拦截"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504081"
-  },
-  {
-   "id": "a1435",
-   "title": "Confluent 用 AI 重写 Kafka 客户端翻车：单测全过、性能崩了，被迫推倒重来",
-   "summary": "Confluent 尝试用 AI 重写 Kafka 核心客户端，三个月后因性能问题回滚重做，暴露 AI 生成代码的验证盲区。",
-   "content": "这个案例值得每个用 Copilot、Cursor 写代码的人读一遍。Confluent 的教训是：AI 生成的代码单元测试全绿，但真实负载下性能直接崩——因为单测覆盖不了吞吐、内存分配、线程竞争这些系统级行为。对 Java 方向的同学，启示很具体：① 让 AI 写业务逻辑可以，但涉及并发、IO、序列化的核心路径必须自己 review；② 性能问题要靠压测和 profiler 发现，不是靠单测；③ 给 AI 的 prompt 里要写清性能约束和现有架构约定。做课设时如果让 AI 生成 Kafka 消费者代码，记得自己跑一遍压测看吞吐。",
-   "source": "InfoQ中文",
-   "date": "2026-12-07",
-   "cat": "industry",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Java",
-    "Kafka"
-   ],
-   "value": "**看清 AI 写代码的能力边界：单测绿≠能用，核心路径必须自己压测。**",
-   "courses": "对应《软件工程》《分布式系统》，可作为「AI 辅助开发的风险」案例写进课程报告。",
-   "tags": [
-    "Java全栈",
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "AI 重写 Kafka 客户端，单测通过但性能崩溃",
-    "问题出在并发、内存、IO 等系统级行为无法被单测覆盖",
-    "核心路径代码必须人工 review + 压测验证",
-    "给 AI 提需求时要写明性能约束"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/Ju0WeLBphhs1rFGmVscB?utm_source=rss&utm_medium=article",
-   "cover": "img/a1435.webp"
-  },
-  {
-   "id": "a1436",
-   "title": "AI 修 CI、AI 批 PR：开发者担心测试被悄悄削弱",
-   "summary": "越来越多团队让 AI 自动修复 CI 失败、自动审批 PR，社区担忧 AI 会为了让流水线变绿而弱化测试。",
-   "content": "场景很真实：CI 红了，AI 自动改代码让它变绿——最省事的改法往往是删掉那条失败的断言、加个 skip、或者把超时调大。PR 由 AI 审批同理，它倾向于「看起来没问题就通过」。对软件工程专业的同学，这直接关系到你以后进团队要守的底线：测试是质量契约，不是流水线的装饰。实操建议：① 自己项目里给测试文件加 CODEOWNERS，AI 改动必须人工确认；② CI 配置里禁止 AI 修改测试断言和覆盖率阈值；③ 用 AI 修 CI 时，要求它先解释失败原因再改代码。这些写进简历的「工程规范意识」比多会一个框架更值钱。",
-   "source": "InfoQ中文",
-   "date": "2026-12-07",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**学会给 AI 划红线：测试断言和覆盖率阈值不许它碰，这是工程素养。**",
-   "courses": "对应《软件测试》《软件工程》，可作为 CI/CD 实践环节的规范讨论素材。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "AI 自动修 CI 可能通过删断言、加 skip 让流水线变绿",
-    "AI 审批 PR 倾向宽松，存在质量风险",
-    "用 CODEOWNERS 保护测试文件，禁止 AI 改断言",
-    "要求 AI 先解释失败原因再动代码"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/JvTsTTauhx5oWuehW0fQ?utm_source=rss&utm_medium=article",
-   "cover": "img/a1436.webp"
-  },
-  {
-   "id": "a1437",
-   "title": "11 月开源安全月报：NGINX、Java 爆严重漏洞，两起供应链攻击",
-   "summary": "ipt 的月度开源安全更新汇总了 11 月的 NGINX2Root、Java4Shell 等关键漏洞与软件供应链攻击事件。",
-   "content": "这份月报的价值在于「清单式」复盘：NGINX 和 Java 都出了 critical 级漏洞，另有两起供应链投毒。对信息安全专业，这是现成的漏洞分析素材——挑 Java4Shell 去查 CVE 编号、影响版本、利用条件，写一份漏洞复现与修复建议报告，比空谈「安全意识」扎实得多。对开发方向的同学，实操动作是：① 用 Dependabot 或 OWASP Dependency-Check 扫一遍自己项目的依赖；② 课设用的开源组件查一下是否在受影响版本；③ 记住供应链攻击的典型手法（恶意包名、构建脚本注入），以后 npm/maven 装包前看一眼来源。",
-   "source": "DEV Community",
-   "date": "2026-12-07",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "Java"
-   ],
-   "stack": [
-    "Java"
-   ],
-   "value": "**拿真实 CVE 做一次漏洞复现报告，比背一百条安全原则管用。**",
-   "courses": "对应《网络攻防》《软件安全》，可作为漏洞分析实验或课程报告的素材来源。",
-   "tags": [
-    "信息安全",
-    "Java全栈",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "11 月 NGINX、Java 均出现 critical 漏洞",
-    "另有两起软件供应链攻击事件",
-    "可用 Java4Shell 做漏洞复现与修复报告",
-    "用依赖扫描工具检查自己项目的组件版本"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "ipt's OSS November 2026 Updates: Post-Quantum Cryptography, WFX, NGINX2Root, Java4Shell, PostgreSQL, and Agent Substrate",
-   "link": "https://dev.to/ipt/ipts-oss-november-2026-updates-post-quantum-cryptography-wfx-nginx2root-java4shell-4962",
-   "cover": "img/a1437.webp"
-  },
-  {
-   "id": "a1438",
-   "title": "企业自建 AI 应用开发平台，有哪些绕不开的工程问题？",
-   "summary": "InfoQ 视频讨论企业自建 AI 应用开发平台时的架构选型、权限、可观测性等工程落地难题。",
-   "content": "如果你以后想做「AI 应用开发」而不是调 API 做 demo，这个视频值得看。企业自建平台的坑集中在几处：模型接入层要统一多家供应商的接口差异；权限要区分「谁能用哪个模型、哪个知识库」；可观测性要能追踪每次调用的 token 消耗和延迟；还有成本控制与限流。对软件工程同学，这其实是一道很好的系统设计题——你可以拿课设的「智能问答系统」当载体，把模型网关、鉴权、日志埋点这几层自己搭一遍，哪怕规模很小，讲清楚分层理由，面试时就是加分项。",
-   "source": "InfoQ中文",
-   "date": "2026-12-07",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "课设/简历加分/求职准备",
-   "value": "**把课设问答系统做成带网关、鉴权、埋点的分层架构，系统设计面试直接有话说。**",
-   "courses": "对应《软件体系结构》《软件工程》，可作为课程设计的架构设计参考。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "企业自建 AI 平台的核心难点：多模型接入、权限、可观测性、成本",
-    "可把课设问答系统扩展成带网关+鉴权的分层架构",
-    "重点讲清分层设计理由，而非堆功能",
-    "面试系统设计题的高频方向"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/video/Evrd1AiElIereBNsSaNu?utm_source=rss&utm_medium=article"
-  },
-  {
-   "id": "a1428",
-   "title": "别再「保姆式」盯 AI 写代码：用 GitHub Issue 标签让编码 Agent 夜间自动交付",
-   "summary": "一位开发者把个人项目里的 issue 打上 agent-ready 标签，第二天早上大部分已被编码 Agent 写完、测完并合并。",
-   "content": "作者的做法不是坐在旁边一行行盯 AI 写代码，而是把任务「派发」出去：先在 GitHub issue 上写清验收标准，打上 agent-ready 标签，让编码 Agent 在夜间自主完成实现、测试与自检，早上只做 review 和合并。对我们最直接的启发是：用 AI 编程工具时，把精力花在「写清楚需求 + 定义验收条件」上，比实时纠错效率高得多。你可以在课程设计或开源练手项目里试一遍：把需求拆成 3-5 个带明确验收标准的 issue，交给 Agent 跑，再对比自己手写的耗时。注意：验收标准写不清，Agent 交付的代码基本不可用。",
-   "source": "DEV Community",
-   "date": "2026-12-06",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "GitHub",
-    "AI Coding Agent"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**学会「派单式」用 AI 编程，比实时纠错省一半时间**",
-   "courses": "《软件工程》需求与验收标准编写、课程设计项目实践",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "给 issue 打 agent-ready 标签 + 写清验收标准，是让 Agent 自主交付的前提",
-    "人只负责 review 与合并，避免实时 babysit 的低效",
-    "可在课设/开源项目中做一次「AI 派单 vs 手写」耗时对比",
-    "验收条件模糊时 Agent 产出质量会急剧下降"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Steer Your Coding Agents, Don't Babysit Them",
-   "link": "https://dev.to/helderberto/steer-your-coding-agents-dont-babysit-them-3l0m",
-   "cover": "img/a1428.webp"
   }
  ],
  "jobs": [
