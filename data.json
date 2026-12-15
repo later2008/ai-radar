@@ -1,6 +1,302 @@
 {
- "updatedAt": "2026-12-15 07:25",
+ "updatedAt": "2026-12-15 17:45",
  "news": [
+  {
+   "id": "a1572",
+   "title": "Java jar 防反编译实战：加密、混淆、本地化转换怎么选",
+   "summary": "一篇系统梳理 Java 程序防反编译手段的实操文章，覆盖 Class 加密、转本地代码、符号/数据/控制流混淆与预防性混淆，并给出初始化接口、数据访问接口的案例分析。",
+   "content": "很多人以为 jar 包加个壳就安全了，其实反编译工具几分钟就能还原逻辑。这篇文章把常见手段讲清楚了：隔离 Java 程序、对 Class 文件加密、转成本地代码、以及符号/数据/控制流/预防性四类混淆，并配了初始化接口和数据访问接口的案例分析。对信息安全与管理专业的同学，这是「代码保护」这一课最直接的落地材料；软件工程同学做课程设计或外包交付时，也能用它判断哪些保护值得做、哪些只是心理安慰。建议自己拿一个课设 jar 包，用 jadx 或 CFR 反编译一遍，再逐项加保护对比效果。",
+   "source": "掘金",
+   "date": "2026-12-15",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "信息安全"
+   ],
+   "stack": [
+    "Java"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**把「代码保护」从概念变成可动手验证的工程手段，直接对应 Java 与代码安全课程。**",
+   "courses": "对应《Java 程序设计》《软件安全/代码审计》，可作为课程设计交付前的加固清单。",
+   "tags": [
+    "Java全栈",
+    "信息安全",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "梳理 Class 加密、本地代码转换、四类混淆等防反编译手段",
+    "附初始化接口与数据访问接口的案例分析",
+    "建议动手用 jadx/CFR 反编译自己的课设 jar 做对比"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7719360294459834383"
+  },
+  {
+   "id": "a1573",
+   "title": "ToolCall 不是授权：工具型 Agent 执行边界的工程化落地",
+   "summary": "AICon 北京分享，讲清「模型能调用工具」不等于「模型被授权执行」，以及如何用工程手段给工具型 Agent 划定执行边界。",
+   "content": "现在很多同学做 Agent 项目，接上 function calling 就以为万事大吉，但 ToolCall 只是模型发出的一个请求，真正的授权、鉴权、审计必须在工程层做。这场分享讨论的是工具型 Agent 的执行边界：哪些操作需要人工确认、权限如何最小化、调用链如何留痕与回滚。对信息安全与管理专业，这是「访问控制 + 审计」在 AI 场景下的新战场；对软件工程同学，做 Agent 课设时加上一层权限校验和操作日志，答辩时就是明显的加分项。建议结合 OWASP LLM Top 10 里的过度代理风险一起看。",
+   "source": "InfoQ中文",
+   "date": "2026-12-15",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Agent"
+   ],
+   "value": "**做 Agent 项目时最容易漏掉的权限与审计环节，正是安全方向同学的核心竞争力。**",
+   "courses": "对应《信息安全导论》《访问控制与审计》，可直接用于 Agent 类课程设计的权限设计章节。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "区分「模型调用工具」与「系统授权执行」两件事",
+    "讨论最小权限、人工确认、调用留痕与回滚等边界设计",
+    "可与 OWASP LLM Top 10 的过度代理风险对照学习"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/5igVpV8F7lXED71fRVYC?utm_source=rss&utm_medium=article",
+   "cover": "img/a1573.webp"
+  },
+  {
+   "id": "a1574",
+   "title": "AI Agent 画图工具横评：Archify、diagram-design、drawio-skill 与 Mermaid 怎么选",
+   "summary": "实测四款让 Claude Code、Cursor 等编码 Agent 画架构图/流程图的方案，指出节点超过 12 个、带回退环和重试路径时 Mermaid 连线会交叉的坑。",
+   "content": "用 AI 画架构图，坑不在「画不出来」，而在图一复杂就崩：节点超过十几个、加上回退环和重试路径，Mermaid 的连线就开始交叉成一团。这篇横评对比了 Archify、diagram-design、drawio-skill 与 Mermaid 四种方案，分别适合快速草图、可编辑交付、以及复杂拓扑。对软件工程同学，课程设计、毕业设计的系统架构图和流程图是必交材料，选对工具能省下大量返工时间；工业软件实验班的同学画工艺流程与状态机图时同样适用。建议先用 Mermaid 出草图，超过 12 个节点就换可编辑方案。",
+   "source": "掘金",
+   "date": "2026-12-15",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "Mermaid"
+   ],
+   "diff": 1,
+   "scene": "课设/简历加分",
+   "value": "**直接解决课设与毕设架构图返工问题，选对工具比画得快更重要。**",
+   "courses": "对应《软件工程》系统设计文档与《工业软件》流程建模，用于产出架构图与流程图。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "工业软件"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "横评 Archify、diagram-design、drawio-skill、Mermaid 四种方案",
+    "指出 Mermaid 在节点多、带回退环时连线交叉的典型问题",
+    "给出按图的复杂度选工具的实用建议"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7719378925462634532"
+  },
+  {
+   "id": "a1575",
+   "title": "货拉拉 Agent 六类分层记忆架构：从记住事实到理解用户的取舍",
+   "summary": "AICon 北京分享，货拉拉拆解 Agent 六类分层记忆的架构设计，讲清记忆分层在生产环境中的取舍。",
+   "content": "Agent 记不住上下文、或者把什么都往上下文里塞导致成本爆炸，是学生做 Agent 项目时最常见的两个极端。这场分享把记忆拆成六类分层，讨论哪些该短期缓存、哪些该持久化、哪些该按用户画像抽象，以及在真实业务里的取舍。对软件工程同学，这是设计 Agent 类课程设计时最值得抄的架构思路——不用自己发明轮子，先按分层把记忆模块拆开，再决定存储方案（Redis、向量库、关系库）。建议做课设时先画出自己的记忆分层图，再对照这篇检查遗漏。",
+   "source": "InfoQ中文",
+   "date": "2026-12-15",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Agent"
+   ],
+   "value": "**给 Agent 课设提供一套可直接照搬的记忆分层架构，避免上下文堆砌。**",
+   "courses": "对应《软件工程》系统架构设计与《人工智能导论》，用于 Agent 项目的记忆模块设计。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "把 Agent 记忆拆成六类分层，明确各自职责与存储位置",
+    "讨论生产环境中记忆分层的成本与效果取舍",
+    "适合作为 Agent 课程设计的架构参考模板"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/6hNLhG8KHKT4FMmkpK9G?utm_source=rss&utm_medium=article",
+   "cover": "img/a1575.webp"
+  },
+  {
+   "id": "a1576",
+   "title": "React Compiler 悄悄「退出优化」：你的慢列表为什么一点没变快",
+   "summary": "作者启用 React Compiler 后构建通过，但最慢的列表毫无提速——React DevTools 显示该组件没有 Memo 徽章，编译器检查过却放弃了优化。",
+   "content": "开了 React Compiler，构建也过了，结果最慢的那个列表一点没变快。作者用 React DevTools 一查才发现：屏幕上其他组件都带着 Memo ✨ 徽章，唯独这个昂贵的列表没有——编译器检查过它，然后默默放弃了。这类「静默退出优化」是前端性能调优里最隐蔽的坑：没有报错，没有警告，只有性能没变。对前端方向的同学，这提醒你性能优化必须用 DevTools 验证，而不是看构建日志。建议在自己的 React 项目里打开 DevTools 的 Memo 徽章，逐个组件核对哪些被编译器跳过了，再定位是哪些写法触发了 bailout。",
+   "source": "DEV Community",
+   "date": "2026-12-15",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "React"
+   ],
+   "diff": 2,
+   "scene": "练手/简历加分",
+   "value": "**教你用 DevTools 徽章验证编译优化是否真的生效，避免「以为优化了」的假象。**",
+   "courses": "对应《Web 前端开发》性能优化章节，可作为 React 项目调优的排查方法。",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "React Compiler 会静默跳过部分组件，构建成功不代表被优化",
+    "用 React DevTools 的 Memo ✨ 徽章核对哪些组件被跳过",
+    "性能优化必须实测验证，不能只看构建日志"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/johnnylemonny/your-react-compiler-is-opting-out-and-not-telling-you-3ckl",
+   "cover": "img/a1576.webp"
+  },
+  {
+   "id": "a1577",
+   "title": "Android 接入 AI Agent 踩坑实录：远没有想象中简单",
+   "summary": "一位 Android 开发者复盘把 AI Agent 接入 App 的真实踩坑过程，涉及调用链路、状态管理与异常处理等工程细节。",
+   "content": "把 AI Agent 接进 App，看起来只是调个接口，实际踩坑不断：流式响应的状态管理、超时与重试、多轮会话的上下文同步、以及 Agent 返回不确定结果时 UI 该怎么兜底。这篇踩坑实录按真实项目顺序复盘了这些问题。对软件工程同学，如果你打算做「带 AI 功能的 App」作为课设或简历项目，这篇能帮你提前避开一半的返工；对信息安全方向，也能从中看到客户端调用外部模型时的数据边界问题。建议对照自己的项目，逐条检查异常处理与降级方案是否齐全。",
+   "source": "InfoQ中文",
+   "date": "2026-12-15",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Android"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**做带 AI 功能的 App 课设前先读这篇，能省掉大量异常处理的返工。**",
+   "courses": "对应《移动应用开发》《软件工程》，用于 AI 功能模块的异常与降级设计。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "复盘 Android 接入 AI Agent 的真实工程踩坑",
+    "涉及流式响应、超时重试、多轮上下文同步与 UI 兜底",
+    "可对照检查自己 AI 类 App 项目的异常与降级设计"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/hGGePA7XF9DzyStkBjKj?utm_source=rss&utm_medium=article",
+   "cover": "img/a1577.webp"
+  },
+  {
+   "id": "a1578",
+   "title": "美团企业级 Agent 平台实践：从手脑分离到人机协作",
+   "summary": "美团分享企业级 Agent 平台的建设路径，从「手脑分离」的架构拆分讲到人机协作的落地方式。",
+   "content": "企业里做 Agent 平台，难点不是模型，而是把「决策的大脑」和「执行的手」拆开：大脑负责规划与推理，手负责调用内部系统与工具，中间用统一的协议和权限层连接。美团这场分享讲了他们从手脑分离走向人机协作的实践，包括哪些环节必须留人工确认、如何做任务编排与失败恢复。对软件工程同学，这是理解「平台化」与「模块解耦」的绝佳案例，比教科书上的分层架构更贴近真实约束；做 Agent 相关课设时，可以借用这套拆分思路来组织自己的代码结构。",
+   "source": "InfoQ中文",
+   "date": "2026-12-15",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Agent"
+   ],
+   "value": "**用真实企业案例理解平台化与解耦，比教科书分层架构更有参考价值。**",
+   "courses": "对应《软件工程》架构设计章节，用于理解平台化与模块解耦。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "讲清「手脑分离」：规划层与执行层解耦的架构思路",
+    "讨论人机协作中人工确认、任务编排与失败恢复的设计",
+    "可作为平台化与模块解耦的真实工程案例"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/sNQiicKGVyu7eYfzWcPX?utm_source=rss&utm_medium=article",
+   "cover": "img/a1578.webp"
+  },
+  {
+   "id": "a1579",
+   "title": "淘天 SRE Agent 长程任务后训练实践：运维场景的 Agent 怎么训",
+   "summary": "AICon 北京分享，淘天介绍 SRE Agent 在长程运维任务上的后训练实践，涉及任务分解与训练数据构造。",
+   "content": "运维场景的 Agent 和聊天机器人完全不同：一次故障排查可能跨越十几个步骤、持续几十分钟，中间还要处理工具调用失败和状态回滚。淘天这场分享讲的是 SRE Agent 在长程任务上的后训练实践——怎么把长流程拆成可训练的片段、怎么构造训练数据、怎么评估。对信息安全与管理专业，SRE 与安全运营的 Agent 化是同一套方法论，值得关注；对软件工程同学，这是理解「长程任务 Agent」与普通对话 Agent 差异的好材料。建议结合自己的课设，思考任务拆分的粒度如何影响可观测性。",
+   "source": "InfoQ中文",
+   "date": "2026-12-15",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Agent"
+   ],
+   "value": "**理解长程任务 Agent 与对话 Agent 的本质差异，对运维与安全运营方向都有用。**",
+   "courses": "对应《信息安全运维》《软件工程》，用于理解运维自动化与 Agent 任务分解。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "聚焦长程运维任务：跨多步骤、长时间、含失败回滚的 Agent",
+    "讨论后训练中的数据构造与任务分解方法",
+    "对安全运营 Agent 化有直接借鉴意义"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/ojduPqwIxM1HjQeBp1i9?utm_source=rss&utm_medium=article",
+   "cover": "img/a1579.webp"
+  },
+  {
+   "id": "a1580",
+   "title": "GitHub Copilot Fusion 在编码 Agent 任务上省电约 41%",
+   "summary": "GitHub 与微软 AI for Good Lab 的分析显示，Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试的能耗比第二名低约 41%。",
+   "content": "GitHub 联合微软 AI for Good Lab 做了个有意思的分析：在 Terminal-Bench 4.1 这类编码 Agent 任务上，Copilot Fusion 每次尝试的能耗估计比第二名低约 41%。这不只是环保话题——对做 Agent 的同学来说，它说明「用更少的尝试次数完成任务」本身就是效率与成本的核心指标。你在设计 Agent 的规划与重试策略时，减少无效尝试比换更强的模型更划算。建议在自己的 Agent 项目里记录每次任务的尝试次数与 token 消耗，作为优化基线。",
+   "source": "GitHub Blog",
+   "date": "2026-12-15",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Agent"
+   ],
+   "value": "**提醒你把「尝试次数」当作 Agent 的核心成本指标，而不只是看模型强弱。**",
+   "courses": "对应《软件工程》性能与成本评估，可用于 Agent 项目的效率度量设计。",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试能耗低约 41%",
+    "说明减少无效尝试次数是 Agent 效率与成本的关键指标",
+    "建议在自己的 Agent 项目中记录尝试次数与 token 消耗作为基线"
+   ],
+   "buzz": [],
+   "link": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+   "cover": "img/a1580.webp"
+  },
   {
    "id": "a1566",
    "title": "Spring Boot 3 微服务鉴权排障：WebFlux 冲突、/**/pay 被吞成 401、公开支付越权与 Refresh Token 轮换",
@@ -26,7 +322,7 @@
     "信息安全",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 88,
    "brief": [
     "Gateway 引 common 会触发 WebFlux/Servlet 冲突，先查依赖树",
@@ -3791,315 +4087,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/KwlDqLwzoZ5MhFhBcfy8?utm_source=rss&utm_medium=article",
    "cover": "img/a1464.webp"
-  },
-  {
-   "id": "a1457",
-   "title": "Linux内核TCP端口劫持漏洞CVE-2026-143532：非特权用户可接管他人端口流量",
-   "summary": "12月7日公开的Linux内核高危漏洞（CVSS 7.8），任何非特权用户或沙箱应用都能劫持监听在0.0.0.0的TCP端口并收走全部流量。",
-   "content": "漏洞要点很具体：目标端口是TCP、监听在0.0.0.0、且没有同时监听IPv6或回环地址，攻击者就能抢先绑定同一端口，把流量全部截走。对信息安全与管理专业的同学，这是一份现成的「端口绑定与监听语义」教材：为什么bind()的地址选择会决定安全边界、为什么容器/沙箱里的进程不能默认信任网络隔离。建议在实验机上复现（用两台虚拟机+一个简易socket服务），观察netstat/ss输出差异，再对照内核补丁说明理解修复思路。别在生产机上试。",
-   "source": "开源中国",
-   "date": "2026-12-08",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "Linux",
-    "TCP/IP"
-   ],
-   "diff": 2,
-   "scene": "课设/安全实验",
-   "value": "**一个能亲手复现的内核级漏洞案例，比背十页协议栈笔记更懂端口安全**",
-   "courses": "《计算机网络》《操作系统安全》——用于端口监听与权限边界实验",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "CVSS 7.8，影响监听0.0.0.0且未同时监听IPv6/回环的TCP端口",
-    "非特权用户、进程、沙箱应用均可发起劫持",
-    "复现需隔离环境，勿在生产机测试",
-    "理解bind()地址语义是防御关键"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504142/linux-kernel-tcp-port-hijack"
-  },
-  {
-   "id": "a1458",
-   "title": "FreeCAD 26.3发布并改为每年三版：工业软件实验班该跟进的国产替代级开源CAD",
-   "summary": "开源3D建模软件FreeCAD从1.1直接跳到26.3，改为按日历年每年发三个版本，下一个是27.1。",
-   "content": "版本号跳跃不是改名也不是跳过，而是发布节奏重构：每年三个版本、版本号跟日历年走。对工业软件实验班来说，FreeCAD是少数能读源码、能写插件的参数化CAD，Python脚本接口成熟，适合做「二次开发」类课设：比如写一个批量导出STEP的宏、给零件库加自定义特征。它的版本节奏变快，意味着插件API变动会更频繁，正好练「跟着上游演进维护代码」这项工业软件工程师的日常技能。建议先装26.3，跑通官方Python示例，再对比1.1的API差异。",
-   "source": "开源中国",
-   "date": "2026-12-08",
-   "cat": "tool",
-   "tracks": [
-    "工业软件"
-   ],
-   "stack": [
-    "Python",
-    "CAD"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**想进工业软件方向，FreeCAD二次开发是最低成本、可写进简历的实战入口**",
-   "courses": "《CAD/CAE技术》《工业软件二次开发》——用Python宏做参数化零件库",
-   "tags": [
-    "工业软件",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "版本号从1.1跳到26.3，改为每年三版、按日历年编号",
-    "Python脚本接口成熟，适合做二次开发课设",
-    "版本节奏加快，插件API维护成为真实技能点",
-    "开源可读源码，是理解参数化建模的好材料"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504145/freecad-26-3"
-  },
-  {
-   "id": "a1459",
-   "title": "AgentLoop实践：用观测、评估、实验三件套持续优化Agent",
-   "summary": "AICon北京分享的AgentLoop方法论，讲如何用可观测性、评估集和实验驱动Agent迭代，而不是靠感觉调prompt。",
-   "content": "很多同学做AI应用课设的通病是：改一版prompt，手动试几个case，觉得「好像好点了」就交。AgentLoop的思路是把这件事工程化——先埋点采集每次调用的输入输出与工具调用链（观测），再建一个固定评估集给出通过率（评估），最后用A/B实验对比改动是否真的提升（实验）。这套流程和你学的软件测试、CI思路完全同构，只是被测对象从函数变成了LLM。建议在毕设或大创项目里搭一个最小版：20条评估用例+一个脚本跑分，写进简历比「熟悉大模型」有说服力得多。",
-   "source": "InfoQ中文",
-   "date": "2026-12-08",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "LLM",
-    "可观测性"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「调prompt」升级成可量化的工程流程，是AI应用岗面试的差异化亮点**",
-   "courses": "《软件测试》《人工智能应用开发》——把评估集当作LLM版单元测试",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "观测：记录调用链、工具调用与中间输出",
-    "评估：建固定用例集，量化通过率而非主观感受",
-    "实验：A/B对比改动，避免prompt玄学调优",
-    "与软件测试/CI思路同构，可直接迁移到课设"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g?utm_source=rss&utm_medium=article"
-  },
-  {
-   "id": "a1460",
-   "title": "Bedrock AgentCore可观测性：生产环境Agent怎么排障",
-   "summary": "介绍如何用Amazon Bedrock AgentCore的可观测能力，追踪生产环境中Agent的调用链、延迟与失败原因。",
-   "content": "Agent上生产后最痛的不是效果，是「它为什么这次答错了」。AgentCore的可观测性提供调用链追踪、工具调用记录和指标聚合，思路和你在《软件工程》里学的分布式链路追踪一脉相承，只是span里多了prompt和工具返回。即使你不用AWS，这套「给Agent加trace」的设计也值得抄：在项目里给每次工具调用打上traceId、记录耗时与入参出参，出问题能回放。做毕设时加上这一层，答辩时讲「可运维性」会明显加分。",
-   "source": "InfoQ中文",
-   "date": "2026-12-08",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "AWS",
-    "可观测性"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**会写Agent的人很多，能让Agent可排障的人很少，这就是差距**",
-   "courses": "《软件工程》《分布式系统》——把链路追踪落到LLM应用上",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "提供调用链追踪、工具调用记录与指标聚合",
-    "设计思路等同分布式链路追踪，只是span含prompt",
-    "不用AWS也可借鉴：自建traceId+入参出参日志",
-    "毕设加可观测层，答辩讲可运维性加分"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/IZvINEkLzbW61GYEWYfR?utm_source=rss&utm_medium=article",
-   "cover": "img/a1460.webp"
-  },
-  {
-   "id": "a1450",
-   "title": "老订单系统接 Agent：把 REST 接口改造成工具层，加审计表+幂等键",
-   "summary": "不改数据库、不开新权限，把现有 REST 接口包装成 Agent 可调用的工具层，再用审计表和幂等键把误操作半径从整表缩到单个业务动作。",
-   "content": "很多同学做课设时想让大模型直接连数据库，这是最危险的做法。这篇文章给的思路很实用：Agent 只调用你已有的 REST 接口，每个接口对应一个明确的业务动作（下单、退款、查库存），而不是给它一条 SQL。再配两张东西：一张审计表记录谁在什么时候调了什么参数、返回什么；一个幂等键防止 Agent 重试导致重复扣款。这样即使模型幻觉，最坏结果也只是某个动作失败，而不是整张表被改。写毕业设计或做企业实习项目时，这套「工具层+审计+幂等」的结构可以直接照搬，面试时讲出来也很有说服力。",
-   "source": "掘金",
-   "date": "2026-12-08",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "REST",
-    "Agent"
-   ],
-   "diff": 2,
-   "scene": "课设/实习项目/简历加分",
-   "value": "**给 Agent 授权的最小代价方案：接口即工具，审计即护栏**",
-   "courses": "《软件工程》《数据库原理》课程设计里可直接套用这套接口封装与审计设计",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 86,
-   "brief": [
-    "Agent 不直连数据库，只调已有 REST 接口",
-    "审计表记录调用参数与返回，便于回溯",
-    "幂等键防止 Agent 重试造成重复业务",
-    "误操作影响范围从整表缩小到单个动作"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7716699532088852506"
-  },
-  {
-   "id": "a1451",
-   "title": "不给 Agent 明文 Key：用 OpenBao 做凭据代理的 CLI 工作流",
-   "summary": "让编码 Agent 跑真实第三方接口测试，但密钥存在 OpenBao 里，Agent 只拿到短期令牌，读不到原始凭据。",
-   "content": "做集成测试时，Agent 往往需要真实的 Stripe 测试 Key 才能跑通流程，但把 Key 写进环境变量或配置文件，等于把凭据暴露给模型上下文。文章给的方案是：凭据统一存进 OpenBao（Vault 系开源方案），Agent 通过 CLI 换取短期令牌，由代理服务代它发起请求。核心思想是「Agent 永远不持有长期密钥」，只持有可撤销、可审计、有 TTL 的临时凭证。这对信息安全专业的同学是很好的实操案例：密钥管理、最小权限、审计日志三件套在一个真实场景里串起来了。做课设时也可以照这个思路，把数据库密码、第三方 API Key 全部收进一个凭据服务。",
-   "source": "DEV Community",
-   "date": "2026-12-08",
-   "cat": "tut",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "OpenBao",
-    "CLI"
-   ],
-   "diff": 2,
-   "scene": "课设/实习项目/求职准备",
-   "value": "**Agent 时代的密钥管理：让它能干活，但永远看不到钥匙**",
-   "courses": "《信息安全技术》《密码学与密钥管理》可作密钥托管与最小权限的实例",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "Agent 不持有长期密钥，只拿短期令牌",
-    "凭据集中存 OpenBao，可撤销可审计",
-    "代理服务代发请求，模型上下文里不出现 Key",
-    "最小权限+TTL+审计日志三件套落地"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/jamesjf7/how-to-give-an-ai-agent-api-access-without-exposing-your-key-2k2n",
-   "cover": "img/a1451.webp"
-  },
-  {
-   "id": "a1452",
-   "title": "Wireshark 5.0 发布：配置档可嵌套继承，抓包规则终于能分层管",
-   "summary": "5.0 没有大功能，但把配置档做成树：子配置档可继承父配置档和全局配置档的着色规则、Decode As、过滤器宏等。",
-   "content": "Wireshark 是信息安全专业绕不开的工具，5.0 这次改的是「配置」的组织方式。以前你调好一套着色规则和 Decode As，换个场景就得重来；现在配置档可以嵌套，子档继承父档和同名全局档的条目，着色规则、标记规则、Decode As、保存的过滤器、过滤器宏、I/O 图表都能继承。实际用处：给「HTTP 分析」「MQTT 调试」「CTF 流量题」各建一个子档，公共规则放父档，切换场景不用重新配。做网络协议分析实验、打 CTF 流量分析题的同学，升级后建议先把自己的常用规则整理成一层父档，后面所有实验都省事。",
-   "source": "开源中国",
-   "date": "2026-12-08",
-   "cat": "tool",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "Wireshark"
-   ],
-   "diff": 1,
-   "scene": "课设/CTF/实验课",
-   "value": "**抓包规则分层管理，一次配置复用到所有实验场景**",
-   "courses": "《计算机网络》《网络协议分析》实验课直接用得上",
-   "tags": [
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "配置档支持嵌套继承，公共规则只写一次",
-    "着色规则、Decode As、过滤器宏均可继承",
-    "适合按场景分层：HTTP/MQTT/CTF 各一子档",
-    "网络协议分析实验与流量题效率提升明显"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504122/wireshark-5-0-0"
-  },
-  {
-   "id": "a1453",
-   "title": "RxJava 4.8 万星仍在更新：Java 异步流式编程的必修课",
-   "summary": "RxJava 近 7 日仍有更新，48k star，是 JVM 上用可观察序列组合异步与事件驱动程序的经典库。",
-   "content": "很多同学写 Java 异步只会 CompletableFuture 和线程池，遇到「多个数据源合并、去重、节流、失败重试」就开始堆回调。RxJava 用可观察序列把这类问题表达成操作符链：flatMap 合并请求、debounce 做搜索防抖、retryWhen 做退避重试。它在 Android 和后台服务里存量极大，实习面试问响应式编程基本绕不开。建议学习路径：先用它重写一段「批量调第三方接口+限流+重试」的代码，体会和手写线程池的差别，再去看 Reactor 和 Spring WebFlux 会顺很多。不必追新特性，重点是操作符思维。",
-   "source": "GitHub",
-   "date": "2026-12-08",
-   "cat": "stack",
-   "tracks": [
-    "Java"
-   ],
-   "stack": [
-    "RxJava"
-   ],
-   "value": "**掌握响应式操作符思维，比会写线程池更能拉开差距**",
-   "courses": "《Java 程序设计》《分布式系统》异步编程章节的实践补充",
-   "tags": [
-    "Java全栈",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "48k star 老牌库，近 7 日仍在更新",
-    "操作符链解决合并、防抖、限流、重试",
-    "Android 与后台服务存量代码多，面试常问",
-    "学完再看 Reactor/WebFlux 上手更快"
-   ],
-   "buzz": [],
-   "link": "https://github.com/ReactiveX/RxJava",
-   "cover": "img/a1453.webp"
-  },
-  {
-   "id": "a1454",
-   "title": "芯片级抗量子密码固件跑通：后量子迁移已经下沉到终端",
-   "summary": "国内厂商把抗量子密码算法做进芯片级固件，覆盖从终端到边缘的数据保护，呼应科技巨头推动的密码升级。",
-   "content": "这条对信息安全专业的意义在于方向感：后量子密码（PQC）不再只是论文和标准草案，已经开始往固件和芯片层落。对本科生的实际影响有两层。短期，密码学课上学的格密码、哈希签名不再是纯理论，NIST 标准算法会逐步进入 TLS、固件签名、设备身份认证；中期，等你毕业进企业做安全，很可能第一批任务就是盘点现有系统里哪些还在用 RSA/ECC、哪些需要迁移。建议动作：把《密码学》里的 PQC 章节认真过一遍，动手用 OpenSSL 或 liboqs 跑一次 Kyber/Dilithium 的加解密与签名，简历上写「做过 PQC 算法实践」比空谈趋势有用。",
-   "source": "量子位",
-   "date": "2026-12-08",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "PQC"
-   ],
-   "value": "**后量子密码从论文走向固件，现在动手实践正好赶上迁移窗口**",
-   "courses": "《密码学》《信息安全技术》中 PQC 与密钥体系章节的现实延伸",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "抗量子密码下沉到芯片级固件与终端",
-    "PQC 将逐步进入 TLS、固件签名、设备认证",
-    "安全岗未来第一批任务是密码资产盘点与迁移",
-    "动手用 liboqs 跑一遍 Kyber/Dilithium 最实在"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/12/515980.html",
-   "cover": "img/a1454.webp"
   }
  ],
  "jobs": [
