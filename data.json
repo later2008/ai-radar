@@ -1,6 +1,107 @@
 {
- "updatedAt": "2026-12-16 10:40",
+ "updatedAt": "2026-12-16 16:43",
  "news": [
+  {
+   "id": "a1601",
+   "title": "Kiro 从 AI IDE 走向 Agentic 工程系统：AI 编程工具的下一个形态",
+   "summary": "InfoQ 介绍 Kiro 如何从 AI IDE 演进为 Agentic 工程系统，把需求、任务拆解、代码生成与验证串成一条工程流水线。",
+   "content": "Kiro 的演进路线值得关注：它不再只是“补全代码的编辑器”，而是把需求描述、任务拆分、代码生成、测试验证串成 Agent 工作流。对软件工程同学来说，这对应的是“如何把大模型接入真实工程流程”，而不是只写 prompt。建议在课设里做一次小实验：用 AI 编程工具完成一个模块，记录它生成的计划、改动文件和测试结果，对比手工开发的返工率。工业软件实验班可以重点看它如何处理需求变更与回归验证，这正是工业软件交付中最怕出问题的环节。",
+   "source": "InfoQ中文",
+   "date": "2026-12-16",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "AI IDE",
+    "Agent"
+   ],
+   "value": "**理解 AI 编程工具如何进入真实工程流程，比只会写 prompt 更有竞争力。**",
+   "courses": "对应《软件工程》《软件测试》，可在课程项目中实践 AI 辅助开发流程。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "AI IDE 正从代码补全升级为 Agentic 工程系统",
+    "关注需求拆解、任务规划、测试验证的闭环",
+    "适合在课设中对比 AI 辅助与手工开发的返工率"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26?utm_source=rss&utm_medium=article",
+   "cover": "img/a1601.webp"
+  },
+  {
+   "id": "a1602",
+   "title": "Agentic 攻击工具正在“催收”技术债：开发者的安全欠账比想象中多",
+   "summary": "DEV 文章指出，具备自主能力的攻击工具会更快发现并利用系统中的技术债，开发者需要重新审视遗留代码与依赖风险。",
+   "content": "这篇文章的核心观点是：当攻击工具也具备 Agent 能力后，它们能自动扫描、组合利用系统中的技术债，比如过期依赖、硬编码密钥、未校验的输入。对信息安全与管理专业的同学，这是一次很好的“威胁建模”练习：拿自己或课程项目的代码库，用依赖扫描工具（如 npm audit、pip-audit）和静态分析工具跑一遍，统计高危项并写修复计划。软件工程同学也应把“依赖升级、密钥管理、输入校验”纳入课设验收清单，而不是等上线后再补。",
+   "source": "DEV Community",
+   "date": "2026-12-16",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "依赖扫描",
+    "静态分析"
+   ],
+   "value": "**把技术债当安全风险来管理，是信息安全与开发岗位的共同基本功。**",
+   "courses": "对应《信息安全导论》《软件测试》，可在课程项目中完成一次依赖与代码安全自查。",
+   "tags": [
+    "信息安全",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "Agentic 攻击工具会自动化发现并利用技术债",
+    "重点风险：过期依赖、硬编码密钥、未校验输入",
+    "建议用依赖扫描和静态分析工具做一次课程项目自查"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/korayyalcin/agentic-attack-tools-are-calling-in-tech-debt-developers-hold-more-of-the-receipts-than-they-think-37lo",
+   "cover": "img/a1602.webp"
+  },
+  {
+   "id": "a1603",
+   "title": "SpeakIt Panel：让 Claude Code 用语音朗读回复的免费插件",
+   "summary": "DEV 作者发布 SpeakIt Panel，可把 Claude Code 的每条回复实时朗读出来，适合长时间编码时减少盯屏阅读。",
+   "content": "SpeakIt Panel 是一个面向 Claude Code 的免费小工具，能在回复生成完成后自动朗读，作者还补上了面板控制。对经常用 AI 编程工具的同学，它的价值不在“炫技”，而在于把“读回复”变成“听回复”，适合调试等待、整理思路时并行获取信息。上手很简单：按项目说明安装插件、配置语音引擎即可。建议在课程项目里试用一周，记录它是否真的减少了切换窗口和阅读时间；如果效果一般，也能作为“AI 工具可用性评估”的小案例写进简历。",
+   "source": "DEV Community",
+   "date": "2026-12-16",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Claude Code"
+   ],
+   "diff": 1,
+   "scene": "练手/课设",
+   "value": "**用一个轻量插件体验 AI 编程工具的交互改进，并学会做可用性评估。**",
+   "courses": "对应《人机交互》《软件工程》，可作为课程项目中的工具评估素材。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "免费 Claude Code 插件，自动朗读 AI 回复",
+    "适合长时间编码时减少盯屏阅读",
+    "可做一次小规模可用性评估，作为简历案例"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/cesarnml/speakit-panel-hear-claude-codes-replies-in-claudes-own-voice-1oa1",
+   "cover": "img/a1603.webp"
+  },
   {
    "id": "a1593",
    "title": "别盲目信任你的 Agent：一次 API Key 泄露，账单多出 40 美元",
@@ -24,7 +125,7 @@
     "AI工具",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "本地 Agent 会读写文件、执行命令，容易把 .env 或日志里的 key 带进上下文",
@@ -3968,107 +4069,6 @@
    "origTitle": "Why Image Uploads Fail: Building a Browser-Based Image Validation and Repair Tool with JavaScript",
    "link": "https://dev.to/ranjith_r_c9233a6377594f6/why-image-uploads-fail-building-a-browser-based-image-validation-and-repair-tool-with-javascript-4g7h",
    "cover": "img/a1485.webp"
-  },
-  {
-   "id": "a1486",
-   "title": "Hikyuu 3.0.3 发布：C++/Python 开源量化交易框架，强调策略正确性",
-   "summary": "Hikyuu 3.0.3 更新多市场数据支持，框架以金融语义正确性优先，策略可嵌套、部件可替换。",
-   "content": "想练手又不想做烂大街的增删改查？量化交易框架是个好方向。Hikyuu 用 C++ 做高性能内核、Python 做策略层，3.0.3 新增多市场数据支持。它的设计理念值得工业软件方向同学琢磨：策略与组合同构、可任意深度嵌套、部件自由替换——这正是模块化与可组合架构的典型实践。你可以用 Python 接口写一个简单均线策略，理解回测引擎如何保证「能跑通」和「策略成立」是两回事。注意：这是工程练手项目，不构成任何投资建议。",
-   "source": "开源中国",
-   "date": "2026-12-09",
-   "cat": "tool",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "Python",
-    "C++"
-   ],
-   "diff": 3,
-   "scene": "练手/简历加分",
-   "value": "**用真实框架理解模块化架构，比背设计模式有用**",
-   "courses": "《软件工程》《面向对象程序设计》——观察可组合架构的落地",
-   "tags": [
-    "工业软件",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "C++ 内核 + Python 策略层的混合架构范例",
-    "策略可嵌套、部件可替换的模块化设计",
-    "适合作为工业软件架构学习的练手项目"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504173"
-  },
-  {
-   "id": "a1478",
-   "title": "Spring Boot + Netty 手把手搭建高并发即时通讯服务",
-   "summary": "从 Java 三种 IO 模型讲到 Netty 事件驱动，再落到实时通讯选型与代码实现，是一条完整的 IM 服务练手链路。",
-   "content": "文章按「IO 基础 → Java 三种 IO 模型 → Netty 初识 → 实时通讯方案选型 → 代码实现」推进，正好补上课堂里讲得少、面试又爱问的 Netty 部分。建议这样用：先跑通文中的最小 Echo/心跳示例，再自己加三样东西——用户在线状态表、消息离线补发、简单鉴权握手，这三步做完就是一个能写进简历的 IM 小项目。重点理解为什么长连接比轮询省资源、粘包拆包怎么处理，这两点面试高频。",
-   "source": "掘金",
-   "date": "2026-12-09",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Spring Boot",
-    "Netty"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**一个能独立跑通并写进简历的 Java 高并发长连接项目模板**",
-   "courses": "对应《Java 程序设计》《计算机网络》，可作课程设计或毕业设计的技术底座",
-   "tags": [
-    "Java全栈",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "覆盖 BIO/NIO/AIO 三种模型对比，是 Java 网络编程课的直接延伸",
-    "Netty 的 ChannelPipeline、编解码器是理解长连接的关键",
-    "建议在示例上自行扩展在线状态、离线消息、鉴权三个模块",
-    "粘包拆包与心跳机制是面试常考点"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717134246784565275"
-  },
-  {
-   "id": "a1479",
-   "title": "Copilot 每任务 4.13 美元 vs 12.61 美元：官方数据我重算了一遍",
-   "summary": "作者复算 GitHub Copilot Fusion 的成本对比，确认 67.2% 降幅成立，但提醒这是 API 列表价而非订阅账单。",
-   "content": "这类文章的价值不在结论，而在「敢自己算一遍」的方法。作者把 GitHub 公布的单任务成本拆开重算，指出 4.13 与 12.61 的差距成立，但口径是 API 列表价，不等于你实际付的订阅费——这正是很多技术宣传里最容易糊弄人的地方。对软件工程和信息安全同学都实用：以后评估任何 AI 工具、写选型报告、做毕设成本分析，都要先问「这个数字的计价口径是什么」。可以拿它当一次数据核验的练习范本。",
-   "source": "DEV Community",
-   "date": "2026-12-10",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**教你识破 AI 工具成本宣传的口径陷阱，选型报告不再被数字带跑**",
-   "courses": "对应《软件工程》中的成本估算与技术选型章节，可作案例分析素材",
-   "tags": [
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "演示如何对厂商公布的成本数据做独立复算",
-    "关键提醒：API 列表价 ≠ 实际订阅账单",
-    "可迁移到任何技术选型报告的成本论证",
-    "培养「先看口径再看结论」的工程判断力"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "$4.13 vs $12.61: Copilot Fusion math, checked",
-   "link": "https://dev.to/frankchu/413-vs-1261-copilot-fusion-math-checked-2l84",
-   "cover": "img/a1479.webp"
   }
  ],
  "jobs": [
