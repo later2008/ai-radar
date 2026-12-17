@@ -1,6 +1,187 @@
 {
- "updatedAt": "2026-12-16 19:50",
+ "updatedAt": "2026-12-17 04:00",
  "news": [
+  {
+   "id": "a1609",
+   "title": "Cloudflare开源security-audit技能：按代码单元分派只读审查，全量审计15–100美元",
+   "summary": "Cloudflare发布新版开源security-audit技能：用脚本搭建harness，按代码单元分派只读审查Agent，在真实历史漏洞盲测中找回多数已知问题，典型服务全量审计成本约15–100美元。",
+   "content": "这套技能的核心思路是：先按代码单元切分，再分派只读审查Agent，最后用脚本harness统一调度和汇总，而不是让一个Agent通读整个仓库。它在真实历史漏洞上做盲测，找回多数已知问题，典型服务全量审计成本约15–100美元。对信息安全与管理专业的同学，这是可复用的课程设计/毕业设计素材：拿一个开源项目或自己写的Web服务，复现“切分—分派—汇总”流程，对比单Agent与分派式审查的漏报率，写进实验报告；也可作为简历里的安全工具实践。",
+   "source": "掘金",
+   "date": "2026-12-17",
+   "cat": "tool",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Agent",
+    "安全审计"
+   ],
+   "diff": 2,
+   "scene": "课设/毕设/简历加分",
+   "value": "**把“多Agent分派式代码审计”变成可复现的课程设计，直接对应安全审计与漏洞检测实践。**",
+   "courses": "对应《软件安全测试》《信息安全导论》：用作漏洞扫描与代码审计实验的参考实现。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "按代码单元分派只读审查Agent，脚本harness统一调度",
+    "真实历史漏洞盲测找回多数已知问题",
+    "全量审计典型服务约15–100美元",
+    "可复现为课程设计/毕设的安全审计实验"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7719830686185766927"
+  },
+  {
+   "id": "a1610",
+   "title": "生产级Agent六大架构原则：答案可变，业务结果不能失控",
+   "summary": "InfoQ梳理生产环境Agent的六条架构原则，核心是把“模型输出不确定”与“业务结果可控”解耦，用架构兜住可靠性。",
+   "content": "文章讨论的是：Agent的答案可以每次不同，但业务结果必须可控。六条原则围绕可观测、幂等与重试、人工确认点、权限边界、状态持久化、失败降级展开。对软件工程同学，这正好对应课设里“调LLM接口”最容易踩的坑：没有超时与重试、没有幂等键、失败直接抛错。建议拿自己的课程项目对照清单逐条打勾，把“Agent调用层”抽成独立模块，加上日志与人工确认开关，再写一段架构说明放进README——面试聊“你如何保证AI功能稳定”时，这就是现成答案。",
+   "source": "InfoQ中文",
+   "date": "2026-12-17",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "Java"
+   ],
+   "stack": [
+    "Agent",
+    "后端架构"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**给“调LLM接口”的课设补上工程化护栏，是后端/全栈面试的高频加分点。**",
+   "courses": "对应《软件工程》《分布式系统》：用作系统设计与可靠性章节的案例分析。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 78,
+   "brief": [
+    "答案不确定与业务结果可控要解耦",
+    "覆盖可观测、幂等重试、人工确认、权限边界、状态持久化、失败降级",
+    "可直接对照改造课设中的LLM调用层",
+    "面试“如何保证AI功能稳定”的现成素材"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/rp3Kj2wys3tjSHaHCO4S?utm_source=rss&utm_medium=article",
+   "cover": "img/a1610.webp"
+  },
+  {
+   "id": "a1611",
+   "title": "Anthropic八个月内部数据：4.3万个Agent同时开工，智能体规模化第一份定量答案",
+   "summary": "Anthropic基于八个月内部数据，给出智能体规模化运行的定量观察：4.3万个Agent同时开工，揭示并发规模下的调度、成本与可靠性问题。",
+   "content": "这篇的价值不在“4.3万”这个数字，而在它把Agent规模化从口号变成了可讨论的工程问题：并发调度怎么做、单任务成本怎么算、失败率如何随规模变化。对做课设或实习的同学，可以借此理解“多Agent并行”不是开个线程池那么简单——需要任务队列、限流、结果校验与成本预算。建议在毕业设计里做一个小的并发Agent实验：固定任务集，测不同并发度下的成功率与耗时，用数据说话，比空谈“智能体”更有说服力。",
+   "source": "InfoQ中文",
+   "date": "2026-12-17",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Agent"
+   ],
+   "diff": 2,
+   "scene": "毕设/求职准备",
+   "value": "**理解Agent规模化的真实工程约束，避免在项目里把“多Agent”当成噱头。**",
+   "courses": "对应《软件工程》《云计算》：用作并发系统与成本评估的行业案例。",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "4.3万Agent并发的内部定量数据",
+    "关注并发调度、单任务成本与失败率",
+    "多Agent并行需要队列、限流、校验与预算",
+    "适合做小规模并发实验写进毕设"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/INmb8ZohQKDDrtoMf9Bk?utm_source=rss&utm_medium=article",
+   "cover": "img/a1611.webp"
+  },
+  {
+   "id": "a1612",
+   "title": "Agent三分钟交800行单测全绿，为什么你仍不敢Merge？人机信任的工程解法",
+   "summary": "一篇工程随笔讨论人机协作中的信任问题：Agent快速产出大量通过测试的代码，但开发者仍不敢合并，作者提出“棘轮式信任”等渐进机制。",
+   "content": "场景很真实：Agent三分钟交上800行单测全绿的PR，你依然不敢点Merge。文章从“50分静态天花板”讲到“棘轮式信任”——信任不是一次性授予，而是靠可验证的小步增量累积：先让Agent改小范围、跑通CI、人工抽检，再逐步放权。对软件工程同学，这直接对应团队协作与代码评审课的内容：把AI生成代码纳入PR流程，要求附带测试与变更说明，用CI门禁而非“感觉”来把关。写进简历的“AI辅助开发实践”时，这套流程比“我用AI写了代码”有说服力得多。",
+   "source": "掘金",
+   "date": "2026-12-17",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "CI/CD",
+    "代码评审"
+   ],
+   "diff": 1,
+   "scene": "练手/求职准备",
+   "value": "**教你用流程而非感觉来验收AI代码，是团队协作与面试的实用方法论。**",
+   "courses": "对应《软件工程》《软件测试》：用作代码评审与持续集成实践讨论。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "Agent产出快但可信度不足是普遍痛点",
+    "棘轮式信任：小步增量+CI门禁+人工抽检",
+    "把AI生成代码纳入PR与评审流程",
+    "简历中“AI辅助开发”的规范写法"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7719779943513243688"
+  },
+  {
+   "id": "a1613",
+   "title": "OpenAI Skydive发布即被逆向，GitHub 6.3k星：AI操控电脑的实现被拆开看",
+   "summary": "OpenAI的电脑操控能力Skydive刚发布就被社区逆向，GitHub项目迅速获得6.3k星，讨论其如何驱动桌面操作。",
+   "content": "Skydive被逆向的意义在于：AI操控电脑不再是黑盒，社区在拆解它如何截屏、定位控件、下发点击与输入。对前端和通用开发同学，这提示了一个现实方向——未来应用要“可被Agent操作”，界面的可访问性、语义化标签、稳定的DOM结构会变成新的工程要求。可以拿自己的课设页面做实验：给按钮加清晰的aria-label与稳定id，写一个脚本模拟Agent点击流程，观察成功率。这既是前端可访问性练习，也是理解“Agent友好界面”的入门。",
+   "source": "量子位",
+   "date": "2026-12-16",
+   "cat": "industry",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "Agent",
+    "可访问性"
+   ],
+   "diff": 2,
+   "scene": "练手/简历加分",
+   "value": "**从逆向案例看清“Agent友好界面”的工程要求，给前端课设加一个差异化亮点。**",
+   "courses": "对应《Web前端开发》《人机交互》：用作可访问性与界面语义化案例。",
+   "tags": [
+    "前端开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "Skydive发布即被社区逆向，GitHub 6.3k星",
+    "拆解截屏、控件定位、点击输入的实现路径",
+    "提示前端需考虑“可被Agent操作”的语义化与稳定性",
+    "可用课设页面做Agent点击成功率实验"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/517519.html",
+   "cover": "img/a1613.webp"
+  },
   {
    "id": "a1604",
    "title": "用 evals 给 GitHub Copilot 做评测：让 AI 编码助手真正稳定可用",
@@ -24,7 +205,7 @@
     "AI工具",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "为 AI 编码助手建立可量化的评测集，而非凭感觉判断",
@@ -3898,174 +4079,6 @@
    ],
    "buzz": [],
    "link": "https://www.oschina.net/news/504201"
-  },
-  {
-   "id": "a1494",
-   "title": "Java 字节码探秘：Fieldref、Methodref、InterfaceMethodref、NameAndType 常量池结构",
-   "summary": "逐字节拆解 Classfile 常量池中四种引用常量的表示与写入方式，理解 JVM 如何定位字段和方法。",
-   "content": "平时写 Java 很少碰常量池，但一旦遇到 NoSuchMethodError、版本不兼容、字节码增强（AOP、热部署、插件化）问题，就必须知道 Methodref 是怎么由「类索引 + NameAndType 索引」拼出来的。这篇把 Fieldref、Methodref、InterfaceMethodref、NameAndType 四种结构在 Classfile 里的字节布局和写入方式讲清楚，配合 javap -v 输出对照看效果最好。建议动手：写一个最简单的类，javap -v 导出常量池，手动找出某个方法调用对应的 Methodref 和它指向的 NameAndType，再想想为什么接口方法调用要单独用 InterfaceMethodref。这对理解 JVM 和后续做字节码插桩是基础功。",
-   "source": "掘金",
-   "date": "2026-12-11",
-   "cat": "tut",
-   "tracks": [
-    "Java"
-   ],
-   "stack": [
-    "JVM"
-   ],
-   "diff": 3,
-   "scene": "课设/求职准备",
-   "value": "**看懂常量池，才真正理解 Java 方法调用在字节码层是怎么发生的。**",
-   "courses": "《Java 程序设计》《JVM 原理》字节码与类加载章节的配套阅读",
-   "tags": [
-    "Java全栈"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "讲清 Fieldref/Methodref/InterfaceMethodref/NameAndType 的字节结构",
-    "配合 javap -v 对照常量池，理解方法调用如何被定位",
-    "是排查 NoSuchMethodError、理解 AOP 字节码增强的基础",
-    "建议动手手算一条 Methodref 的索引链"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717586073410322458"
-  },
-  {
-   "id": "a1495",
-   "title": "uni-app 从 Vue 2 升 Vue 3：先判断项目版本，再改 main.js、index.html 和 .env",
-   "summary": "给出老 uni-app 项目升级 Vue 3 的排查顺序：先确认当前版本，再动入口文件与环境变量配置。",
-   "content": "接手学长留下的 uni-app 项目想升 Vue 3，最容易犯的错是上来就改代码。正确顺序是：先看 package.json 里 vue 版本和 main.js 里是 new Vue(...) 还是 createSSRApp(...)，确认项目真实版本；再改 main.js 的实例创建方式、index.html 的挂载点与构建注入、.env 里的编译环境变量；最后才处理 API 差异（Vue.prototype 改 app.config.globalProperties、过滤器移除、v-model 用法变化）。这类「迁移类」工作在企业里很常见，也是简历上能讲的项目经历。建议拿一个旧模板项目走一遍全流程，把踩到的坑记成清单。",
-   "source": "掘金",
-   "date": "2026-12-11",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "uni-app",
-    "Vue3"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**框架迁移是真实工作中的高频任务，走通一遍比看十篇教程有用。**",
-   "courses": "《移动应用开发》《Web前端开发》跨端框架章节的实践补充",
-   "tags": [
-    "前端开发"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "升级第一步是判断项目当前是 Vue 2 还是 Vue 3，而非直接改代码",
-    "改动集中在 main.js 实例创建、index.html、.env 三处",
-    "后续再处理 globalProperties、过滤器移除等 API 差异",
-    "迁移经验可作为简历项目亮点"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717591358976639019"
-  },
-  {
-   "id": "a1487",
-   "title": "LangChain Tools 实战：把函数调用写成可复用工具",
-   "summary": "掘金教程拆解 LangChain 中 Tools/Function Calling 的输入输出定义与调用方式，是给 Agent 接上「手脚」的第一课。",
-   "content": "很多同学做课设时把大模型当聊天框用，其实真正能落地的是「模型 + 工具」。这篇教程从 Tools 的概念讲起：工具就是明确定义了输入输出的可调用函数，模型负责决定调哪个、传什么参数，你的代码负责真正执行。跟着敲一遍，你能把「查数据库」「读本地文件」「调天气接口」封装成标准工具，再挂到 Agent 上跑通一次完整链路。建议用 Python 环境配合一个免费 API Key 练手，重点理解参数 schema 怎么写、返回值怎么回灌给模型。做完这一步，你的课设就能从「问答 Demo」升级成「能干活的小助手」。",
-   "source": "掘金",
-   "date": "2026-12-10",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "LangChain",
-    "Python"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**花两小时跑通工具调用，你的课设就能从聊天框变成能干活的 Agent。**",
-   "courses": "对应《人工智能导论》/《软件工程课程设计》，可作为智能应用模块的技术选型",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 86,
-   "brief": [
-    "Tools 本质是带输入输出 schema 的可调用函数",
-    "Function Calling 让模型决定调用哪个工具、传什么参数",
-    "建议亲手封装查库/读文件/调接口三类工具",
-    "是从聊天 Demo 迈向可用 Agent 的最小闭环"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717540726210150438"
-  },
-  {
-   "id": "a1488",
-   "title": "Spring AI Agent 解读：用 Java 把 Agent 写成类型安全的图",
-   "summary": "掘金长文剖析 Spring AI 的 Agent 抽象——模型加一套「挽具」，把流程编排成类型安全的图结构。",
-   "content": "Java 方向的同学注意：Agent 不是 Python 的专利。这篇文章的核心观点是「一个 agent = 一个模型 + 一套挽具（harness）」，而挽具里最难工程化的部分，Spring AI 用「图」来建模——节点是步骤，边是流转条件，全程类型安全、可测试、可调试。相比手写 if-else 串 Prompt，图结构让多步推理、条件分支、失败重试都有明确落点。建议结合你熟悉的 Spring Boot 项目改造一个小场景，比如「工单分类 → 查知识库 → 生成回复」，体会依赖注入和单元测试在 Agent 开发里的价值。这也是 Java 全栈简历上很能打的一个亮点。",
-   "source": "掘金",
-   "date": "2026-12-10",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Spring AI",
-    "Java"
-   ],
-   "diff": 3,
-   "scene": "简历加分/课设",
-   "value": "**Java 同学做 Agent 的正确姿势：用 Spring AI 的图结构替代手写 Prompt 拼接。**",
-   "courses": "对应《Java Web 开发》/《软件体系结构》，可作为课程设计中的智能工作流模块",
-   "tags": [
-    "Java全栈",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "Agent = 模型 + 挽具，工程难点在挽具",
-    "Spring AI 用类型安全的图描述多步流程",
-    "节点/边建模让分支、重试、调试有落点",
-    "适合把 Spring Boot 项目改造成智能工作流"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717523443017760811"
-  },
-  {
-   "id": "a1489",
-   "title": "AWS 押注 DuckDB：Agent 查数据将共用一套查询语言",
-   "summary": "re:Invent 上 AWS CEO 反复强调 DuckDB，目标是让开发者和 AI Agent 用同一套 SQL 调动云上数据分析服务。",
-   "content": "这条行业动态值得工业软件和通用开发方向的同学留意。DuckDB 是嵌入式分析型数据库，单机就能跑、无需部署服务，这几年在数据分析圈快速走红。AWS 在 re:Invent 上把它推到主舞台，释放的信号是：未来 Agent 要自己查数据，就需要一个轻量、标准、可嵌入的查询层，而不是让每个 Agent 各写一套取数逻辑。对你的直接用处是——课程设计里做数据分析模块，不必上重型数据库，DuckDB 加几行 SQL 就能处理 CSV/Parquet；面试聊「数据密集型应用」时，这也是个能讲出深度的话题。",
-   "source": "极客公园",
-   "date": "2026-12-10",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "DuckDB"
-   ],
-   "value": "**课设做数据分析别再上重型数据库，DuckDB 几行 SQL 就能搞定。**",
-   "courses": "对应《数据库原理》/《大数据分析》，可作为课程设计的数据处理层选型",
-   "tags": [
-    "通用开发",
-    "工业软件",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "DuckDB 是嵌入式分析库，单机可跑、无需部署",
-    "AWS 希望开发者与 Agent 共用一套查询语言",
-    "课设做数据分析可直接用 DuckDB 处理 CSV/Parquet",
-    "是面试聊数据架构时的加分话题"
-   ],
-   "buzz": [],
-   "link": "http://www.geekpark.net/news/375231",
-   "cover": "img/a1489.webp"
   }
  ],
  "jobs": [
