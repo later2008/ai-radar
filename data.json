@@ -1,6 +1,111 @@
 {
- "updatedAt": "2026-12-17 12:23",
+ "updatedAt": "2026-12-17 16:21",
  "news": [
+  {
+   "id": "a1621",
+   "title": "OpenCode 弃用 Electron 改用原生 Rust：最高快 100 倍，内存仅 40MB",
+   "summary": "开源编码工具 OpenCode v2.6.0 用 Rust 重写桌面端，放弃 Electron，宣称性能最高提升 100 倍、常驻内存降到约 40MB。",
+   "content": "Electron 应用动辄几百 MB 内存、启动慢，是很多同学做课设时的痛点。OpenCode 这次把桌面端整体换成 Rust，官方给出「最高 100 倍提速、40MB 内存」的数据，说明客户端性能瓶颈往往在运行时和框架，而非业务逻辑本身。对软件工程同学，值得看它的 changelog 和迁移思路：如何拆分前后端、如何用 Rust 做本地进程与 IPC、如何保持插件生态兼容。如果你正在做「本地工具 + 前端界面」类项目，可以对比 Electron、Tauri、原生 Rust 三种方案的内存与启动开销，写进课设报告里就是很好的技术选型论证。",
+   "source": "Hacker News",
+   "date": "2026-12-17",
+   "cat": "stack",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "Rust",
+    "Electron"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**客户端性能优化不是玄学，框架选型直接决定内存与启动速度，值得在课设里做一次实测对比。**",
+   "courses": "对应《软件工程》《程序设计》课程，可作为技术选型与性能对比案例写进课设报告。",
+   "tags": [
+    "通用开发",
+    "前端开发",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "Electron → 原生 Rust 的迁移路径与收益数据",
+    "40MB 内存、启动提速对本地工具选型的启示",
+    "可对比 Electron/Tauri/原生 Rust 做技术选型报告"
+   ],
+   "buzz": [],
+   "link": "https://opencode.ai/changelog/v2.6.0",
+   "cover": "img/a1621.webp"
+  },
+  {
+   "id": "a1622",
+   "title": "Shields Up Arena 拿满分：给企业级 ADK Agent 做安全加固的实战清单",
+   "summary": "作者在 Google Cloud 的 Shields Up Arena 安全挑战中拿到 20/20，分享如何给能查数据库、生成图表的 AI Agent 做权限与隔离加固。",
+   "content": "让 LLM 直接访问数据库和基础设施，本质是把「注入」和「越权」风险放大到系统层。这篇实战记录了作者如何拿满 20/20：最小权限的数据库账号、工具调用的白名单与参数校验、敏感操作的二次确认、输出侧的数据脱敏，以及日志审计与限流。对信息安全与管理专业的同学，这是一份可直接对照的 Agent 安全威胁建模清单——提示注入、工具滥用、数据外泄、权限提升四类风险都能对应到具体控制点。做毕业设计或安全课设时，可以照这个思路给自己的 Agent 项目写一份安全加固方案。",
+   "source": "DEV Community",
+   "date": "2026-12-17",
+   "cat": "tut",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "LLM Agent",
+    "GCP"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**AI Agent 的安全边界是信息安全专业的新战场，这份加固清单能直接变成你的课设安全章节。**",
+   "courses": "对应《信息安全导论》《网络安全》课程，可用于 Agent 项目的威胁建模与安全加固设计。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "Agent 安全四类风险：提示注入、工具滥用、数据外泄、权限提升",
+    "最小权限账号 + 工具白名单 + 参数校验的具体做法",
+    "可直接套用为毕业设计的安全加固章节"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/bayu_frassetyowibowo_530/reaching-2020-in-the-shields-up-arena-hardening-an-enterprise-adk-agent-on-google-cloud-lmn",
+   "cover": "img/a1622.webp"
+  },
+  {
+   "id": "a1623",
+   "title": "用 JavaScript 写一个 BMR 基础代谢计算器（含 1780 kcal/天示例）",
+   "summary": "一篇手把手教程，用原生 JavaScript 实现基础代谢率计算器，给出具体数值示例，适合前端入门练手。",
+   "content": "BMR 计算器是个小而完整的练手项目：表单输入（性别、年龄、身高、体重）、Mifflin-St Jeor 公式计算、结果展示与单位校验，正好覆盖前端最基础的三件事——DOM 操作、事件处理、表单验证。教程给了 1780 kcal/天的具体算例，方便你写单元测试对拍。建议动手时加两件事：一是把计算公式抽成纯函数，用 Jest 写几个边界用例（体重为 0、负数、非数字）；二是用 localStorage 保存历史记录。做完这个再去做课程设计里的表单类页面，会顺手很多。",
+   "source": "DEV Community",
+   "date": "2026-12-17",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 1,
+   "scene": "练手/课设",
+   "value": "**一个下午能做完的前端入门项目，练完表单验证和纯函数测试，课设表单页面不再发怵。**",
+   "courses": "对应《Web 前端开发》课程，可作为 DOM 操作与表单验证的课后练习。",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "覆盖 DOM 操作、事件处理、表单验证三大基础",
+    "把公式抽成纯函数并用 Jest 写边界测试",
+    "可扩展 localStorage 历史记录作为加分项"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/lucyaria1230/daily-code-build-a-bmr-calculator-in-javascript-1780-kcalday-example-2567",
+   "cover": "img/a1623.webp"
+  },
   {
    "id": "a1614",
    "title": "别让 Agent 裸跑：Docker 沙箱 + MCP 密钥隔离 + 浏览器接管实战",
@@ -26,7 +131,7 @@
     "AI工具",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 88,
    "brief": [
     "WSL2 + Docker 零信任沙箱隔离 Agent 执行环境",
@@ -3972,109 +4077,6 @@
    "origTitle": "Why LLM Coding Agents Keep Sending the Same Context Over and Over",
    "link": "https://dev.to/tahaghafuri/why-llm-coding-agents-keep-sending-the-same-context-over-and-over-375e",
    "cover": "img/a1503.webp"
-  },
-  {
-   "id": "a1504",
-   "title": "OpenBot：15k Star 的开源自托管 AI Bot 框架，TypeScript 全栈可插拔",
-   "summary": "CopilotKit 开源的自托管 AI Bot 替代方案，支持任意 Agent、模型与工具接入，近 7 日仍在更新。",
-   "content": "如果你不想把业务逻辑绑死在某个闭源 Bot 平台上，OpenBot 提供了一个可自托管的 TypeScript 实现：任意 Agent、任意模型、任意工具都能插进来。对软件工程和信息安全两个专业都合适——前者可以拿它当毕业设计或课设的底座，练前后端联调、插件机制、流式响应；后者可以部署到内网，研究自托管场景下的鉴权、日志与数据不出域。建议先跑通官方 demo，再替换成自己的模型接口，最后加一层工具调用权限控制。",
-   "source": "GitHub",
-   "date": "2026-12-11",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "TypeScript"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**一个能写进简历的完整 AI 应用底座，兼顾开发与内网安全部署**",
-   "courses": "《Web 应用开发》《软件工程》课程设计选它做全栈项目",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "TypeScript 编写，可自托管、可插拔",
-    "支持任意 Agent/模型/工具接入",
-    "近 7 日活跃更新，社区热度高"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "CopilotKit/OpenBot（15258★）",
-   "link": "https://github.com/CopilotKit/OpenBot",
-   "cover": "img/a1504.webp"
-  },
-  {
-   "id": "a1505",
-   "title": "业务部门自己搭 Agent 了，技术团队该做什么：一次共创实验复盘",
-   "summary": "当业务侧用低代码工具自建 Agent，研发团队的角色从「写功能」转向「建平台、定规范、做治理」。",
-   "content": "这篇复盘的价值在于角色转变：业务同事用现成工具就能拼出 Agent，技术团队如果还只想着「帮他们做一个」，就会被绕过。真正该做的是提供模型网关、工具注册中心、权限与审计、评测基线这四件事。对软件工程学生，这是一次很好的「平台思维」训练——课设里别只交一个功能页面，试着把你的 AI 功能抽象成可复用服务，写清接口契约和限流策略。信息安全方向则关注 Agent 调用外部工具时的越权与审计留痕。",
-   "source": "InfoQ中文",
-   "date": "2026-12-11",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**理解研发角色从交付功能到建设平台的转变，面试聊架构时有话说**",
-   "courses": "《软件工程》需求分析与架构设计章节的案例讨论",
-   "tags": [
-    "行业动态",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "业务自建 Agent 后，研发转向平台与治理",
-    "四个抓手：模型网关、工具注册、权限审计、评测基线",
-    "课设可练「把功能抽象成可复用服务」"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/xPe4iaMpK3USmh5iTu0b?utm_source=rss&utm_medium=article",
-   "cover": "img/a1505.webp"
-  },
-  {
-   "id": "a1506",
-   "title": "从零搭一个多 Agent 驾驶舱：分步思考轨迹 + 50 语言本地化",
-   "summary": "作者分享如何做出可视化的多 Agent 协作界面，展示每步思考轨迹并支持 50 种语言。",
-   "content": "多数 AI 工具把你关在一个纯聊天框里，看不到中间过程。这个项目把多 Agent 的每一步思考轨迹可视化，并做了 50 语言本地化。对前端方向的同学，这是很好的综合练手：流式渲染思考步骤、状态机管理多个 Agent、i18n 文案组织、长列表性能优化，全是真实工程问题。建议用 React/Vue 复刻一个简化版——两个 Agent 协作完成一个任务，界面实时显示各自进度，再接入 i18n 做中英切换。做完就是简历上能讲清楚的项目。",
-   "source": "DEV Community",
-   "date": "2026-12-11",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**一个把前端工程能力与 AI 协作结合的可展示项目**",
-   "courses": "《Web 前端开发》综合实践，练流式渲染与国际化",
-   "tags": [
-    "前端开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "多 Agent 协作过程可视化，非黑盒聊天框",
-    "涉及流式渲染、状态机、i18n 等前端硬技能",
-    "可复刻为简化版双 Agent 协作界面"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "How I Built a Multi-Agent Cockpit with Step-by-Step Thought Traces and 50-Language Localization",
-   "link": "https://dev.to/octastrand/how-i-built-a-multi-agent-cockpit-with-step-by-step-thought-traces-and-50-language-localization-5c84",
-   "cover": "img/a1506.webp"
   }
  ],
  "jobs": [
