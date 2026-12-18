@@ -1,6 +1,146 @@
 {
- "updatedAt": "2026-12-18 03:19",
+ "updatedAt": "2026-12-18 12:00",
  "news": [
+  {
+   "id": "a1629",
+   "title": "MDSS v0.5.0 开源：AI 照着内部后台直接生成 Vue 与 AntD 代码",
+   "summary": "OSCHINA 团队开源的设计引擎 MDSS 发布 v0.5.0，支持带登录态抓取内部后台页面、保存前自动脱敏，并可输出 7 种主流前端技术栈代码。",
+   "content": "做课设或实习时，最烦的是照着公司内部后台的页面结构手写前端。MDSS v0.5.0 的思路是：登录后抓取后台页面，生成本地产品档案，保存前自动清理敏感信息，再让 AI 按档案输出 Vue、AntD 等 7 种技术栈的代码，还带后台版本提醒和一键升级。对软件工程同学来说，这是把「页面还原」这类重复劳动交给工具，自己专注业务逻辑和组件设计。建议在 Vue 课设里拿它生成初版页面，再对照源码理解组件拆分与状态管理，别只当黑盒用。",
+   "source": "开源中国",
+   "date": "2026-12-18",
+   "cat": "tool",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "Vue",
+    "Ant Design"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**把后台页面还原的重复劳动交给 AI，自己专注组件设计与业务逻辑**",
+   "courses": "对应《Web前端开发》《软件工程》课程设计，可用于快速生成页面初版并对照学习组件拆分",
+   "tags": [
+    "前端开发",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "带登录态抓取内部后台，保存前自动脱敏",
+    "代码输出覆盖 7 种主流前端技术栈",
+    "提供后台版本提醒与一键安全升级"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504396"
+  },
+  {
+   "id": "a1630",
+   "title": "GCC、Clang、Rust 的字符串排序竟是平方级慢：一份可复现的基准仓库",
+   "summary": "GitHub 项目 slow-sort 指出主流编译器与 Rust 标准库的字符串排序在特定输入下退化为平方级复杂度，并给出复现与对比代码。",
+   "content": "这个仓库值得每个写 Java 或 C++ 的同学花半小时看：它用可复现的基准证明，GCC、Clang 和 Rust 的字符串排序在特定数据分布下会退化成 O(n²)。这直接对应数据结构课里的比较排序与字符串比较成本——字符串比较不是 O(1)，前缀越长越贵。做法很简单：clone 仓库跑基准，再用 Java 的 Arrays.sort 写一版对照，观察不同前缀长度下的耗时曲线。面试被问「排序复杂度」时，能讲清「理论 O(n log n) 在真实字符串上为何失效」，比背结论有说服力。",
+   "source": "Hacker News",
+   "date": "2026-12-18",
+   "cat": "stack",
+   "tracks": [
+    "通用开发",
+    "Java"
+   ],
+   "stack": [
+    "C/C++",
+    "Rust"
+   ],
+   "value": "**用真实基准理解「理论复杂度」与「工程性能」的差距，面试和调优都用得上**",
+   "courses": "对应《数据结构与算法》《程序设计基础》，可作为排序复杂度分析的实证实验",
+   "tags": [
+    "通用开发",
+    "Java全栈"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "字符串比较本身不是 O(1)，前缀越长成本越高",
+    "提供可复现基准，可自行跑出耗时曲线",
+    "适合作为数据结构与算法课的实证案例"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "GCC, Clang and Rust string sorting is quadratically slow",
+   "link": "https://github.com/tczajka/slow-sort",
+   "cover": "img/a1630.webp"
+  },
+  {
+   "id": "a1631",
+   "title": "用 AI Agent 自动生成 Google Play 截图与 Fastlane 发布包",
+   "summary": "一篇 DEV 教程演示如何通过 MCP、CLI 和 API 让 AI Agent 处理 Android 应用商店截图与 Fastlane 打包，替代手动在 Figma 里反复改尺寸。",
+   "content": "每次发版前手动裁截图、改尺寸、打 Fastlane 包，是典型的低价值重复劳动。这篇文章给出完整链路：把原始截图交给 AI Agent，通过 MCP、CLI 或 API 生成确定性的商店截图与 Fastlane ZIP，输出可复现而非随机。对软件工程同学的价值在于两点：一是理解 MCP 这类 Agent 工具协议怎么接进真实工程流水线；二是学会把「发布流程」自动化，这在实习和求职中都是加分项。建议先在小项目里跑通 CLI 版本，再考虑接入 CI。",
+   "source": "DEV Community",
+   "date": "2026-12-18",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Fastlane",
+    "MCP"
+   ],
+   "diff": 2,
+   "scene": "简历加分/求职准备",
+   "value": "**把发版前的截图与打包流程自动化，同时搞懂 Agent 工具协议怎么落地**",
+   "courses": "对应《移动应用开发》《软件工程》课程，可用于课程项目的发布流程自动化实践",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "通过 MCP、CLI、API 三种方式接入 Agent",
+    "输出确定性结果，可复现而非随机生成",
+    "适合接入 CI 做发布流程自动化"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Create Google Play Screenshots & Fastlane ZIPs with an AI Agent (MCP, CLI, API)",
+   "link": "https://dev.to/wawy001/create-google-play-screenshots-fastlane-zips-with-an-ai-agent-mcp-cli-api-2baj",
+   "cover": "img/a1631.webp"
+  },
+  {
+   "id": "a1632",
+   "title": "DeepSeek 开源昇腾推理代码：用国产大模型反过来优化国产芯片",
+   "summary": "DeepSeek 开源面向昇腾的推理代码，探索用国产大模型反向优化国产芯片的算力生态路径。",
+   "content": "这条对工业软件实验班和信息安全方向的同学都有参考价值：它说明国产算力生态正在从「能跑」走向「跑得好」，而中间缺的正是懂底层推理、算子与性能调优的工程师。你不必立刻上手昇腾，但可以关注两件事：一是开源推理代码里的算子实现与内存管理思路，和《计算机组成原理》《操作系统》里的知识能对上；二是这类项目通常附带性能基准脚本，适合作为毕业设计或竞赛选题的切入点。想进国产算力相关岗位，现在开始读这类仓库比刷面经更实在。",
+   "source": "量子位",
+   "date": "2026-12-17",
+   "cat": "industry",
+   "tracks": [
+    "工业软件",
+    "通用开发"
+   ],
+   "stack": [
+    "昇腾",
+    "推理引擎"
+   ],
+   "value": "**国产算力生态缺的是懂底层推理与性能调优的人，这是明确的就业方向**",
+   "courses": "对应《计算机组成原理》《操作系统》，可作为国产算力与性能优化的拓展阅读",
+   "tags": [
+    "工业软件",
+    "行业动态",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 50,
+   "brief": [
+    "国产大模型与国产芯片开始双向优化",
+    "开源推理代码含算子实现与性能基准",
+    "适合作为毕设或竞赛选题的切入点"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/517805.html",
+   "cover": "img/a1632.webp"
+  },
   {
    "id": "a1624",
    "title": "Laravel for Rust 开放公测：异步运行时+编译期安全保障，Rust 也能写 Web 后端了",
@@ -23,7 +163,7 @@
     "通用开发",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "Laravel 风格约定迁移到 Rust，含异步运行时",
@@ -3936,139 +4076,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/EL2XLV18hFXzxo9WIqo2?utm_source=rss&utm_medium=article",
    "cover": "img/a1517.webp"
-  },
-  {
-   "id": "a1518",
-   "title": "快手 Vision 设计 Agent 的多智能体与人机协同实践｜AICon 北京",
-   "summary": "拆解设计场景下多智能体协作与人机协同的工程实践，含角色分工与协同机制。",
-   "content": "多智能体不是把几个 Agent 拼起来就行，难点在角色边界和协同协议。这场分享来自快手 Vision 设计 Agent，讲的是真实业务里多个 Agent 如何分工（理解需求、生成方案、评审修正）以及人如何介入。对前端和通用开发方向的同学，可迁移的点是：多智能体本质是一个分布式协作系统，涉及消息传递、状态同步、冲突消解，和你学的软件工程原则一脉相承。建议关注其协同协议设计，做课设若涉及多模块协作，可借用「角色+协议+仲裁」的思路组织代码。",
-   "source": "InfoQ中文",
-   "date": "2026-12-12",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "多智能体"
-   ],
-   "value": "**多智能体=分布式协作系统，用软件工程视角看就通了**",
-   "courses": "《软件工程》多模块协作设计可借鉴其角色与协议划分",
-   "tags": [
-    "行业动态",
-    "AI工具",
-    "前端开发"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "设计场景下多智能体的角色分工与协同机制",
-    "人机协同中的介入点与仲裁设计",
-    "本质是分布式协作系统，可迁移到多模块架构",
-    "适合作为多 Agent 课设的架构参考"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/PdR8vDsy5Y5CFo6zMa53?utm_source=rss&utm_medium=article",
-   "cover": "img/a1518.webp"
-  },
-  {
-   "id": "a1507",
-   "title": "Rust 几何内核实测：法兰盘 124ms 出结果，STEP/STL 精度差 2.4mm",
-   "summary": "上线 8 天涨 1.5 万星的 Rust 几何内核 0.4.6 实测：200 组布尔运算零漂移，但 STEP 解析与 STL 弦高精度仍有坑。",
-   "content": "文章作者装上 0.4.6 实测：法兰盘建模 124ms 出结果，STEP 文件里能解析出真实圆，STL 同孔弦高差 2.4mm，200 组布尔运算零漂移。对工业软件实验班的同学，这是一次难得的「CAD 内核到底难在哪」的现场教学：几何内核不是调 API，而是精确几何、布尔运算、文件格式解析三件事的硬碰硬。项目才 8 天，坑不少，正好适合拿来读源码、跑 benchmark，理解 B-Rep 与网格表示的本质差异。",
-   "source": "掘金",
-   "date": "2026-12-12",
-   "cat": "industry",
-   "tracks": [
-    "工业软件"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**亲手跑一遍几何内核，比背十页 CAD 理论更懂工业软件的难点**",
-   "courses": "对应《计算机图形学》《CAD/CAM 技术》，可作课程设计选题参考",
-   "tags": [
-    "工业软件",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "法兰盘建模 124ms，200 组布尔运算零漂移",
-    "STEP 能解析真实圆，STL 弦高差 2.4mm 暴露网格精度问题",
-    "项目仅 8 天，适合读源码理解 B-Rep 与布尔运算",
-    "可作为工业软件实验班 CAD 内核方向入门素材"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717954758020202536"
-  },
-  {
-   "id": "a1508",
-   "title": "AI 编码代理在大仓库里为何翻车：代码搜索本质是上下文预算问题",
-   "summary": "小项目里好用的 Claude Code、Cursor，指向几十万行仓库就开始乱翻文件、烧 token，根因是搜索即上下文预算分配。",
-   "content": "文章指出：AI 编码代理在小项目上体验极佳，但一旦指向几十万行的仓库，就会 grep 出 300 条命中、为「保险起见」整文件打开、四处游荡、把 token 烧光。核心洞察是把代码搜索重新定义为「上下文预算问题」——不是搜不到，而是搜到太多、不会取舍。对软件工程学生，这直接对应你写课设时怎么给 AI 喂上下文：先定位模块边界、再按符号而非文件检索、控制单次注入量。信息安全方向还可延伸思考：仓库越大，越容易把敏感配置误喂给模型。",
-   "source": "DEV Community",
-   "date": "2026-12-12",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**学会给 AI 喂对上下文，比换更强的模型更能提升编码效率**",
-   "courses": "对应《软件工程》《程序设计实践》，课设中用 AI 辅助时控制上下文",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "大仓库下 AI 代理会整文件打开、烧光 token",
-    "代码搜索应视为上下文预算分配问题",
-    "实践建议：按符号检索、限定模块边界、控制注入量",
-    "顺带提醒：别把敏感配置误喂给模型"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Why AI Coding Agents Struggle in Large Codebases (and Why Code Search Is a Context Budget Problem)",
-   "link": "https://dev.to/_gary_f8a5c9d66a48f501/why-ai-coding-agents-struggle-in-large-codebases-and-why-code-search-is-a-context-budget-problem-31m9",
-   "cover": "img/a1508.webp"
-  },
-  {
-   "id": "a1509",
-   "title": "Durable Runtime 解读：让 Agent 长任务扛住断线与崩溃的持久执行层",
-   "summary": "把 Agent 任务进度从内存搬到持久存储，任何兼容实例都能接手同一个 Turn，解决断线、崩溃、隔夜审批中断问题。",
-   "content": "真实世界的 Agent 任务常被断线、崩溃、长工具调用、隔夜审批打断。Durable Runtime 的思路是把任务进度从内存搬到持久存储，让任意兼容实例都能接手同一个 Turn，并给出五级模型与恢复边界的设计。对软件工程学生，这套「持久化执行 + 幂等恢复」的模式并不陌生——它和你写订单系统、消息队列时的状态机与补偿逻辑同源。做课设时若涉及长流程（如批量任务、审批流），可直接借鉴其恢复边界划分思路，而不是简单重试。",
-   "source": "掘金",
-   "date": "2026-12-12",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "Java"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「断点续跑」做成架构能力，是长任务系统最值钱的一课**",
-   "courses": "对应《分布式系统》《软件工程》，课设中设计任务状态持久化",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "任务进度持久化，任意实例可接手同一 Turn",
-    "提出五级模型与恢复边界设计",
-    "与订单状态机、消息补偿逻辑同源",
-    "课设长流程任务可借鉴恢复边界划分"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717879609461014591"
   }
  ],
  "jobs": [
