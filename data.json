@@ -1,6 +1,201 @@
 {
- "updatedAt": "2026-12-18 12:00",
+ "updatedAt": "2026-12-18 16:06",
  "news": [
+  {
+   "id": "a1633",
+   "title": "Agent 调用了支付接口怎么撤销？DEV 作者给出不可逆操作的补偿模式",
+   "summary": "git revert 能回滚代码，因为 Git 是封闭可逆的世界；但 Agent 调用 Stripe 扣款、发邮件、下单等外部工具后无法真正回滚，需要设计补偿事务与幂等重试。",
+   "content": "文章指出，Agent 的工具调用一旦落到真实世界（扣款、发消息、写库），就不存在“撤销键”。作者给出的思路是：为每个外部动作定义补偿操作（退款、撤回、标记作废），用幂等键防止重试造成重复扣款，并把“已执行/已补偿”状态持久化到数据库，失败时按状态机回放。对做课设或实习项目的同学，这套模式可以直接套用到“订单—支付—通知”链路：先写清每个动作的补偿路径，再谈自动重试。",
+   "source": "DEV Community",
+   "date": "2026-12-18",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "Java"
+   ],
+   "stack": [
+    "事务",
+    "幂等"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**学会给“不可逆的外部调用”设计补偿与幂等，是后端项目从能跑到可靠的分水岭。**",
+   "courses": "《数据库原理》事务与并发控制、《软件工程》需求与异常流程设计",
+   "tags": [
+    "通用开发",
+    "Java全栈",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 70,
+   "brief": [
+    "外部副作用不可逆，必须设计补偿事务而非回滚",
+    "幂等键 + 状态持久化是防重复扣款的关键",
+    "适合订单/支付/通知类课设的异常处理设计"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/debashish_ghosal/you-cant-git-revert-a-stripe-charge-undo-patterns-for-agent-actions-4ii9",
+   "cover": "img/a1633.webp"
+  },
+  {
+   "id": "a1634",
+   "title": "Quarkus 4.0 发布：升级 Vert.x 5 与 Hibernate ORM 8，新增 Quarkus Data",
+   "summary": "Quarkus 4.0 正式版带来 Vert.x 5、Hibernate ORM 8 升级，并引入 Quarkus Data 等新特性，是 Java 云原生栈的一次大版本迁移。",
+   "content": "如果你在课设或实习里用 Spring Boot 做后端，Quarkus 是值得了解的对照选项：它主打 GraalVM 原生镜像和快速启动，适合容器化部署。4.0 升级到 Vert.x 5 和 Hibernate ORM 8，意味着依赖版本、响应式 API 和 JPA 用法都有破坏性变更，迁移前要读官方迁移指南并跑通集成测试。建议做法：拿一个现有小项目试迁，记录启动时间、内存占用和编译耗时，作为简历里“云原生框架对比”的实证材料。",
+   "source": "InfoQ中文",
+   "date": "2026-12-18",
+   "cat": "industry",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Quarkus",
+    "Java"
+   ],
+   "value": "**了解主流 Java 云原生框架的大版本演进，为技术选型和迁移能力加分。**",
+   "courses": "《Java 程序设计》《软件架构》框架选型与部署实践",
+   "tags": [
+    "Java全栈",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "Vert.x 5 + Hibernate ORM 8 为主要升级点",
+    "大版本存在破坏性变更，迁移需先跑集成测试",
+    "可与 Spring Boot 做启动时间/内存对比实验"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/XaMvsNI5w0wlSpg6XtCo?utm_source=rss&utm_medium=article",
+   "cover": "img/a1634.webp"
+  },
+  {
+   "id": "a1635",
+   "title": "Cloudflare 允许网站为 AI 代理提供专用搜索端点",
+   "summary": "Cloudflare 推出让网站面向 AI 代理暴露搜索端点的能力，站点可控制哪些内容、以何种格式被代理检索。",
+   "content": "对做 Web 后端或安全方向的同学，这条新闻有两层意思：一是站点需要为机器访问设计独立的检索接口（结构化返回、限流、鉴权），而不是让爬虫直接抓页面；二是安全侧要重新审视访问控制——代理流量如何识别、如何防止被滥用成爬取通道。动手建议：在自己的课程项目里加一个 /api/search 端点，做 API Key 鉴权 + 速率限制 + 返回 JSON 摘要，再写一份“机器访问策略”说明，能同时体现后端设计与安全意识。",
+   "source": "InfoQ中文",
+   "date": "2026-12-18",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "HTTP API"
+   ],
+   "value": "**提前理解“面向机器访问的 API 设计”，是后端与安全岗位的共同加分项。**",
+   "courses": "《Web 应用开发》API 设计、《信息安全》访问控制与限流",
+   "tags": [
+    "通用开发",
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "站点可为 AI 代理提供受控的搜索端点",
+    "涉及鉴权、限流、结构化返回等后端设计",
+    "安全侧需考虑代理流量识别与防滥用"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG?utm_source=rss&utm_medium=article",
+   "cover": "img/a1635.webp"
+  },
+  {
+   "id": "a1636",
+   "title": "openJiuwen DataSwarm 登顶 BIRD-Interact，49.43 分让 AI 读懂企业数据",
+   "summary": "openJiuwen DataSwarm 在 BIRD-Interact 基准上以 49.43 分登顶，聚焦让 AI 理解企业数据库并完成交互式查询。",
+   "content": "BIRD-Interact 考的是“多轮交互下把自然语言变成正确 SQL”的能力，这正是 Text-to-SQL 类项目的核心难点：表结构理解、歧义澄清、执行结果校验。做数据库课设或数据方向简历项目的同学，可以借鉴其思路：先做 schema 检索与字段注释增强，再让模型生成 SQL 并自检执行结果，最后用基准集评估准确率。哪怕只在自己的小数据集上跑通这套流程，也比“调个 API 生成 SQL”有说服力得多。",
+   "source": "InfoQ中文",
+   "date": "2026-12-18",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "SQL",
+    "LLM"
+   ],
+   "value": "**Text-to-SQL 是数据方向最容易做出可量化成果的练手项目。**",
+   "courses": "《数据库原理》SQL 与查询优化、《人工智能导论》模型应用",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "BIRD-Interact 考察多轮交互式 Text-to-SQL",
+    "关键环节：schema 理解、歧义澄清、结果校验",
+    "可复用到数据库课设的 NL2SQL 小项目"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/9l0UJw58NipkLM7vjAMU?utm_source=rss&utm_medium=article",
+   "cover": "img/a1636.webp"
+  },
+  {
+   "id": "a1637",
+   "title": "InfoQ 2026 中国技术力量年度榜单揭晓：八大方向 120 项成果",
+   "summary": "InfoQ 发布 2026 中国技术力量年度榜单，覆盖八大方向共 120 项技术成果。",
+   "content": "榜单本身不是学习材料，但它是很好的“技术雷达”：八大方向里通常包含 AI 工程化、云原生、数据库、安全等，能帮你判断明年招聘市场上哪些技术栈在被企业真实使用。建议用法：把榜单里与你方向相关的项目列成清单，挑 2-3 个去读官方文档或开源仓库，写进简历的“技术调研”一栏；同时对照自己的课程项目，看缺的是哪一环（比如可观测性、安全加固）。",
+   "source": "InfoQ中文",
+   "date": "2026-12-18",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**把年度榜单当技术雷达用，比逐条追新闻更能指导学习和求职方向。**",
+   "courses": "《软件工程》技术选型与调研报告",
+   "tags": [
+    "行业动态",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 50,
+   "brief": [
+    "覆盖八大方向 120 项成果，可作为技术选型参考",
+    "建议挑 2-3 个相关项目读文档并写入简历",
+    "可对照自查课程项目缺失的工程环节"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/BBjKBqGSCQms4GKH83Hp?utm_source=rss&utm_medium=article",
+   "cover": "img/a1637.webp"
+  },
+  {
+   "id": "a1638",
+   "title": "夯实基础为何能提升开发效率：InfoQ 谈工程师的长期竞争力",
+   "summary": "文章讨论软件开发人员如何通过夯实计算机基础来提升自我并保持高效，强调基础能力对长期效率的支撑。",
+   "content": "这类文章容易写成鸡汤，但可以落到具体动作：把数据结构与算法、操作系统、网络、数据库四门课的核心概念，各挑一个能解释真实故障的例子（如索引失效、连接池耗尽、TCP 重传），写成一页笔记。面试时被问“为什么慢”，你能从原理讲到排查步骤，而不是只会背八股。建议配合课程实验：在数据库课设里用 EXPLAIN 分析慢查询，在网络实验里用抓包验证一次重传，把“基础”变成可展示的证据。",
+   "source": "InfoQ中文",
+   "date": "2026-12-18",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 1,
+   "scene": "求职准备",
+   "value": "**基础不是背概念，而是能把原理讲成排查步骤——这正是面试官想听的。**",
+   "courses": "《数据结构》《计算机网络》《数据库原理》综合复习",
+   "tags": [
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "把四门基础课各对应一个真实故障案例",
+    "用 EXPLAIN、抓包等实验把原理变成证据",
+    "面试回答“为什么慢”时能讲原理+排查步骤"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/TMfgGYwhhaUDdyxeTmW7?utm_source=rss&utm_medium=article",
+   "cover": "img/a1638.webp"
+  },
   {
    "id": "a1629",
    "title": "MDSS v0.5.0 开源：AI 照着内部后台直接生成 Vue 与 AntD 代码",
@@ -25,7 +220,7 @@
     "AI工具",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "带登录态抓取内部后台，保存前自动脱敏",
@@ -3873,209 +4068,6 @@
    "buzz": [],
    "link": "https://www.qbitai.com/2026/12/516721.html",
    "cover": "img/a1523.webp"
-  },
-  {
-   "id": "a1512",
-   "title": "拆解 AI Agent 一次完整运行：五个阶段与函数级代码实现",
-   "summary": "把一次 Agent 运行拆到函数级别，给出任务描述四字段、工具目录渲染、参数校验重试、两层结果校验、三个终止条件兜底的完整代码。",
-   "content": "很多人写 Agent 只会调 API 拼 prompt，一上生产就崩。这篇按阶段拆：任务描述要包含目标、约束、可用工具、输出格式四个字段；工具目录渲染决定模型能否正确选工具；参数校验与重试是第一道防线；结果校验要分两层——格式层和语义层；终止条件至少准备三个兜底，否则死循环烧钱。作者还点出一个反直觉结论：多数失败不是模型不够强，而是工具描述写得含糊。建议你照着代码手敲一遍，把每个阶段的日志打出来，比看十篇概念文章都管用。",
-   "source": "掘金",
-   "date": "2026-12-12",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "LLM Agent"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**照着代码敲一遍，你就有了能写进简历的第一个可用 Agent 骨架**",
-   "courses": "《人工智能导论》/《软件工程》课程设计可直接复用其分层结构",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 86,
-   "brief": [
-    "五阶段拆解：任务描述→工具渲染→参数校验→结果校验→终止兜底",
-    "任务描述必须含目标/约束/工具/输出格式四字段",
-    "终止条件至少三个，防死循环与 token 烧穿",
-    "反直觉结论：失败多因工具描述含糊而非模型弱"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718076392206221321"
-  },
-  {
-   "id": "a1513",
-   "title": "Spring Boot + Vue3 + TS + Redis 轻量全栈：一台 2C4G 服务器一键上线",
-   "summary": "一个周末把 Spring Boot、Vue3、TypeScript、Redis、MySQL 做成真正可访问的项目，含认证、缓存、限流、幂等。",
-   "content": "这篇的价值在于「能上线」三个字。多数教程止步于本地跑通，这里把认证（JWT + 拦截器）、缓存（Redis 缓存穿透处理）、限流（令牌桶）、幂等（防重复提交）都落到代码，最后用 Docker Compose 一键部署到 2C4G 云服务器。对软件工程专业的你，这就是一份现成的课程设计/毕业设计骨架：前端 Vue3 + TS 练类型思维，后端 Spring Boot 练分层与事务，Redis 练缓存一致性。建议先跑通再逐模块替换成自己的业务，面试时能讲清限流和幂等的实现细节，比背八股强得多。",
-   "source": "掘金",
-   "date": "2026-12-12",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "前端"
-   ],
-   "stack": [
-    "Spring Boot",
-    "Vue3"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分/求职准备",
-   "value": "**一份能真正上线演示的全栈项目，比十个本地 demo 更能打动面试官**",
-   "courses": "《Java Web 开发》/《Web 前端技术》课程设计直接套用",
-   "tags": [
-    "Java全栈",
-    "前端开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 84,
-   "brief": [
-    "前后端 + Redis + MySQL 全链路，Docker Compose 一键部署",
-    "覆盖 JWT 认证、缓存穿透、令牌桶限流、接口幂等四个高频考点",
-    "2C4G 服务器即可跑，成本低适合学生",
-    "可直接改造为课设/毕设骨架"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718005494057091107"
-  },
-  {
-   "id": "a1514",
-   "title": "长会话防降智实战：Claude Code、Codex、Antigravity 的纠偏与压缩",
-   "summary": "对照三款 AI 编程工具官方文档，拆解 Esc 打断、/rewind 双回退、/compact 定向压缩、/fork 会话分叉的实战用法。",
-   "content": "用 AI 写代码的人都有体会：聊到几十轮后模型开始「降智」，改着改着把之前对的代码改错。这篇把三款主流工具的纠偏机制对齐讲清楚：Esc 及时打断跑偏的生成；/rewind 做双回退（回退对话和回退文件）；/compact 定向压缩上下文，只保留关键决策；/fork 分叉会话，避免在错误分支上越走越远。对做课设和实习的你，这套操作能显著减少「AI 改崩代码」的时间浪费。建议今天就在你常用的工具里把 /compact 和回退练熟，这是团队协作里最容易被低估的效率技能。",
-   "source": "掘金",
-   "date": "2026-12-12",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "AI 编程工具"
-   ],
-   "diff": 1,
-   "scene": "课设/练手/求职准备",
-   "value": "**学会压缩与回退，AI 编程效率至少提升一个档位**",
-   "courses": "《软件工程》实训中用于管理 AI 辅助开发流程",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 80,
-   "brief": [
-    "三款工具横向对比：Claude Code / Codex / Antigravity",
-    "Esc 打断、/rewind 双回退、/compact 压缩、/fork 分叉四招",
-    "解决长会话「越改越错」的实际痛点",
-    "团队协作中高频使用，属效率基本功"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718018167830429730"
-  },
-  {
-   "id": "a1515",
-   "title": "AI Agent 审批通知别泄密：敏感数据如何挡在通知之外",
-   "summary": "审批门能拦住 Agent 发敏感邮件，但通知本身可能已带出完整邮件、客户记录、API Key 或附件链接。",
-   "content": "这是信息安全与管理专业该重点看的一篇。逻辑很反直觉：你加了人工审批环节，以为安全了，结果审批通知里直接贴了完整邮件正文、客户记录甚至 API Key——审批还没点，数据已经流出去了。正确做法是把通知做成「最小必要信息」：只给摘要、风险等级和操作类型，敏感内容留在受控系统内按需查看，并做脱敏与权限校验。这正好对应你课上的访问控制与数据最小化原则。做课设时如果涉及审批流，务必检查通知模板，这是真实企业里高频出问题的位置。",
-   "source": "DEV Community",
-   "date": "2026-12-12",
-   "cat": "tut",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**一个被忽视的泄露面：审批通知本身就是攻击面**",
-   "courses": "《信息安全技术》/《访问控制》课程案例可直接引用",
-   "tags": [
-    "信息安全",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "审批门不等于安全边界，通知本身可能是泄露通道",
-    "通知只给摘要+风险等级，敏感内容按需受控查看",
-    "对应数据最小化与访问控制原则",
-    "企业审批流的高频真实漏洞点"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Keep Sensitive Data Out of AI Agent Approval Notifications",
-   "link": "https://dev.to/carlos_eduardoagentgate_/keep-sensitive-data-out-of-ai-agent-approval-notifications-150b",
-   "cover": "img/a1515.webp"
-  },
-  {
-   "id": "a1516",
-   "title": "假沙箱能读宿主机文件：四个 Python 库 + 1965 个测试重做可验证链路",
-   "summary": "装了 seccomp 却仍能读宿主机文件，作者删掉重做，用四个纯 Python 库把签约到结算做成可验证的链，1956 个测试全绿。",
-   "content": "这篇对信息安全专业很有价值，因为它讲的是「你以为隔离了，其实没有」。作者最初做了个 AI 沙箱，装了 seccomp 却发现仍能读宿主机文件——典型的隔离假设失效。他删掉重做，用四个纯 Python 库把从签约到结算的每一步做成可验证的链，1956 个测试全绿，一条命令即可复验。核心方法论值得学：安全机制必须可验证，不能靠「我配了参数所以应该安全」。建议你在做安全课设时借鉴其测试驱动思路，把每条防护写成断言，而不是写文档声称安全。",
-   "source": "掘金",
-   "date": "2026-12-11",
-   "cat": "tut",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "Python"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**安全不是配置出来的，是测出来的——这套可验证思路值得抄**",
-   "courses": "《系统安全》/《操作系统》隔离机制实验可参考",
-   "tags": [
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "seccomp 配置≠真隔离，仍可读宿主机文件",
-    "用四个纯 Python 库构建可验证的签约到结算链",
-    "1956 个测试全绿，一条命令复验",
-    "方法论：安全机制必须可验证而非声称"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717879384591630346"
-  },
-  {
-   "id": "a1517",
-   "title": "数字员工 Agent 的架构设计与长期落地实践｜AICon 北京",
-   "summary": "面向持续变化的长期工作，讲数字员工 Agent 的架构设计与工程落地，而非一次性 demo。",
-   "content": "多数 Agent 教程停在「跑通一个任务」，但企业要的是能连续跑几个月、需求还在变的数字员工。这场分享聚焦长期运行场景下的架构问题：状态如何持久化、任务变更如何热更新、失败如何补偿、人机如何交接。对软件工程（含工业软件实验班）的同学，这类内容比模型参数更有迁移价值——工业软件里的工单流转、设备巡检 Agent 本质就是同一套问题。建议重点听架构分层和失败补偿部分，写进你的系统设计笔记，面试聊「你如何设计一个可靠的后台任务系统」时用得上。",
-   "source": "InfoQ中文",
-   "date": "2026-12-12",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "LLM Agent"
-   ],
-   "value": "**从「跑通一次」到「稳定跑一年」，这才是工程能力的分水岭**",
-   "courses": "《软件体系结构》/《软件工程》系统设计章节延伸阅读",
-   "tags": [
-    "行业动态",
-    "AI工具",
-    "工业软件"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "聚焦长期运行而非一次性 demo 的 Agent 架构",
-    "涉及状态持久化、任务热更新、失败补偿、人机交接",
-    "与工业软件工单流转/设备巡检场景高度同构",
-    "适合补充系统设计面试素材"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/EL2XLV18hFXzxo9WIqo2?utm_source=rss&utm_medium=article",
-   "cover": "img/a1517.webp"
   }
  ],
  "jobs": [
