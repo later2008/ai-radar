@@ -1,6 +1,167 @@
 {
- "updatedAt": "2026-12-17 16:21",
+ "updatedAt": "2026-12-18 03:19",
  "news": [
+  {
+   "id": "a1624",
+   "title": "Laravel for Rust 开放公测：异步运行时+编译期安全保障，Rust 也能写 Web 后端了",
+   "summary": "Laravel for Rust 进入公测，把 Laravel 式开发体验搬到 Rust 上，引入异步运行时与编译期安全保障。",
+   "content": "Rust 写 Web 后端一直卡在生态和上手成本上，这个项目把 Laravel 的 MVC、路由、ORM 那套约定搬到了 Rust，并配了异步运行时，编译期就能拦住内存与并发错误。对软件工程同学来说，这是很好的对比样本：同一套 Web 架构在 PHP/Java 与 Rust 下如何取舍。建议用课设里的一个小接口（如用户注册+查询）分别用 Spring Boot 和它实现一遍，对比启动耗时、内存占用和编译报错体验，写进技术选型报告。注意公测期 API 可能变动，别直接上生产。",
+   "source": "InfoQ中文",
+   "date": "2026-12-18",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 3,
+   "scene": "课设/简历加分",
+   "value": "**用一个小接口对比 Spring Boot 与 Rust 后端，是技术选型报告里最有说服力的一手数据。**",
+   "courses": "对应《Web 后端开发》《程序设计》，可作为课程设计的技术选型对比案例。",
+   "tags": [
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "Laravel 风格约定迁移到 Rust，含异步运行时",
+    "编译期安全保障可减少运行时并发/内存错误",
+    "适合做 Java 与 Rust 后端的横向对比实验"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/5iZKUCNroi0pSY4u0HXa?utm_source=rss&utm_medium=article",
+   "cover": "img/a1624.webp"
+  },
+  {
+   "id": "a1625",
+   "title": "GitHub Copilot Fusion 如何选模型：官方答疑覆盖代码评审微调、自动化与成本控制",
+   "summary": "GitHub 官方集中回答 Copilot Day 的高频问题，包括 Fusion 的模型选择逻辑、代码评审微调、自动化构建与 AI 成本可预测性。",
+   "content": "这篇是官方 FAQ，重点不在新功能而在“怎么配”：Fusion 按任务类型和成本在多个模型间路由，代码评审可以按团队规范微调，自动化流程能接进 CI，还讲了如何让 AI 调用成本可预测。对做课设和毕业设计的同学，最实用的是把 Copilot 接进 GitHub Actions 做 PR 自动评审，并设置预算上限，避免团队协作时账单失控。建议在自己的小组项目里开一个仓库试跑，记录评审建议的采纳率，作为工程实践报告的素材。",
+   "source": "GitHub Blog",
+   "date": "2026-12-17",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "GitHub Actions"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**把 AI 评审接进 CI 并设预算上限，是小组项目里最容易被面试官追问的工程细节。**",
+   "courses": "对应《软件工程》《软件测试》，可用于团队项目的持续集成与代码评审环节。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "Fusion 按任务与成本自动路由多个模型",
+    "代码评审可按团队规范微调并接入自动化流程",
+    "提供 AI 调用成本可预测的配置方法"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+   "link": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+   "cover": "img/a1625.webp"
+  },
+  {
+   "id": "a1626",
+   "title": "762 秒出招 94 次、攻击暴涨 800%：亚马逊云科技提出「纵深信任」应对自动化攻击",
+   "summary": "攻击频率暴涨 800%，762 秒内 94 次出招，亚马逊云科技以「纵深信任」思路回应云上自动化攻击。",
+   "content": "这条对信息安全与管理专业最直接：攻击已从人工渗透变成高频自动化脚本，单点防护（WAF、防火墙）扛不住，需要身份、网络、工作负载多层校验的「纵深信任」。建议在《网络安全》实验里复现：用脚本对靶机做高频登录尝试与目录扫描，观察限流、验证码、异常检测各自拦下多少，再评估多层叠加后的拦截率。写进实验报告时，重点分析“检测延迟”和“误报率”的权衡，这正是企业安全岗面试常问的点。",
+   "source": "量子位",
+   "date": "2026-12-17",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**在靶场量化多层防护的拦截率与误报率，比背概念更能打动安全岗面试官。**",
+   "courses": "对应《网络安全技术》《渗透测试》，可作为攻防实验的案例与报告分析框架。",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "攻击自动化、高频化，单点防护失效",
+    "纵深信任强调身份、网络、工作负载多层校验",
+    "可在靶场复现高频攻击并统计拦截率与误报率"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/517698.html",
+   "cover": "img/a1626.webp"
+  },
+  {
+   "id": "a1627",
+   "title": "Hugging Face 推出容器仓库：OCI 镜像与模型统一托管，部署链路更短",
+   "summary": "Hugging Face 上线容器仓库，支持托管 OCI 镜像与模型，模型与运行环境可在同一平台管理。",
+   "content": "以前模型在 HF、镜像在 Docker Hub，部署要跨两个平台配凭证。现在 OCI 镜像和模型可以放在同一个仓库，拉取、版本对齐、权限管理都统一了。对做 AI 相关课设的同学，最实际的用法是：把推理服务打成镜像推到 HF 容器仓库，再在服务器上 docker pull 直接跑，省掉自建 registry 的麻烦。建议在《云计算/容器技术》实验里对比自建 Harbor 与它的差异，重点看镜像大小、拉取速度和私有仓库权限，写进部署文档。",
+   "source": "InfoQ中文",
+   "date": "2026-12-18",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Docker"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**把推理服务打成镜像统一托管，是课设部署环节最省事的一次升级。**",
+   "courses": "对应《云计算与容器技术》，可用于模型服务部署实验。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "OCI 镜像与模型可在同一平台托管",
+    "减少跨平台凭证与版本对齐成本",
+    "适合替代自建 registry 做课设部署"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/ofixbeYa8lkBqSaSxvZB?utm_source=rss&utm_medium=article",
+   "cover": "img/a1627.webp"
+  },
+  {
+   "id": "a1628",
+   "title": "AnySearch 升级代码搜索：覆盖 2.5 亿+ 真实源码，可直接搜开源项目实现",
+   "summary": "AI 搜索产品 AnySearch 升级代码搜索能力，覆盖 2.5 亿+ 真实源码，支持按代码片段检索开源实现。",
+   "content": "写课设卡在“这个功能别人怎么实现的”时，通用搜索引擎给的多是博客二手结论。代码搜索能直接命中真实仓库里的实现片段，覆盖 2.5 亿+ 源码，适合查 API 用法、找相似项目结构、对比不同写法。建议用法：把报错信息或关键函数名丢进去，限定语言和仓库，优先看 star 高、近期有提交的项目；找到后别照抄，读它的目录结构和异常处理，再自己重写一遍。注意核对许可证，课程项目引用开源代码要注明来源。",
+   "source": "量子位",
+   "date": "2026-12-17",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**卡壳时用它找真实实现而不是二手博客，能显著缩短课设调试时间。**",
+   "courses": "对应《程序设计》《软件工程》，可用于课程设计与开源代码调研。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "覆盖 2.5 亿+ 真实源码，可按片段检索",
+    "适合查 API 用法、找相似项目结构",
+    "引用时需核对开源许可证并注明来源"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/517687.html",
+   "cover": "img/a1628.webp"
+  },
   {
    "id": "a1621",
    "title": "OpenCode 弃用 Electron 改用原生 Rust：最高快 100 倍，内存仅 40MB",
@@ -26,7 +187,7 @@
     "前端开发",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "Electron → 原生 Rust 的迁移路径与收益数据",
@@ -3908,175 +4069,6 @@
    ],
    "buzz": [],
    "link": "https://juejin.cn/post/7717879609461014591"
-  },
-  {
-   "id": "a1510",
-   "title": "企业 Agent 规模化生产的沙箱运行时：部署、状态与成本治理",
-   "summary": "AICon 分享企业级 Agent 沙箱运行时的部署形态、状态管理与成本治理实践，关注规模化落地而非单点 Demo。",
-   "content": "分享聚焦企业 Agent 规模化生产中的沙箱运行时：如何部署隔离环境、如何管理会话与工具状态、如何做成本治理。对信息安全与管理专业尤其相关——沙箱本身就是安全边界，Agent 能执行代码、访问网络，隔离策略、权限收敛、资源配额就是必修课。软件工程同学则可从「成本治理」看到工程化的另一面：不是跑通就行，还要算清每次调用的资源账。适合作为毕业设计或实习面试中「你如何安全地让 AI 执行代码」这类问题的答题素材。",
-   "source": "InfoQ中文",
-   "date": "2026-12-12",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**懂沙箱隔离与成本治理，才敢把 Agent 放进生产环境**",
-   "courses": "对应《信息安全技术》《系统安全》，毕设可参考隔离与配额设计",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "沙箱运行时涉及部署隔离、状态管理、成本治理",
-    "沙箱即安全边界，权限收敛与资源配额是重点",
-    "适合回答「如何安全让 AI 执行代码」类面试题",
-    "可作为毕设或实习项目的架构参考"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/5175ki1D34fEiKI2DBkY?utm_source=rss&utm_medium=article"
-  },
-  {
-   "id": "a1511",
-   "title": "多平台同步工具三种技术路线对比：云端托管、桌面客户端、浏览器扩展",
-   "summary": "拆解多平台内容同步的三条主流路线、账号安全边界与四条选型避坑标准，附浏览器端多形态工作流实践。",
-   "content": "文章把多平台同步工具拆成云端托管、桌面客户端、本机浏览器扩展三条路线，逐一分析账号安全边界，并给出四条选型避坑标准。对前端方向的同学，这是浏览器扩展开发（manifest、content script、跨域与存储）的实战案例；对信息安全方向，则是「凭据存在哪、谁能读到」的威胁建模练习。做课设想加个「一键同步」功能时，先看这篇能少踩坑：别把 token 明文塞进 localStorage，也别默认扩展权限越大越好。",
-   "source": "掘金",
-   "date": "2026-12-11",
-   "cat": "tut",
-   "tracks": [
-    "前端",
-    "信息安全"
-   ],
-   "stack": [],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**同步工具选型先看安全边界，别让 token 明文躺在 localStorage**",
-   "courses": "对应《Web 前端开发》《信息安全技术》，课设做同步功能时参考",
-   "tags": [
-    "前端开发",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "三条路线：云端托管、桌面客户端、浏览器扩展",
-    "重点分析账号安全边界与凭据存放位置",
-    "给出四条选型避坑标准",
-    "前端可学扩展开发，安全可练威胁建模"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7717885604922785811"
-  },
-  {
-   "id": "a1501",
-   "title": "Claude Duet 全量上线：Opus 5.5 原生、可指挥 Claude Code 的云端开发环境",
-   "summary": "Anthropic 把 Claude Duet 全量开放，基于 Opus 5.5，内置云电脑并可直接调度 Claude Code，接入 1.5 万个插件。",
-   "content": "这次更新对写代码的人最直接的变化是：AI 不再只是聊天窗口，而是一个带云主机、能跑命令、能调插件的执行环境。你可以在里面让 Claude Code 直接改仓库、跑测试、装依赖，相当于把「AI 结对编程」从 IDE 里搬到云端沙箱。建议软件工程的同学拿一个课设仓库试一遍：先让它读项目结构，再让它写一个模块并跑通单元测试，观察它如何拆任务、如何回滚错误。注意云环境里的密钥和数据库连接要单独隔离，别把生产配置丢进去。",
-   "source": "量子位",
-   "date": "2026-12-11",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Claude Code"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**提前熟悉「云端 AI 开发环境」这一新形态，比只会用聊天框写代码更有竞争力**",
-   "courses": "《软件工程》《Web 应用开发》课设中用它做代码生成与测试闭环",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 86,
-   "brief": [
-    "Opus 5.5 原生驱动，支持 1.5 万插件",
-    "自带云电脑，可调度 Claude Code 执行命令",
-    "适合验证 AI 结对编程的真实工作流"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/12/516515.html"
-  },
-  {
-   "id": "a1502",
-   "title": "3 秒审计 Cursor/Claude Desktop 的 mcp.json：5 类密钥泄露模式",
-   "summary": "MCP 配置文件里常明文存放 API Key 与本地路径，stackguard 工具可快速扫描出泄露风险。",
-   "content": "用 Cursor、Claude Desktop、Windsurf 接 MCP 服务器的同学，你的 ~/.cursor/mcp.json 或 claude_desktop_config.json 里很可能躺着明文 token、内网地址、本地绝对路径。这类文件一旦被同步到网盘、提交进 Git 或截图发群，就是实打实的凭据泄露。信息安全方向的同学可以把它当一次小型安全审计练习：先手工列出配置文件中的敏感字段，再用工具交叉验证，最后写一份「配置类凭据管理规范」——用环境变量注入、加 .gitignore、定期轮换。这正是《信息安全管理》里资产与凭据管理的落地场景。",
-   "source": "DEV Community",
-   "date": "2026-12-11",
-   "cat": "tool",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "MCP"
-   ],
-   "diff": 1,
-   "scene": "课设/求职准备",
-   "value": "**一次真实可复现的凭据泄露审计，直接对应安全岗面试常问题**",
-   "courses": "《信息安全管理》《网络安全》中做配置审计与凭据管理实验",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "MCP 配置文件常含明文 API Key 与内网地址",
-    "可 3 秒扫描出 5 类泄露模式",
-    "练习点：凭据管理规范与 .gitignore 策略"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Auditing Cursor & Claude Desktop mcp.json in 3 Seconds: 5 Live Leak Patterns (@oriancy/stackguard@0.3.3)",
-   "link": "https://dev.to/oriancy/auditing-cursor-claude-desktop-mcpjson-in-3-seconds-5-live-leak-patterns-5edf",
-   "cover": "img/a1502.webp"
-  },
-  {
-   "id": "a1503",
-   "title": "为什么 LLM 编码 Agent 反复发送同一段上下文：长会话的 token 浪费与优化",
-   "summary": "长跑 AI 编码会话中，Agent 会重复把同一文件内容塞进上下文，导致成本上升、效果下降。",
-   "content": "作者拆解了一个很实际的问题：编码 Agent 在长会话里反复读取同一源文件、重复粘贴相同上下文，既烧 token 又稀释注意力。对做 AI 应用开发的同学，这是理解「上下文管理」的最佳切口。你可以自己写个小实验：记录一次多轮编码会话的请求体，统计重复片段占比，再尝试用文件摘要、增量 diff、缓存命中三种策略优化，对比 token 消耗。这直接对应《数据结构》里的去重思路和《软件工程》里的性能度量，也是后端/平台岗面试里「你怎么控制大模型调用成本」的答案素材。",
-   "source": "DEV Community",
-   "date": "2026-12-11",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "LLM"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**掌握上下文成本控制，是 AI 应用开发岗的硬技能**",
-   "courses": "《软件工程》性能度量与《数据结构》去重思想结合实践",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "长会话重复上下文导致成本与效果双输",
-    "可自建实验统计重复片段占比",
-    "优化方向：摘要、增量 diff、缓存"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Why LLM Coding Agents Keep Sending the Same Context Over and Over",
-   "link": "https://dev.to/tahaghafuri/why-llm-coding-agents-keep-sending-the-same-context-over-and-over-375e",
-   "cover": "img/a1503.webp"
   }
  ],
  "jobs": [
