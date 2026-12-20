@@ -1,6 +1,144 @@
 {
- "updatedAt": "2026-12-20 11:40",
+ "updatedAt": "2026-12-20 23:37",
  "news": [
+  {
+   "id": "a1662",
+   "title": "思科防火墙 CVSS 10.0 漏洞正被在野利用：未认证即可 root 执行任意代码",
+   "summary": "思科 Secure Firewall ASA/FTD 曝出 CVSS 10.0 严重漏洞，源于 HTTP 请求处理中的缓冲区问题，攻击者无需认证即可触发 DoS 或以 root 权限执行任意代码，且已被实际利用。",
+   "content": "这个漏洞值得信息安全与管理专业的同学立刻关注：CVSS 10.0 意味着最坏情况，攻击路径是发送特制 HTTP 请求，不需要任何账号密码。对课程来说，它正好是「缓冲区溢出与输入验证」的活教材——你可以对照漏洞描述，在实验环境里复现一个简化的 HTTP 解析缓冲区越界 demo，理解为什么长度校验和边界检查不能省。实操层面：如果你在课程实验或实习中接触过防火墙、VPN 网关，先确认 ASA/FTD 版本并打补丁；写进简历时，可以把它作为「漏洞响应流程」案例，说明你如何做资产盘点、版本比对和修复验证。",
+   "source": "Solidot",
+   "date": "2026-12-18",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "防火墙",
+    "漏洞响应"
+   ],
+   "value": "**一个 CVSS 10.0 的真实在野漏洞，是理解缓冲区溢出与应急响应的最佳教材。**",
+   "courses": "对应《网络安全》《操作系统安全》中的缓冲区溢出与漏洞管理章节，可用于实验复现与应急响应演练。",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "CVSS 10.0，未认证远程利用，可 root 执行任意代码",
+    "根因是 HTTP 请求处理中的缓冲区边界问题",
+    "已被在野利用，需尽快核对 ASA/FTD 版本并打补丁",
+    "适合作为缓冲区溢出与漏洞响应流程的课程案例"
+   ],
+   "buzz": [],
+   "link": "https://www.solidot.org/story?sid=86209"
+  },
+  {
+   "id": "a1663",
+   "title": "Agent 开发基础设施调研：循环同质化与边界归属，附源码实证",
+   "summary": "一篇系统梳理 Agent 开发基础设施的长文，用三轴框架分析各家 Agent 循环的同质化问题与工具/上下文边界归属，并给出 GitHub 仓库与源码层面的实证。",
+   "content": "如果你在做课设或准备 Agent 方向实习，这篇比大多数「Agent 入门」文章更有用。它不教你调 API，而是拆解一个 Agent 框架真正要做的工程决策：循环怎么组织、工具调用边界归谁管、上下文与状态如何切分。作者用三轴框架横向对比多个开源项目，并附源码位置，你可以顺着它去读真实仓库，而不是只看 README。建议用法：挑一个你熟悉的框架（比如 LangGraph 或同类），对照文章的三轴逐项标注它的实现，写成一篇对比笔记——这比复述概念更能体现工程理解，也适合放进简历项目描述。",
+   "source": "掘金",
+   "date": "2026-12-20",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Agent",
+    "开源框架"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**把「会用 Agent」升级为「能读懂 Agent 框架源码」，是求职时拉开差距的关键。**",
+   "courses": "对应《软件工程》《人工智能导论》中的系统设计与架构分析，可作为课程报告或毕业设计的调研材料。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "用三轴框架拆解 Agent 循环与工具边界归属",
+    "附 GitHub 仓库与源码实证，可顺着读真实实现",
+    "适合做框架对比笔记，作为课设或简历项目素材",
+    "关注工程决策而非 API 调用教程"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7720906105161269248"
+  },
+  {
+   "id": "a1664",
+   "title": "REA 与 T3 Code：能读二进制的 Agent、手机审批的编码控制面与红队 Agent",
+   "summary": "DEV 社区盘点 12 月下旬 GitHub 趋势：本地 MCP 驱动的逆向工程 Agent、手机端审批的编码控制面、自主红队 Agent，以及大规模开放数据项目。",
+   "content": "这篇趋势盘点里有两个方向对信息安全与管理专业特别对口：一是通过本地 MCP 让 Agent 读二进制、做逆向分析，二是自主红队 Agent 做安全审计。它们说明 Agent 正在从「写代码助手」变成「安全工具链的一环」。你可以这样用：选一个开源项目跑起来，用它在 CTF 或课程靶机上做一次二进制分析或漏洞排查，记录 Agent 给出的结论哪些可信、哪些需要人工复核——这种「人机协同审计」的实践经历，比单纯刷题更能写进求职材料。注意：红队类工具只在授权靶场使用，别碰真实目标。",
+   "source": "DEV Community",
+   "date": "2026-12-20",
+   "cat": "tool",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "MCP",
+    "Agent"
+   ],
+   "diff": 3,
+   "scene": "练手/求职准备",
+   "value": "**把 Agent 当安全审计助手用一次，比刷十道题更能证明你的工程与安全意识。**",
+   "courses": "对应《信息安全导论》《逆向工程》中的二进制分析与安全审计实验，可用于靶场实践。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "本地 MCP 驱动的二进制分析 Agent 正在走红",
+    "手机端审批的编码控制面，适合远程协作场景",
+    "自主红队 Agent 可辅助安全审计，但须在授权靶场使用",
+    "建议做一次人机协同审计实践并记录可信度"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Agents That Read Binaries, Run From Your Phone & Audit Red Teams: REA (505K Stars) & T3 Code",
+   "link": "https://dev.to/jhparmar/agents-that-read-binaries-run-from-your-phone-audit-red-teams-rea-505k-stars-t3-code-10o1",
+   "cover": "img/a1664.webp"
+  },
+  {
+   "id": "a1665",
+   "title": "知语言 zhi 0.1.59 发布：手写完整编译链路、不依赖 LLVM、支持无限级自举",
+   "summary": "知语言进入 0.1 主线，发布 0.1.59，坚持「小而显式、安全可自举」设计，手写编译链路且不依赖 LLVM，本次修复多后端边界、导入与符号解析问题。",
+   "content": "对软件工程（含工业软件实验班）的同学，这是一个难得的「小而完整」的编译器学习样本。它不依赖 LLVM，编译链路全部手写，还支持自举——意味着你可以从词法、语法、语义到代码生成一路读下去，而不必先啃庞大的 LLVM 生态。建议用法：把它的源码作为《编译原理》课程设计的参考实现，挑一个后端或诊断信息模块做二次开发；或者对比它与你课设用的语言在符号解析、导入机制上的差异，写一份分析报告。工业软件方向的同学也可以关注它的「显式、安全」设计取向，这与工业场景对确定性的要求是一致的。",
+   "source": "开源中国",
+   "date": "2026-12-20",
+   "cat": "stack",
+   "tracks": [
+    "工业软件",
+    "通用开发"
+   ],
+   "stack": [
+    "编译器",
+    "自举"
+   ],
+   "value": "**一个不依赖 LLVM 的自举编译器，是读懂编译全链路最省力的入口。**",
+   "courses": "对应《编译原理》课程设计与《程序设计语言》课程，可作为参考实现或二次开发对象。",
+   "tags": [
+    "工业软件",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "0.1 主线首个版本，修复多后端边界与符号解析问题",
+    "手写完整编译链路，不依赖 LLVM，适合逐层阅读",
+    "支持无限级自举，是编译原理课设的优质参考实现",
+    "「小而显式、安全」的设计取向贴近工业软件需求"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504406"
+  },
   {
    "id": "a1656",
    "title": "Bun 1.5 发布：不用 Rust 重写，JS 运行时性能再提速",
@@ -24,7 +162,7 @@
     "前端开发",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "Bun 1.5 选择不重写为 Rust，继续优化 JS 运行时",
@@ -3907,146 +4045,47 @@
    "link": "https://stass.github.io/webcadr/"
   },
   {
-   "id": "a1540",
-   "title": "Spring Cloud Function 新漏洞：用 ZoomEye 摸清自家 Spring Boot 暴露面",
-   "summary": "围绕 Spring Cloud Function 安全公告，演示如何用网络空间测绘（ZoomEye）定位暴露在公网的 Spring Boot 应用与管理端点。",
-   "content": "Spring Boot 项目常把 actuator 管理端点、网关路由、公开 API 一起暴露，依赖图却藏在后面。这篇以 Spring Cloud Function 的漏洞公告为引子，讲怎么用 ZoomEye 按指纹（如 Whitelabel 错误页、/actuator 路径、特定响应头）筛出目标资产，再判断哪些是自家或课程项目里真实存在的暴露面。对信息安全与管理专业的同学，这是一套可复用的「资产测绘→指纹识别→暴露面收敛」流程；对软件工程同学，则提醒你写 Spring Boot 时别把 actuator 全量开放、别把管理端口和业务端口混用。动手时可在本地起一个 Spring Boot 服务，改配置对比暴露前后的指纹差异。",
-   "source": "DEV Community",
-   "date": "2026-12-14",
-   "cat": "tut",
-   "tracks": [
-    "信息安全",
-    "Java"
-   ],
-   "stack": [
-    "Spring Boot",
-    "ZoomEye"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**把「资产测绘+暴露面收敛」变成可写进简历的安全实操流程**",
-   "courses": "对应《Web 安全》《Java Web 开发》，课设中检查自己项目的 actuator 暴露情况",
+   "id": "wk-20261214",
+   "title": "【AI风向标周报】第1期（12.14-12.20）",
+   "summary": "本周精选：OpenCode 弃用 Electr、Java 近期资讯：JDK 28 进等 5 条资讯；等 0 个岗位；3 个实用工具，一文看完本周重点。",
+   "content": "本周共精选 5 条行业资讯、0 个岗位、3 个实用工具。\n\n【本周精选资讯】\n1. OpenCode 弃用 Electron 改用原生 Rust：最高快 100 倍，内存仅 40MB\n   客户端性能优化不是玄学，框架选型直接决定内存与启动速度，值得在课设里做一次实测对比。\n   原文：https://opencode.ai/changelog/v2.6.0\n2. Java 近期资讯：JDK 28 进入稳定阶段，JDK 29 专家组成立\n   用版本节奏表判断哪些 Java 特性值得学、哪些该避开。\n   原文：https://www.infoq.cn/article/O0Yd1Dw1RZ6Ak4M9NIfC?utm_source=rss&utm_medium=article\n3. Kiro 从 AI IDE 走向 Agentic 工程系统：AI 编程工具的下一个形态\n   理解 AI 编程工具如何进入真实工程流程，比只会写 prompt 更有竞争力。\n   原文：https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26?utm_source=rss&utm_medium=article\n4. Java 开源企业级 Agent 框架 EnterpriseAgentFramework：按员工权限操作 ERP/CRM/OA\n   读懂企业级 Agent 的权限与审计设计，是 Java 后端求职和工业软件方向都能直接复用的项目素材。\n   原文：https://github.com/w8123/EnterpriseAgentFramework\n5. 思科防火墙 CVSS 10.0 漏洞正被在野利用：未认证即可 root 执行任意代码\n   一个 CVSS 10.0 的真实在野漏洞，是理解缓冲区溢出与应急响应的最佳教材。\n   原文：https://www.solidot.org/story?sid=86209\n\n【本周精选岗位】\n\n\n【本周实用工具】\n1. Vue3 computed 缓存到底何时失效？三层依赖链实测拆解\n   把 Vue3 响应式原理从「背结论」变成「讲得清」，前端面试直接加分\n   获取：https://juejin.cn/post/7718754917670961202\n2. Spring Boot 3 微服务鉴权排障：WebFlux 冲突、/**/pay 被吞成 401、公开支付越权与 Refresh Token 轮换\n   把微服务鉴权最常见的四个坑一次讲透，面试和项目排障都能直接用。\n   获取：https://juejin.cn/post/7719048320682328074\n3. 手写最小 Agent：用 Node.js 从零实现 ReAct 循环，不靠 LangChain\n   亲手写一遍 Agent 循环，比调框架更能让你在面试里讲清楚原理\n   获取：https://juejin.cn/post/7718643211417370624\n\n完整内容可在站内按标签筛选查看；周报自动归档于「周报汇总」分类。",
+   "source": "AI风向标·编辑部",
+   "date": "2026-12-20",
+   "cat": "weekly",
    "tags": [
-    "信息安全",
-    "Java全栈",
+    "周报汇总",
+    "求职就业",
+    "AI工具",
     "行业动态"
    ],
    "featured": false,
-   "heat": 72,
+   "heat": 99,
    "brief": [
-    "用指纹识别定位公网 Spring Boot 资产",
-    "actuator 管理端点是最常见的暴露面",
-    "本地起服务对比暴露前后指纹差异",
-    "可复用为资产测绘类课设流程"
+    "精选资讯 Top5：OpenCode 弃用 Electron 改用原生 Rust：最高快 100 倍，内存仅 40MB",
+    "精选岗位 Top0：—",
+    "实用工具 Top3：Vue3 computed 缓存到底何时失效？三层依赖链实测拆解"
    ],
-   "buzz": [],
-   "link": "https://dev.to/johnettwawers/spring-boot-in-zoomeye-scoping-application-surfaces-around-a-spring-cloud-function-advisory-2ojf",
-   "cover": "img/a1540.webp"
-  },
-  {
-   "id": "a1541",
-   "title": "用 Claude Code 驱动手机自动化：adb+uiautomator 的老路可以省了",
-   "summary": "介绍让 AI Agent 直接操作安卓手机的做法，对比手搓 adb+uiautomator 脚本的传统方案。",
-   "content": "移动端自动化传统做法是开 USB 调试、dump 元素树、把坐标硬编码进脚本，界面一改就全废。这篇讲的是把手机交给 AI Agent（如 Claude Code 接上移动端控制能力），由模型读屏、决策、点击，脚本从「写死坐标」变成「描述目标」。对软件工程和信息安全专业都有用：前者可做自动化测试、课设演示、RPA 小工具；后者可了解自动化工具在 App 上的能力边界与风险。上手建议先在模拟器里跑通一条「打开 App→搜索→截图」的链路，再评估稳定性与耗时，别一上来就接真机。注意合规：只操作自己的设备和应用。",
-   "source": "掘金",
-   "date": "2026-12-14",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Claude Code",
-    "adb"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**用 AI Agent 替代硬编码坐标，做移动端自动化测试与 RPA 小工具**",
-   "courses": "对应《移动应用开发》《软件测试》，课设里做自动化测试脚本",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "对比 adb+uiautomator 手搓与 AI Agent 方案",
-    "从写死坐标转向描述目标，抗界面改动",
-    "先在模拟器跑通最小链路再接真机",
-    "只操作自有设备，注意合规"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718427401761603622",
-   "cover": "img/a1541.webp"
-  },
-  {
-   "id": "a1542",
-   "title": "多机拼成 Agent 集群：Codex、Claude、Antigravity 协同干活",
-   "summary": "讲如何把多台电脑组成 Agent 集群，让多个编码 Agent 分工协同，适合有闲置设备的同学折腾。",
-   "content": "ADE（Agentic Development Environment）类工具火了之后，一个自然想法是：把宿舍的旧笔记本、实验室机器拼成一个 Agent 集群，让 Codex 写后端、Claude 审代码、另一个 Agent 跑测试。这篇记录了具体搭法和踩坑。对软件工程学生，价值在于理解「任务拆分→分发→汇总」的工程化思路，这和你写多线程任务调度、CI 流水线是同一套思维；对工业软件实验班，可类比多工位协同。建议先在两台机器上跑通「一个 Agent 改代码、另一个跑测试并回报」的最小闭环，再谈扩展。注意别把密钥和私有代码随手丢给不受控的机器。",
-   "source": "掘金",
-   "date": "2026-12-13",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Codex",
-    "Claude Code"
-   ],
-   "diff": 3,
-   "scene": "练手/简历加分",
-   "value": "**把多 Agent 协同当成分布式任务调度来练，理解工程化拆解**",
-   "courses": "对应《软件工程》《操作系统》，课程设计里借鉴任务分发思路",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "多机 Agent 分工：写码/审查/测试",
-    "核心是任务拆分与结果汇总的工程思维",
-    "先两台机器跑通最小闭环",
-    "注意密钥与私有代码的边界"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718419354594000923"
-  },
-  {
-   "id": "a1543",
-   "title": "前端周刊 158 期：TypeScript 7.1 RC、ESM 生态普及、React 工具盘点",
-   "summary": "一周前端动态汇总，重点看 TypeScript 7.1 RC 与 ESM 生态变化对现有项目的影响。",
-   "content": "这期周刊信息密度不错，值得花十分钟扫一遍：TypeScript 7.1 RC 涉及编译性能与类型检查的调整，升级前先看 breaking change；ESM 生态进一步普及，意味着你课设里还在用 CommonJS 的 require 写法该考虑迁移了，尤其是打包配置和 package.json 的 type 字段。React 十大工具部分适合做课设选型参考。建议的用法：挑一条和你当前项目相关的（比如 TS 升级或 ESM 迁移），在本地小项目里试一遍，把踩坑记录写进笔记——面试聊「你踩过什么坑」时这就是素材。别整期收藏了事。",
-   "source": "掘金",
-   "date": "2026-12-14",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "TypeScript",
-    "React"
-   ],
-   "diff": 1,
-   "scene": "课设/求职准备",
-   "value": "**用一条 TS/ESM 迁移实操，攒下面试可讲的踩坑素材**",
-   "courses": "对应《Web 前端开发》，课设中评估依赖升级影响",
-   "tags": [
-    "前端开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "TS 7.1 RC 升级前先查 breaking change",
-    "ESM 普及，CommonJS 项目该规划迁移",
-    "React 工具盘点可作课设选型参考",
-    "挑一条动手试，记录踩坑"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718610604923600937"
+   "link": "",
+   "cover": "img/a1621.webp",
+   "weekly": {
+    "issue": 1,
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "news": [
+     "a1621",
+     "a1594",
+     "a1601",
+     "a1649",
+     "a1662"
+    ],
+    "jobs": [],
+    "tools": [
+     "a1547",
+     "a1566",
+     "a1546"
+    ]
+   },
+   "pinned": true
   }
  ],
  "jobs": [
