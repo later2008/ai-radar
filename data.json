@@ -1,6 +1,181 @@
 {
- "updatedAt": "2026-12-20 23:37",
+ "updatedAt": "2026-12-20 17:42",
  "news": [
+  {
+   "id": "a1666",
+   "title": "用 Rust 写爬虫：rupirate-crawler 处理队列、重定向与 robots.txt",
+   "summary": "一个面向文档站点抓取的 Rust 爬虫库，内置队列、链接提取、重定向处理和礼貌延迟，适合做站内搜索索引或链接审计。",
+   "content": "如果你要抓一个文档站的全部页面——检查死链、建搜索索引或审计发布内容——自己从零写爬虫要处理队列、链接提取、重定向、robots.txt 和礼貌延迟。rupirate-crawler 把这些封装成库，你只需配置入口 URL 和抓取规则。对软件工程同学来说，这是很好的练手项目：用 Rust 写一个命令行工具，抓取学院官网或课程文档站，输出死链报告。建议先读它的源码结构，理解异步任务队列和 URL 规范化，再尝试扩展一个自定义解析器。",
+   "source": "DEV Community",
+   "date": "2026-12-20",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**用 Rust 写一个能实际运行的爬虫工具，比刷教程更能写进简历。**",
+   "courses": "对应《程序设计基础》或《Web 开发》课程设计，可作为爬虫与网络编程的实践项目。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 62,
+   "brief": [
+    "封装队列、链接提取、重定向与礼貌延迟",
+    "适合文档站死链检查与搜索索引构建",
+    "可扩展自定义解析器，适合作为 Rust 练手项目"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "rupirate: A small web crawler for Rust with rupirate-crawler",
+   "link": "https://dev.to/saadmajeed/rupirate-a-small-web-crawler-for-rust-with-rupirate-crawler-2p9g",
+   "cover": "img/a1666.webp"
+  },
+  {
+   "id": "a1667",
+   "title": "robots.txt 解析与生成：rupirate-robots-txt 库实践",
+   "summary": "Rust 库 rupirate-robots-txt 提供 robots.txt 的解析、规则检查和生成能力，帮助爬虫在抓取前判断 URL 是否被允许。",
+   "content": "爬虫抓取前要先问一句：这个站点允许我抓这个 URL 吗？答案藏在 robots.txt、页面 meta 标签和 HTTP 头三处。rupirate-robots-txt 把 robots.txt 的解析、规则匹配和生成封装成 Rust 库，你可以直接在自己的爬虫里调用。信息安全与管理专业的同学尤其值得看：robots.txt 是站点访问控制的第一道约定，理解它的解析逻辑有助于做合规爬虫和安全审计。建议配合上一个爬虫库一起用，写一个「先查 robots.txt 再抓取」的小工具，作为课程实验。",
+   "source": "DEV Community",
+   "date": "2026-12-20",
+   "cat": "tool",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**理解 robots.txt 的解析规则，是写合规爬虫和做安全审计的基本功。**",
+   "courses": "对应《网络安全》或《Web 安全》课程，可用于爬虫合规性与访问控制实验。",
+   "tags": [
+    "信息安全",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "提供 robots.txt 解析、规则检查与生成",
+    "爬虫抓取前判断 URL 是否被允许",
+    "适合做合规爬虫与站点访问控制实验"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "rupirate: Parse, check, and generate robots.txt in Rust with rupirate-robots-txt",
+   "link": "https://dev.to/saadmajeed/rupirate-parse-check-and-generate-robotstxt-in-rust-with-rupirate-robots-txt-23kc",
+   "cover": "img/a1667.webp"
+  },
+  {
+   "id": "a1668",
+   "title": "Uber 如何用模块化架构和隔离集群重构广告市场系统",
+   "summary": "Uber 通过模块化架构与隔离式集群重构广告市场，解决大规模系统的耦合与扩展问题，是分布式系统设计的实战案例。",
+   "content": "Uber 的广告市场系统涉及竞价、投放、计费等多个高并发模块，原有架构耦合严重。这次重构把系统拆成模块化组件，并用隔离式集群限制故障影响范围。对软件工程同学来说，这是很好的架构阅读材料：重点看它如何划分服务边界、如何用隔离集群做故障隔离、以及模块化带来的部署与扩展收益。建议对照《软件架构》或《分布式系统》课程中的微服务与容错设计章节来读，尝试画出它的服务拆分图，作为课设架构设计的参考。",
+   "source": "InfoQ中文",
+   "date": "2026-12-20",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "Java"
+   ],
+   "stack": [],
+   "diff": 3,
+   "scene": "求职准备",
+   "value": "**读大厂架构重构案例，比背微服务概念更能应对架构设计面试。**",
+   "courses": "对应《软件架构》或《分布式系统》课程，可作为服务拆分与容错设计的案例分析。",
+   "tags": [
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "模块化拆分广告市场的高并发组件",
+    "隔离式集群限制故障影响范围",
+    "可作为微服务拆分与容错设计的阅读案例"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/7QwoNFONhuBDGP4amrPW?utm_source=rss&utm_medium=article",
+   "cover": "img/a1668.webp"
+  },
+  {
+   "id": "a1669",
+   "title": "给没有数据库的博客加站内搜索：rupirate-site-search 抓取建索引",
+   "summary": "rupirate-site-search 通过抓取已渲染页面建立词项索引，为没有数据库模型的静态博客提供站内搜索能力。",
+   "content": "博客有两百篇文章，搜索框却什么都搜不到——因为文章是渲染后的页面，背后没有数据库模型可查。rupirate-site-search 的思路是：抓取页面、记录词项出现位置、建立索引，再提供查询。这对前端和通用开发同学都有启发：搜索不一定依赖后端数据库，静态站点也能做全文检索。建议用学院官网或自己的博客做实验，先跑通抓取建索引，再对比倒排索引的查询性能。可以作为《数据结构》中倒排索引的实战案例。",
+   "source": "DEV Community",
+   "date": "2026-12-20",
+   "cat": "tool",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**亲手实现一次倒排索引，比背搜索原理更能理解全文检索。**",
+   "courses": "对应《数据结构》或《Web 开发》课程，可作为倒排索引与站内搜索的实践项目。",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "抓取渲染页面并建立词项索引",
+    "为无数据库的静态站点提供搜索",
+    "可结合倒排索引做数据结构实战"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "rupirate: Site search for Laravel Rust with rupirate-site-search",
+   "link": "https://dev.to/saadmajeed/rupirate-site-search-for-laravel-rust-with-rupirate-site-search-4ne6",
+   "cover": "img/a1669.webp"
+  },
+  {
+   "id": "a1670",
+   "title": "用 rupirate-sitemap 自动生成 XML 站点地图",
+   "summary": "rupirate-sitemap 帮助自动生成和更新 XML sitemap，避免手工维护导致过期 URL 和错误时间戳。",
+   "content": "搜索引擎靠链接发现页面，而 sitemap 是你直接递给它的地图：哪些 URL 重要、何时更新、权重多少。手工维护 XML 文件很容易留下过期链接和错误时间戳。rupirate-sitemap 把生成与更新自动化，适合在站点发布流程里接入。对前端和通用开发同学来说，这是一个小而完整的工程实践：理解 sitemap 协议、写一个构建脚本自动生成、再提交给搜索引擎。可以作为《Web 开发》课程中 SEO 与站点发布环节的练习。",
+   "source": "DEV Community",
+   "date": "2026-12-20",
+   "cat": "tool",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 1,
+   "scene": "练手",
+   "value": "**把 sitemap 生成接进构建流程，是前端工程化里最容易被忽略的加分项。**",
+   "courses": "对应《Web 开发》课程，可用于 SEO 与站点发布流程的实践练习。",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "自动生成和更新 XML sitemap",
+    "避免手工维护的过期 URL 与错误时间戳",
+    "可接入站点发布流程，作为 SEO 实践"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "rupirate: XML sitemaps in Laravel Rust with rupirate-sitemap",
+   "link": "https://dev.to/saadmajeed/rupirate-xml-sitemaps-in-laravel-rust-with-rupirate-sitemap-305i",
+   "cover": "img/a1670.webp"
+  },
   {
    "id": "a1662",
    "title": "思科防火墙 CVSS 10.0 漏洞正被在野利用：未认证即可 root 执行任意代码",
@@ -22,7 +197,7 @@
     "信息安全",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 86,
    "brief": [
     "CVSS 10.0，未认证远程利用，可 root 执行任意代码",
@@ -3877,215 +4052,6 @@
    ],
    "buzz": [],
    "link": "https://juejin.cn/post/7718643211417370624"
-  },
-  {
-   "id": "a1547",
-   "title": "Vue3 computed 缓存到底何时失效？三层依赖链实测拆解",
-   "summary": "用三层依赖链计数器实测 computed 的缓存失效与下游触发次数，再进 refreshComputed 看关键那行代码。",
-   "content": "「computed 有缓存」人人会背，但缓存何时失效、失效后通知下游几次，面试常被追问。这篇搭了三层依赖链（computed A → computed B → 渲染副作用），用计数器把每次求值次数打印出来，再钻进 Vue3 源码的 refreshComputed，看 dirty 标志和 dep 触发那行决定性逻辑。读完你能准确回答：为什么链式 computed 不会重复计算、什么操作会让缓存失效。建议边读边在本地 Vue3 项目打断点验证，前端面试的响应式原理题基本稳了。",
-   "source": "掘金",
-   "date": "2026-12-14",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "Vue3"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**把 Vue3 响应式原理从「背结论」变成「讲得清」，前端面试直接加分**",
-   "courses": "《Web 前端开发》：响应式原理章节的配套深入阅读",
-   "tags": [
-    "前端开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 80,
-   "brief": [
-    "三层依赖链实测，直观看到缓存命中与失效",
-    "深入 refreshComputed 的 dirty 标志机制",
-    "解决「链式 computed 会不会重复算」的常见疑问",
-    "配合断点调试效果最好"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718754917670961202"
-  },
-  {
-   "id": "a1548",
-   "title": "gzip 从 6 调到 9：多花 3 倍时间只省 5.8%，实测九个压缩级别",
-   "summary": "12MB JSON 本机跑遍 gzip 九个级别，附 bz2、lzma 对照数据，给出压缩级别选择的经验值。",
-   "content": "12MB 的 JSON 在本机跑遍 gzip 1-9 级：级别 9 比级别 6 只小 5.8%，压缩时间却多 3.1 倍；级别 8 和 9 之间只差 69 字节。文章还给了 bz2、lzma 的对照数字。结论很实用：线上服务默认用 6，追求极致再上 8，9 基本没意义；lzma 压缩率高但解压慢，适合冷备不适合实时接口。这类「用数据说话」的调优思路，比记住某个参数更值钱。建议你在自己的项目里用同样方法测一遍静态资源压缩，把数据写进简历或课设报告。",
-   "source": "掘金",
-   "date": "2026-12-14",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**掌握「用数据选参数」的工程习惯，性能调优不再靠拍脑袋**",
-   "courses": "《计算机网络》：HTTP 传输优化与内容压缩章节的实践案例",
-   "tags": [
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "gzip 9 级比 6 级仅小 5.8%，耗时多 3.1 倍",
-    "8 与 9 级差距仅 69 字节，9 级基本无意义",
-    "附 bz2/lzma 对照，冷备与实时场景选择不同",
-    "学会用实测数据支撑参数决策"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718713422657339446"
-  },
-  {
-   "id": "a1549",
-   "title": "多开 Git Worktree 跑多个 AI 编码代理：撞行、孤儿目录、端口冲突怎么防",
-   "summary": "用 WorktreeRadar 零依赖方案，在多个 worktree 并行跑 Claude Code/Codex 时提前拦截合并冲突与配置漂移。",
-   "content": "同时开几个 Git worktree 跑 Claude Code、Codex 并行改代码，很容易踩坑：两个分支改同一行导致合并撞车、删分支留下孤儿目录、各 worktree 的 AI 规则文件不一致、本地服务端口打架。这篇介绍 WorktreeRadar 的零依赖做法：预合并预测（不写盘先算冲突）、AI 配置比对、端口雷达。即使你不用这个工具，思路也值得学——并行开发前先做冲突预检、给每个 worktree 分配独立端口段。适合做多人协作课设或想提效的同学，Git 分支管理能力是工业软件岗的硬要求。",
-   "source": "掘金",
-   "date": "2026-12-14",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Git"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**学会并行开发下的 Git 冲突预防，团队协作课设少踩坑**",
-   "courses": "《软件工程》：版本控制与多人协作实践环节",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "并行 worktree 的四大坑：撞行、孤儿目录、规则漂移、端口冲突",
-    "零写入预合并预测，提前发现冲突",
-    "AI 配置文件跨 worktree 比对",
-    "思路可迁移到任何并行开发场景"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718684472342544425"
-  },
-  {
-   "id": "a1550",
-   "title": "JetBrains 复盘：IDE 退居二线，自家 Coding Agent 打不过 Claude Code",
-   "summary": "JetBrains 承认编码代理战场失利，IDE 正从主入口退为底层能力，这对未来开发者的工具选择有直接参考。",
-   "content": "JetBrains 复盘自家 Coding Agent 难敌 Claude Code，并判断 IDE 将退居二线、编码代理成为新入口。对在校生的实际含义：第一，IDEA/PyCharm 的调试、重构、索引能力仍是学习期打基础的最佳工具，别急着全交给 AI；第二，要开始练「用代理改代码」的工作流——写清需求、给足上下文、审查 diff，这正在成为岗位默认技能；第三，工具会换，读代码和判断对错的能力不会贬值。建议你现在就用 AI 代理做一个完整小功能，体会它的边界在哪。",
-   "source": "InfoQ中文",
-   "date": "2026-12-14",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 2,
-   "scene": "求职准备",
-   "value": "**看清工具格局变化，把学习重心放在代理协作与代码判断力上**",
-   "courses": "《软件工程》：开发工具链与工程效率专题讨论",
-   "tags": [
-    "AI工具",
-    "行业动态",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 64,
-   "brief": [
-    "JetBrains 承认编码代理竞争失利，IDE 定位下移",
-    "学习期仍应靠 IDE 打好调试与重构基本功",
-    "「指挥代理+审查 diff」正成为岗位默认技能",
-    "工具会变，读代码与判断力不贬值"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh?utm_source=rss&utm_medium=article",
-   "cover": "img/a1550.webp"
-  },
-  {
-   "id": "a1551",
-   "title": "浏览器里跑起 MIT CADR Lisp 机器：老式硬件模拟器开源可玩",
-   "summary": "有人在浏览器里用 JS 模拟了 MIT CADR Lisp 机器，可直接在线体验 1970 年代的 Lisp 操作系统。",
-   "content": "webcadr 项目用浏览器模拟 MIT CADR——70 年代那台著名的 Lisp 机器，打开网页就能进它的 Lisp 操作系统敲代码。对软件工程和工业软件方向的同学，价值不在「怀旧」，而在看一个完整系统的抽象层次：指令模拟、内存模型、设备 I/O 如何用 JS 一层层搭出来。想练手的可以读它的模拟器循环代码，理解 CPU 取指-译码-执行在代码里长什么样；对嵌入式、仿真类工业软件是很好的入门参照。花半小时在线玩一下，比看十页计算机组成原理更直观。",
-   "source": "Hacker News",
-   "date": "2026-12-14",
-   "cat": "tool",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "JavaScript"
-   ],
-   "diff": 2,
-   "scene": "练手",
-   "value": "**在线玩转老式机器模拟器，把组成原理的抽象概念变成看得见的代码**",
-   "courses": "《计算机组成原理》：指令执行流程的直观演示",
-   "tags": [
-    "工业软件",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "浏览器内模拟 1970 年代 Lisp 机器，开箱即玩",
-    "可读指令模拟循环，理解取指-译码-执行",
-    "对仿真类工业软件是入门参照",
-    "配合计算机组成原理课程食用更佳"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "MIT CADR Lisp Machine Emulator in the Browser",
-   "link": "https://stass.github.io/webcadr/"
-  },
-  {
-   "id": "wk-20261214",
-   "title": "【AI风向标周报】第1期（12.14-12.20）",
-   "summary": "本周精选：OpenCode 弃用 Electr、Java 近期资讯：JDK 28 进等 5 条资讯；等 0 个岗位；3 个实用工具，一文看完本周重点。",
-   "content": "本周共精选 5 条行业资讯、0 个岗位、3 个实用工具。\n\n【本周精选资讯】\n1. OpenCode 弃用 Electron 改用原生 Rust：最高快 100 倍，内存仅 40MB\n   客户端性能优化不是玄学，框架选型直接决定内存与启动速度，值得在课设里做一次实测对比。\n   原文：https://opencode.ai/changelog/v2.6.0\n2. Java 近期资讯：JDK 28 进入稳定阶段，JDK 29 专家组成立\n   用版本节奏表判断哪些 Java 特性值得学、哪些该避开。\n   原文：https://www.infoq.cn/article/O0Yd1Dw1RZ6Ak4M9NIfC?utm_source=rss&utm_medium=article\n3. Kiro 从 AI IDE 走向 Agentic 工程系统：AI 编程工具的下一个形态\n   理解 AI 编程工具如何进入真实工程流程，比只会写 prompt 更有竞争力。\n   原文：https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26?utm_source=rss&utm_medium=article\n4. Java 开源企业级 Agent 框架 EnterpriseAgentFramework：按员工权限操作 ERP/CRM/OA\n   读懂企业级 Agent 的权限与审计设计，是 Java 后端求职和工业软件方向都能直接复用的项目素材。\n   原文：https://github.com/w8123/EnterpriseAgentFramework\n5. 思科防火墙 CVSS 10.0 漏洞正被在野利用：未认证即可 root 执行任意代码\n   一个 CVSS 10.0 的真实在野漏洞，是理解缓冲区溢出与应急响应的最佳教材。\n   原文：https://www.solidot.org/story?sid=86209\n\n【本周精选岗位】\n\n\n【本周实用工具】\n1. Vue3 computed 缓存到底何时失效？三层依赖链实测拆解\n   把 Vue3 响应式原理从「背结论」变成「讲得清」，前端面试直接加分\n   获取：https://juejin.cn/post/7718754917670961202\n2. Spring Boot 3 微服务鉴权排障：WebFlux 冲突、/**/pay 被吞成 401、公开支付越权与 Refresh Token 轮换\n   把微服务鉴权最常见的四个坑一次讲透，面试和项目排障都能直接用。\n   获取：https://juejin.cn/post/7719048320682328074\n3. 手写最小 Agent：用 Node.js 从零实现 ReAct 循环，不靠 LangChain\n   亲手写一遍 Agent 循环，比调框架更能让你在面试里讲清楚原理\n   获取：https://juejin.cn/post/7718643211417370624\n\n完整内容可在站内按标签筛选查看；周报自动归档于「周报汇总」分类。",
-   "source": "AI风向标·编辑部",
-   "date": "2026-12-20",
-   "cat": "weekly",
-   "tags": [
-    "周报汇总",
-    "求职就业",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 99,
-   "brief": [
-    "精选资讯 Top5：OpenCode 弃用 Electron 改用原生 Rust：最高快 100 倍，内存仅 40MB",
-    "精选岗位 Top0：—",
-    "实用工具 Top3：Vue3 computed 缓存到底何时失效？三层依赖链实测拆解"
-   ],
-   "link": "",
-   "cover": "img/a1621.webp",
-   "weekly": {
-    "issue": 1,
-    "start": "2026-12-14",
-    "end": "2026-12-20",
-    "news": [
-     "a1621",
-     "a1594",
-     "a1601",
-     "a1649",
-     "a1662"
-    ],
-    "jobs": [],
-    "tools": [
-     "a1547",
-     "a1566",
-     "a1546"
-    ]
-   },
-   "pinned": true
   }
  ],
  "jobs": [
