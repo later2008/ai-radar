@@ -1,6 +1,106 @@
 {
- "updatedAt": "2026-12-19 15:25",
+ "updatedAt": "2026-12-20 02:56",
  "news": [
+  {
+   "id": "a1653",
+   "title": "谷歌新一代Gemini发布：为并行开发而生，编程成本降30%",
+   "summary": "谷歌发布面向并行开发的新一代Gemini模型，官方称编程成本下降约30%，主打多任务并行编码场景。",
+   "content": "对软件工程同学来说，这条新闻的重点不是参数，而是「并行开发」这个方向：让模型同时处理多个代码任务，而不是一问一答。如果你在课设里用AI写代码，可以留意它是否支持多分支任务、上下文隔离和成本控制。建议在《软件工程》课程的项目里做一次小对比：同一个需求分别用单线程对话和并行Agent跑一遍，记录耗时、返工率和token成本，写进实验报告。求职面试聊到AI辅助开发时，这种实测数据比「我会用AI」有说服力得多。",
+   "source": "量子位",
+   "date": "2026-12-19",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI编程"
+   ],
+   "value": "**AI编程工具正在从「补全」走向「并行协作」，提前理解并行开发模式能让你在团队里更快上手。**",
+   "courses": "《软件工程》课程项目中做AI辅助开发对比实验，记录效率与成本数据",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "新一代Gemini主打并行开发，官方称编程成本降约30%",
+    "关注多任务并行、上下文隔离与成本控制能力",
+    "可在课设中对比单线程对话与并行Agent的耗时与返工率"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/517989.html",
+   "cover": "img/a1653.webp"
+  },
+  {
+   "id": "a1654",
+   "title": "e2e：用你自己的Claude Code/Codex登录，经ACP跑代理测试步骤",
+   "summary": "InfoQ介绍e2e工具，复用个人Claude Code或Codex登录态，通过ACP协议驱动代理执行端到端测试步骤。",
+   "content": "做课设时最烦的是「改完代码还要手动点一遍页面」。e2e的思路是把你的Claude Code或Codex登录态接进来，通过ACP协议让代理按步骤跑端到端测试，相当于用你已有的AI账号当测试执行器。上手前先确认三点：项目有没有可自动化的启动脚本、测试步骤能否写成明确指令、敏感数据是否会被发到模型侧。适合在《软件测试》或毕业设计里做一个小型Web项目的回归测试演示，重点记录「哪些步骤AI能稳定跑、哪些必须人工兜底」，这本身就是很好的测试设计练习。",
+   "source": "InfoQ中文",
+   "date": "2026-12-20",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "ACP",
+    "AI编程"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**把AI代理接进端到端测试链路，是软件测试课设里最容易做出差异化的实践方向。**",
+   "courses": "《软件测试》课程中用于Web项目回归测试演示，练习测试步骤设计与人工兜底判断",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "复用个人Claude Code/Codex登录态，无需额外申请API Key",
+    "通过ACP协议驱动代理执行端到端测试步骤",
+    "注意启动脚本、步骤可描述性与敏感数据外发风险"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r?utm_source=rss&utm_medium=article",
+   "cover": "img/a1654.webp"
+  },
+  {
+   "id": "a1655",
+   "title": "Manus团队北大分享：Agent架构该选单Agent还是Workflow",
+   "summary": "一篇分享笔记梳理了Manus团队关于Single Agent与Workflow架构取舍、Harness与Benchmark评测、云端Sandbox与透明化交互的观点。",
+   "content": "这篇笔记的价值在于它讨论的是工程取舍而不是概念：什么时候用单Agent、什么时候拆成Workflow，评测靠Harness和Benchmark怎么搭，云端Sandbox怎么隔离执行环境。对做毕业设计或大创项目的同学，可以直接拿来当架构选型清单：先写清楚任务是否有固定步骤（有就Workflow）、是否需要动态决策（需要就单Agent），再考虑沙箱和可观测性。信息安全方向的同学可以重点看Sandbox部分，思考代理执行代码时的权限边界与日志审计，这比空谈「AI安全」具体得多。",
+   "source": "掘金",
+   "date": "2026-12-19",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Agent"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**把Agent架构取舍和沙箱隔离讲清楚，毕业设计答辩和面试都能直接复用。**",
+   "courses": "《软件工程》或毕业设计中用于Agent架构选型与评测方案设计",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "信息安全"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "单Agent与Workflow的架构取舍，按任务是否有固定步骤来选",
+    "Harness与Benchmark评测思路，可用于项目效果验证",
+    "云端Sandbox与透明化交互，涉及执行隔离与可观测性"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7720647533143605284"
+  },
   {
    "id": "a1649",
    "title": "Java 开源企业级 Agent 框架 EnterpriseAgentFramework：按员工权限操作 ERP/CRM/OA",
@@ -24,7 +124,7 @@
     "工业软件",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "Java + Spring Boot 自托管 Agent 平台，支持 MCP 与写入审批",
@@ -3947,113 +4047,6 @@
    ],
    "buzz": [],
    "link": "https://juejin.cn/post/7718342971971698729"
-  },
-  {
-   "id": "a1539",
-   "title": "6 题关键词全中却一次工具没调：Agent 评测里的「假通过」怎么抓",
-   "summary": "评测中某题关键词全中、裁判判无幻觉，但轨迹显示 toolsCalled 为空——模型没调工具却答对了，只有查轨迹才能发现。",
-   "content": "这条对做 AI 相关课设和实习面试都很有用：评测不能只看最终答案。关键词命中、裁判打分都可能「假通过」，真正的证据在调用轨迹里——工具调了几次、参数对不对、有没有绕过检索直接编。作者还提到门禁拦下了 83% 的稳定通过率，说明阈值和裁判本身也会出错。建议你在做 RAG 或 Agent 小项目时，除了准确率再记录一份 trace：每次工具调用、耗时、参数快照。这既是调试手段，也是简历上「我做过可观测性」的实证。",
-   "source": "掘金",
-   "date": "2026-12-13",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "AI Agent"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**评测要看调用轨迹，别被「答案对了」骗过去**",
-   "courses": "《软件测试》与《人工智能导论》：评测设计与可观测性实践",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "关键词命中与裁判打分都可能误判，轨迹才是证据",
-    "记录 toolsCalled、参数快照、耗时，做最小可观测性",
-    "门禁阈值与裁判本身也会出错，需要人工抽检"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718336931617456147"
-  },
-  {
-   "id": "a1529",
-   "title": "RScode：用 Rust 复刻一个 VS Code，源码可读可改",
-   "summary": "GitHub 上出现用 Rust 重写的 VS Code 克隆项目 RScode，HN 讨论热度不错，适合拿来读编辑器架构源码。",
-   "content": "编辑器是软件工程里最典型的「大型前端+系统层」混合体：文本缓冲、增量解析、语法高亮、LSP 通信、渲染调度，每一块都能单独拆出来学。RScode 用 Rust 重写 VS Code 的核心交互，等于给你一份可编译、可断点的编辑器实现。建议做法：先 clone 跑起来，然后带着问题读代码——它怎么做文件树的增量更新？高亮是走 Tree-sitter 还是正则？命令面板的模糊匹配用什么算法？把答案整理成笔记，就是你简历上「读过并改造过编辑器内核」的实证。别只看 README，动手改一个快捷键或加一个状态栏插件，收获最大。",
-   "source": "Hacker News",
-   "date": "2026-12-13",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 3,
-   "scene": "简历加分/进阶练手",
-   "value": "**想搞懂 IDE 内部怎么运转，读一个能跑起来的编辑器源码比看十篇博客管用。**",
-   "courses": "《数据结构与算法》《编译原理》课程设计可对照其词法/语法处理实现",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "Rust 实现的 VS Code 克隆，源码开放可编译",
-    "适合学习编辑器架构：文本缓冲、语法高亮、LSP",
-    "建议动手加一个小功能而非只读代码",
-    "可作为简历里「读过大型开源项目」的实证"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "RScode: A VSCode Clone in Rust",
-   "link": "https://github.com/rokartur/rscode",
-   "cover": "img/a1529.webp"
-  },
-  {
-   "id": "a1530",
-   "title": "零上传文件修复引擎：Rust + WebAssembly 把隐私计算搬进浏览器",
-   "summary": "作者用 Rust 编译到 WebAssembly，在浏览器本地完成图片/PDF 修复，文件不出本机，是 WASM 落地隐私场景的完整案例。",
-   "content": "这个项目的技术点对信息安全专业特别对口：传统在线修复工具要你把私密文件上传到别人服务器，再靠付费墙卡你；而 WASM 方案把解析和修复逻辑全部跑在浏览器沙箱里，网络层根本不存在上传请求。你可以顺着学三件事：一是 Rust 到 wasm32 目标的编译链路与内存模型；二是浏览器沙箱的安全边界——WASM 能做什么、不能碰什么；三是如何用 DevTools 的 Network 面板验证「真的零上传」。课设可以照这个思路做一个本地化的敏感文件处理小工具，既练前端又练安全思维。",
-   "source": "DEV Community",
-   "date": "2026-12-13",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "信息安全"
-   ],
-   "stack": [
-    "Rust",
-    "WebAssembly"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**WASM 让「隐私数据不出本机」从口号变成可验证的工程实现，安全方向同学值得吃透。**",
-   "courses": "《Web 安全》《Web 前端开发》可作本地化安全处理案例",
-   "tags": [
-    "信息安全",
-    "前端开发"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "Rust 编译为 WebAssembly，在浏览器本地处理文件",
-    "文件不上传服务器，隐私数据不出本机",
-    "可学习 WASM 沙箱边界与内存模型",
-    "用 Network 面板即可验证零上传"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "I Built a Zero-Upload File Repair Engine in Rust & WebAssembly",
-   "link": "https://dev.to/aravinthkumar_dev/i-built-a-zero-upload-file-repair-engine-in-rust-webassembly-28p0",
-   "cover": "img/a1530.webp"
   }
  ],
  "jobs": [
