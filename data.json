@@ -1,6 +1,178 @@
 {
- "updatedAt": "2026-12-20 17:42",
+ "updatedAt": "2026-12-21 03:15",
  "news": [
+  {
+   "id": "a1671",
+   "title": "AI Agent 沙箱横评：E2B、Modal、Cloudflare、Browserbase 怎么选",
+   "summary": "一篇对比四家 AI Agent 代码执行沙箱的选型文章：需要隔离执行代码、保留文件系统与内存状态优先看 E2B，通用无服务器计算与 GPU 推理则看 Modal。",
+   "content": "如果你在做「让 Agent 跑代码」的课设或毕设，这篇文章给了一张清晰的选型表：核心需求是安全执行代码、跑 shell 命令并保留文件系统/内存状态，先评估 E2B；需要通用无服务器计算、GPU 推理与训练、弹性伸缩，则看 Modal；Cloudflare Agents 适合贴近边缘与 Workers 生态；Browserbase 偏浏览器自动化。对软件工程同学的实际用法：做 Agent 工具链时，别自己用 Docker 硬搭沙箱，先用现成 API 跑通「生成代码→沙箱执行→回传结果」闭环，再考虑自建。注意沙箱本质是安全边界，涉及用户输入执行时务必限制网络与文件权限。",
+   "source": "DEV Community",
+   "date": "2026-12-21",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "Docker",
+    "Serverless"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**帮你用现成沙箱快速搭出可安全执行代码的 Agent 原型，省掉自建隔离环境的时间。**",
+   "courses": "对应《软件工程》《云计算与容器技术》课程设计，可作为 Agent 项目的基础设施选型依据。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "信息安全"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "代码执行沙箱优先 E2B，通用算力/GPU 优先 Modal",
+    "Cloudflare Agents 贴近边缘与 Workers，Browserbase 偏浏览器自动化",
+    "课设可先用托管沙箱跑通闭环，别一上来自建 Docker 隔离",
+    "沙箱即安全边界：限制网络与文件权限，防用户输入注入"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/aiboss88/ai-agent-sandboxes-code-execution-compared-2026-e2b-vs-modal-vs-cloudflare-agents-vs-4059",
+   "cover": "img/a1671.webp"
+  },
+  {
+   "id": "a1672",
+   "title": "AI 编码助手常漏的两类 IDOR：批量删除与 PATCH 批量赋值",
+   "summary": "作者在单条记录 owner_id 校验之外，补充了 AI 编码 Agent 在生产 API 中经常漏掉的两类越权漏洞：批量/列表接口的越权删除，以及 PATCH 接口的 mass-assignment。",
+   "content": "这是信息安全与管理专业同学能直接抄进实验报告的内容。第一类：批量删除与列表接口——AI 生成的代码常只对单条 GET/PUT 校验 owner_id，但 DELETE /items?ids=... 或列表接口忘了逐条校验归属，攻击者传别人的 id 就能批量删数据。第二类：PATCH 批量赋值——请求体里塞入 is_admin、owner_id 等字段，后端直接对象映射入库，导致越权改权限或转移归属。实操建议：在课设后端加一个统一中间件，对批量接口逐条校验归属，对 PATCH 用白名单字段映射（DTO）而非直接绑定实体；再把这两条写进你的代码审计 checklist，面试讲「AI 生成代码的安全盲区」很有说服力。",
+   "source": "DEV Community",
+   "date": "2026-12-21",
+   "cat": "tut",
+   "tracks": [
+    "信息安全",
+    "Java"
+   ],
+   "stack": [
+    "REST API"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**两类高频越权漏洞的成因与修法，直接可用于安全课设与代码审计面试。**",
+   "courses": "对应《Web 安全》《数据库安全》与《软件工程》课程设计，可作为后端接口安全自查清单。",
+   "tags": [
+    "信息安全",
+    "Java全栈",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "批量/列表接口常漏逐条 owner_id 校验，可被越权批量删除",
+    "PATCH 直接绑定实体导致 mass-assignment，可改 is_admin/owner_id",
+    "修复：批量接口逐条校验 + PATCH 用 DTO 白名单字段映射",
+    "把这两条加入代码审计 checklist，面试可讲 AI 生成代码盲区"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/thetanklog/2-hidden-idor-bugs-ai-coding-agents-miss-bulk-delete-patch-mass-assignment-16bp",
+   "cover": "img/a1672.webp"
+  },
+  {
+   "id": "a1673",
+   "title": "Canva 给队列 Worker 加自适应反压，缓解下游依赖过载",
+   "summary": "Canva 为队列 Worker 引入自适应反压机制，根据下游依赖的响应情况动态调节消费速率，避免依赖过载时雪崩。",
+   "content": "做后端课设时，消息队列消费者一股脑拉消息、下游数据库扛不住就全链路超时，是常见翻车点。Canva 的做法是「自适应反压」：Worker 不再固定并发消费，而是根据下游依赖的延迟/错误率动态调整拉取速率与并发度，下游变慢就主动降速，恢复后再提速。对学生的落地方式：在 Java 或 Go 的消费者里加一个滑动窗口统计下游 P95 延迟与失败率，超过阈值就降低 prefetch/并发数，并配合重试退避与死信队列。这比简单加机器更能体现工程思维，写进简历的「高并发/消息队列」项目里是加分项。",
+   "source": "InfoQ中文",
+   "date": "2026-12-21",
+   "cat": "industry",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "消息队列"
+   ],
+   "value": "**学会用反压保护下游，让你的消息队列课设不再一压就崩。**",
+   "courses": "对应《分布式系统》《软件工程》课程设计，可用于消息队列消费者限流与容错设计。",
+   "tags": [
+    "Java全栈",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "根据下游延迟与错误率动态调节消费速率和并发度",
+    "下游变慢主动降速，恢复后再提速，避免雪崩",
+    "落地：滑动窗口统计 P95 + 降 prefetch + 退避重试 + 死信队列",
+    "比堆机器更能体现工程能力，适合写进高并发项目简历"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/rvcsF39DazicvjCEJEGD?utm_source=rss&utm_medium=article",
+   "cover": "img/a1673.webp"
+  },
+  {
+   "id": "a1674",
+   "title": "Orca 开源爆款：让 Claude 和 Codex 同台组队写代码",
+   "summary": "前谷歌工程师带队 4 人 9 个月做出 18 万星开源项目 Orca，支持让 Claude 与 Codex 等多个编码 Agent 协同完成同一代码任务。",
+   "content": "Orca 的核心思路是「多 Agent 组队」：把同一个编码任务分派给 Claude、Codex 等不同模型，让它们并行产出或互相评审，再合并结果。对学生最实用的用法：在课设里用它做「代码评审搭子」——一个 Agent 写实现，另一个 Agent 专门找 bug 和安全问题（正好配合 IDOR 那类检查），比单模型自说自话更靠谱。注意别盲信多 Agent 结论，合并前要自己跑测试；另外多模型调用成本不低，练手时限定小任务。想进 AI 工具链方向的同学，读它的开源代码能学到 Agent 编排、工具调用与结果聚合的工程实现。",
+   "source": "InfoQ中文",
+   "date": "2026-12-21",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "diff": 2,
+   "scene": "练手/简历加分",
+   "value": "**用多 Agent 互评提升代码质量，同时摸清 Agent 编排的工程实现。**",
+   "courses": "对应《软件工程》《人工智能导论》课程设计，可用于代码评审与自动化测试环节。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "多编码 Agent 并行/互评同一任务，再合并结果",
+    "课设可用作代码评审搭子：一个写实现，一个专找 bug 与安全问题",
+    "多模型调用成本高，练手限定小任务并自行跑测试",
+    "读源码可学 Agent 编排、工具调用与结果聚合实现"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk?utm_source=rss&utm_medium=article",
+   "cover": "img/a1674.webp"
+  },
+  {
+   "id": "a1675",
+   "title": "纳德拉警告 AI 攻防催生「永久税」，提议改革安全 AI 计费",
+   "summary": "微软 CEO 纳德拉发长文指出 AI 攻防正在向全世界征收一笔永久性成本，并提议对安全 AI 的计费方式做改革。",
+   "content": "这条对信息安全与管理专业的意义在于行业趋势判断：AI 让攻击自动化、攻击面扩大，防御方要持续投入检测、响应与合规成本，这部分成本会长期存在，被称为「永久税」。对求职的启示：安全岗位的预算逻辑正在从「一次性建设」转向「持续运营」，SOC 值守、AI 辅助威胁检测、安全运营自动化这类岗位需求更稳。建议在简历里体现你能把 AI 用于安全运营（如日志异常检测、告警降噪、漏洞优先级排序），而不只是会背攻防原理；同时关注安全 AI 的计费与合规话题，面试聊行业趋势时有话可说。",
+   "source": "钛媒体",
+   "date": "2026-12-21",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**看清安全岗位从建设转向持续运营的趋势，提前对齐简历与求职方向。**",
+   "courses": "对应《信息安全导论》《网络安全》课程，可用于行业趋势分析与职业规划。",
+   "tags": [
+    "信息安全",
+    "求职就业",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "AI 让攻击自动化、攻击面扩大，防御成本长期化即「永久税」",
+    "安全预算从一次性建设转向持续运营，SOC/威胁检测岗位更稳",
+    "简历可突出 AI 用于日志异常检测、告警降噪、漏洞排序",
+    "关注安全 AI 计费与合规，面试聊行业趋势有素材"
+   ],
+   "buzz": [],
+   "link": "https://www.tmtpost.com/8247593.html"
+  },
   {
    "id": "a1666",
    "title": "用 Rust 写爬虫：rupirate-crawler 处理队列、重定向与 robots.txt",
@@ -23,7 +195,7 @@
     "通用开发",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 62,
    "brief": [
     "封装队列、链接提取、重定向与礼貌延迟",
@@ -3891,167 +4063,6 @@
    ],
    "buzz": [],
    "link": "https://juejin.cn/post/7718973683704823848"
-  },
-  {
-   "id": "a1555",
-   "title": "phimint v0.17.0：Rust写的终端AI编程Agent，没装Python也能跑代码",
-   "summary": "phimint新版本支持无Python环境运行代码、按场景选择工具菜单，并自动处理上下文轮转。",
-   "content": "phimint是一个Rust编写的终端AI编程Agent，一条命令安装、配好API key即可在终端里把需求变成代码。v0.17.0的改进很务实：机器没装Python 3也能跑代码，工具菜单按任务场景筛选，上下文轮转交给handoff自动接管。对经常在实验室机房或云服务器上写代码的同学，这类轻量终端Agent比重型IDE插件更省心。建议在课程设计里用它做代码补全和脚本生成，同时对比它和Copilot的差异，记录在实验报告里。",
-   "source": "开源中国",
-   "date": "2026-12-14",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 1,
-   "scene": "练手/课设",
-   "value": "**在受限环境里也能用的终端AI编程助手，适合作为课程设计的效率工具并写进实验对比。**",
-   "courses": "对应《程序设计基础》《软件工程》，可用于课设中的代码生成与脚本调试环节。",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "Rust实现，终端内一条命令安装使用",
-    "无Python环境也能执行代码，适合机房/服务器",
-    "工具按场景选择，上下文轮转自动化"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504286"
-  },
-  {
-   "id": "a1556",
-   "title": "虚幻引擎5.9发布：AI Agent接入编辑器工具层，Unreal MCP随编辑器自启",
-   "summary": "UE 5.9把智能体接入编辑器工具层，Unreal MCP实验性功能可查看视口截图、渲染场景。",
-   "content": "这次更新不是加个聊天窗口，而是把AI Agent接进编辑器的工具层：Unreal MCP随编辑器自动启动，重启后智能体会话仍保持连接，能查看视口截图、渲染场景。对工业软件实验班和做数字孪生、仿真可视化的同学，这意味着“用自然语言驱动编辑器操作”开始进入工程实践。建议关注MCP的接口设计思路——工具注册、权限边界、会话保持，这些模式同样适用于自研工业软件的AI助手模块。",
-   "source": "开源中国",
-   "date": "2026-12-14",
-   "cat": "industry",
-   "tracks": [
-    "工业软件"
-   ],
-   "stack": [
-    "Unreal Engine",
-    "MCP"
-   ],
-   "value": "**看懂编辑器级Agent的工具层设计，对工业软件方向的同学是稀缺的架构视野。**",
-   "courses": "对应《工业软件导论》《计算机图形学》，可作为数字孪生与仿真项目中的AI集成参考。",
-   "tags": [
-    "工业软件",
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 64,
-   "brief": [
-    "AI Agent接入编辑器工具层而非聊天窗口",
-    "Unreal MCP可查看视口截图、渲染场景",
-    "工具注册与会话保持模式可迁移到自研工业软件"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available"
-  },
-  {
-   "id": "a1557",
-   "title": "你下架一个AI黑客框架，它反手长出7596个",
-   "summary": "安全客报道AI黑客框架被下架后迅速衍生出数千个变种，反映攻击工具的扩散速度。",
-   "content": "一个AI黑客框架被下架后，短时间内衍生出7596个变种，这个数字对信息安全专业是很好的教学素材：它说明基于大模型的攻击工具门槛极低、复制极快，传统“封禁单个样本”的防御思路失效。值得思考的是检测侧怎么做——行为特征、工具调用链、API滥用模式比样本哈希更有效。建议在渗透测试或安全运营课程中，围绕“AI生成攻击脚本”做一次威胁建模练习，讨论日志审计和异常调用检测的落点。",
-   "source": "安全客",
-   "date": "2026-12-14",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**用真实数据理解AI时代攻击扩散速度，帮你把防御思路从封样本转向查行为。**",
-   "courses": "对应《网络安全技术》《渗透测试》，可用于威胁建模与安全运营案例分析。",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "AI黑客框架下架后衍生7596个变种",
-    "样本封禁失效，需转向行为与调用链检测",
-    "适合做威胁建模与日志审计练习"
-   ],
-   "buzz": [],
-   "link": "https://www.anquanke.com/post/id/316654"
-  },
-  {
-   "id": "a1558",
-   "title": "AI Agent写得快，交付却没变快：用Jira打通智能体软件交付",
-   "summary": "文章讨论Agent几分钟写完代码，但工作仍难更快到达用户，问题出在交付流程与Jira协作。",
-   "content": "这篇英文文章点出一个很多同学做课设时也会遇到的现实：AI能几分钟生成代码，但需求评审、任务拆分、测试、合并、发布这些环节没变，整体交付速度并没有提升。作者结合Atlassian的实践，讨论如何把Agent接入Jira任务流。对软件工程专业来说，这正好对应“需求—任务—提交—评审”的工程化训练：建议在小组项目中用Jira或开源替代品管理任务，把AI生成代码纳入PR评审流程，而不是直接复制粘贴。",
-   "source": "DEV Community",
-   "date": "2026-12-14",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Jira"
-   ],
-   "value": "**提醒你别把AI当捷径，真正拉开差距的是把生成代码纳入规范交付流程的能力。**",
-   "courses": "对应《软件工程》《软件项目管理》，可用于小组项目的任务管理与代码评审流程设计。",
-   "tags": [
-    "通用开发",
-    "求职就业",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "Agent写代码快不等于交付快，瓶颈在流程",
-    "讨论Agent与Jira任务流的集成方式",
-    "适合练习需求拆分与PR评审的工程规范"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Your AI Agents Are Fast. Your Delivery Isn't. Lessons on Making Agentic Software Delivery Work with Jira",
-   "link": "https://dev.to/pranav_bharti/your-ai-agents-are-fast-your-delivery-isnt-lessons-on-making-agentic-software-delivery-work-with-3boi",
-   "cover": "img/a1558.webp"
-  },
-  {
-   "id": "a1546",
-   "title": "手写最小 Agent：用 Node.js 从零实现 ReAct 循环，不靠 LangChain",
-   "summary": "抛开框架，用 Node.js 手写一个 ReAct 模式的最小 Agent，讲清 Thought-Action-Observation 循环到底怎么转。",
-   "content": "很多人一上来就用 LangChain 几行跑通 Agent，却说不清内部发生了什么。这篇用 Node.js 从零实现：定义工具（查天气、算数）、拼 prompt 让模型输出「思考→动作→参数」的结构化文本、解析后调用工具、把结果回填进上下文再循环，直到模型给出最终答案。核心就一个 while 循环加正则解析，几十行代码。建议你跟着敲一遍，再对比 LangChain 的 AgentExecutor 源码，会突然看懂框架在替你做什么。做完可以扩展成「查课表+算绩点」的小助手，直接当课设。",
-   "source": "掘金",
-   "date": "2026-12-14",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Node.js"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**亲手写一遍 Agent 循环，比调框架更能让你在面试里讲清楚原理**",
-   "courses": "《Web 开发》《人工智能导论》：作为课程项目原型或大模型应用实验",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 88,
-   "brief": [
-    "ReAct = 思考→调工具→看结果→再思考的循环",
-    "用正则解析模型输出的结构化动作，无需 function calling",
-    "几十行 Node.js 即可跑通，便于理解框架本质",
-    "可扩展成个人小助手作为课设项目"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7718643211417370624"
   }
  ],
  "jobs": [
