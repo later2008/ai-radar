@@ -1,6 +1,140 @@
 {
- "updatedAt": "2026-12-21 19:43",
+ "updatedAt": "2026-12-22 04:57",
  "news": [
+  {
+   "id": "a1689",
+   "title": "首屏 JS 从 2.1MB 砍到 380KB：不换框架，靠删依赖",
+   "summary": "一个不到 800 行业务代码的营销页，main.js 却高达 2.1MB；作者通过逐项清理依赖而非更换框架，把首屏 JS 压到 380KB。",
+   "content": "这个案例很适合前端同学复盘：页面只有头图、倒计时、商品列表和抽奖弹窗，业务代码不到 800 行，但 main.js 有 2.1MB。作者没有换框架，而是打开打包分析工具，逐个检查依赖：整包引入的 UI 库、只用了一个函数的工具库、重复的 polyfill、没做按需加载的第三方 SDK。删掉或替换后，首屏 JS 降到 380KB。你可以拿自己的课设或实习项目照做一遍：先跑 bundle analyzer 看体积构成，再检查 import 是否整包引入、是否能用原生 API 替代小工具库。面试时能讲清「我如何定位并削减首屏体积」，比背概念更有说服力。",
+   "source": "掘金",
+   "date": "2026-12-22",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "JavaScript",
+    "Webpack"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**学会用打包分析定位并削减首屏体积，是前端求职最实用的硬技能之一。**",
+   "courses": "对应《Web前端开发》《软件工程》课程设计，可作为性能优化实验报告素材。",
+   "tags": [
+    "前端开发",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "先跑打包分析工具，按体积排序定位大依赖",
+    "检查整包引入、重复 polyfill、未按需加载的 SDK",
+    "用原生 API 或轻量库替换只用一个函数的依赖",
+    "把优化前后数据写进简历项目描述"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7721681300860518442"
+  },
+  {
+   "id": "a1690",
+   "title": "Dante Cloud 升级 Spring Boot 4.2.0 实战指南：迁移差异与踩坑记录",
+   "summary": "Dante Cloud 发布适配 Spring Boot 4.2.0 与 Spring Cloud 2026.0.0 的版本，作者从实战角度梳理升级中的差异与问题，而非简单翻译 Release Note。",
+   "content": "Spring Boot 4.2.0 和 Spring Cloud 2026.0.0 发布一个多月后，Dante Cloud 才推出适配版本，原因是作者想从实战出发体验新版本差异。对 Java 方向的同学，这类升级指南的价值在于：它告诉你真实项目升级时会遇到什么——依赖版本冲突、配置项变更、自动配置行为调整、废弃 API 替换。建议做法：在本地起一个 Dante Cloud 或自己的 Spring Boot 项目，按文章逐项对照升级，记录编译报错和运行时异常，整理成自己的迁移清单。这比只看 Release Note 更能积累工程经验，也能在面试中回答「你如何处理框架大版本升级」。",
+   "source": "开源中国",
+   "date": "2026-12-22",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring Boot",
+    "Spring Cloud"
+   ],
+   "diff": 3,
+   "scene": "课设/求职准备",
+   "value": "**跟着真实项目做一次框架大版本升级，比读十篇 Release Note 更能积累 Java 工程经验。**",
+   "courses": "对应《Java Web开发》《企业级应用开发》课程，可作为框架升级实践作业。",
+   "tags": [
+    "Java全栈",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "关注 Spring Boot 4.2.0 与 Spring Cloud 2026.0.0 的破坏性变更",
+    "在本地项目实操升级，记录依赖冲突与配置变更",
+    "整理成个人迁移清单，作为工程经验素材"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504443"
+  },
+  {
+   "id": "a1691",
+   "title": "Anthropic 建议从智能体治理框架中移除过时结构",
+   "summary": "Anthropic 敦促开发者清理智能体治理框架里的过时结构，避免沿用旧范式导致权限与流程设计冗余。",
+   "content": "这条对做 AI 应用开发的同学有参考价值：当你在课设或实习里接入智能体（Agent）时，治理框架往往决定权限边界、工具调用审批和日志审计怎么做。Anthropic 的建议是移除过时结构，意味着早期那套为简单调用设计的审批层级、角色划分可能已不适用，继续保留只会增加复杂度和安全盲区。你可以对照自己项目里的 Agent 配置：哪些审批环节是真正需要的，哪些只是照抄模板。信息安全方向的同学尤其要关注：治理框架的简化不等于放松，而是把控制点放到更合适的位置。",
+   "source": "InfoQ中文",
+   "date": "2026-12-22",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "value": "**做 AI 应用时，治理框架要精简到真正的控制点，而不是堆叠过时审批结构。**",
+   "courses": "对应《信息安全技术》《软件工程》中关于权限设计与安全审计的内容。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "检查项目中 Agent 的权限与审批配置是否照抄旧模板",
+    "识别可移除的冗余治理层级，保留真正的安全控制点",
+    "信息安全方向关注工具调用审计与最小权限原则"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/7KuQjT5O5XjlqWUC0cK8?utm_source=rss&utm_medium=article",
+   "cover": "img/a1691.webp"
+  },
+  {
+   "id": "a1692",
+   "title": "unrefuse：Claude Code 等编程智能体遇拒绝时自动切换的开源插件",
+   "summary": "一个开源插件，在 Pi、Claude Code、OpenCode 等编程智能体触发拒绝时自动切换，减少编码流程中断。",
+   "content": "这个插件解决的是实际编码中的小痛点：用编程智能体写代码时，偶尔会因策略限制被拒绝，流程被打断。unrefuse 的思路是在检测到拒绝后自动切换到其他模型或通道继续。对学生的用处在于：如果你已经在课设里用 Claude Code 或类似工具辅助写代码，可以了解这类插件的机制——它本质是包装一层调用逻辑，监听返回状态并做路由。但要注意两点：一是切换后代码质量和上下文一致性需要自己校验；二是不要用它绕过合理的安全限制，涉及敏感操作仍应人工确认。适合作为了解「智能体工具链编排」的入门案例。",
+   "source": "Hacker News",
+   "date": "2026-12-22",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "diff": 2,
+   "scene": "练手",
+   "value": "**看懂智能体工具链的失败切换机制，但别把它当成绕过安全限制的手段。**",
+   "courses": "对应《人工智能导论》《软件工程》中关于开发工具链与自动化流程的内容。",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 45,
+   "brief": [
+    "了解编程智能体调用失败后的自动切换与路由机制",
+    "切换后需人工校验代码质量与上下文一致性",
+    "不得用于绕过合理的安全限制"
+   ],
+   "buzz": [],
+   "link": "https://github.com/day50-dev/unrefuse",
+   "cover": "img/a1692.webp"
+  },
   {
    "id": "a1683",
    "title": "AI Coding 下一站是电路板：5 款 Agent 仅 1 款通过率超 50%",
@@ -24,7 +158,7 @@
     "AI工具",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "5 款 Agent 仅 1 款通过率超 50%，硬件设计 Agent 仍不成熟",
@@ -3900,143 +4034,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/ojduPqwIxM1HjQeBp1i9?utm_source=rss&utm_medium=article",
    "cover": "img/a1579.webp"
-  },
-  {
-   "id": "a1580",
-   "title": "GitHub Copilot Fusion 在编码 Agent 任务上省电约 41%",
-   "summary": "GitHub 与微软 AI for Good Lab 的分析显示，Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试的能耗比第二名低约 41%。",
-   "content": "GitHub 联合微软 AI for Good Lab 做了个有意思的分析：在 Terminal-Bench 4.1 这类编码 Agent 任务上，Copilot Fusion 每次尝试的能耗估计比第二名低约 41%。这不只是环保话题——对做 Agent 的同学来说，它说明「用更少的尝试次数完成任务」本身就是效率与成本的核心指标。你在设计 Agent 的规划与重试策略时，减少无效尝试比换更强的模型更划算。建议在自己的 Agent 项目里记录每次任务的尝试次数与 token 消耗，作为优化基线。",
-   "source": "GitHub Blog",
-   "date": "2026-12-15",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Agent"
-   ],
-   "value": "**提醒你把「尝试次数」当作 Agent 的核心成本指标，而不只是看模型强弱。**",
-   "courses": "对应《软件工程》性能与成本评估，可用于 Agent 项目的效率度量设计。",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 48,
-   "brief": [
-    "Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试能耗低约 41%",
-    "说明减少无效尝试次数是 Agent 效率与成本的关键指标",
-    "建议在自己的 Agent 项目中记录尝试次数与 token 消耗作为基线"
-   ],
-   "buzz": [],
-   "link": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-   "cover": "img/a1580.webp"
-  },
-  {
-   "id": "a1566",
-   "title": "Spring Boot 3 微服务鉴权排障：WebFlux 冲突、/**/pay 被吞成 401、公开支付越权与 Refresh Token 轮换",
-   "summary": "一篇实战排障记录，拆解 Gateway 引入 common 引发的 WebFlux/Servlet 冲突、Spring 6 路径匹配导致 /**/pay 被吞成 401、公开支付越权收口，以及 Refresh Token 防重放轮换四个坑。",
-   "content": "这篇排障文对做微服务鉴权的同学很有参考价值。第一个坑是 Gateway 引入 common 模块后，WebFlux 与 Servlet 依赖冲突导致启动异常，排查时先看依赖树；第二个坑是 Spring 6 默认路径匹配规则变化，/**/pay 这类通配路径匹配不到，异常又被全局处理器吞成 401，容易误判成权限问题；第三个坑是公开支付接口的越权收口，要区分匿名可访问与已登录用户的权限边界；第四个坑是 Refresh Token 轮换与防重放，旧 token 必须失效并记录使用状态。建议对照自己的课设或实习项目，把鉴权链路逐段复现一遍。",
-   "source": "掘金",
-   "date": "2026-12-15",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "信息安全"
-   ],
-   "stack": [
-    "Spring Boot",
-    "Spring Cloud Gateway"
-   ],
-   "diff": 3,
-   "scene": "课设/求职准备",
-   "value": "**把微服务鉴权最常见的四个坑一次讲透，面试和项目排障都能直接用。**",
-   "courses": "对应《Java Web 开发》《信息安全技术》中的认证授权与接口安全章节，可做课设鉴权模块参考。",
-   "tags": [
-    "Java全栈",
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 88,
-   "brief": [
-    "Gateway 引 common 会触发 WebFlux/Servlet 冲突，先查依赖树",
-    "Spring 6 路径匹配变化，/**/pay 匹配失败且异常被吞成 401",
-    "公开支付接口要做越权收口，区分匿名与登录态权限",
-    "Refresh Token 轮换要防重放，旧 token 必须失效"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7719048320682328074"
-  },
-  {
-   "id": "a1567",
-   "title": "Casvisor 开源堡垒机新增 AI 智能体支持：Claude Code、Codex 经 MCP 操作服务器、数据库和 Kubernetes",
-   "summary": "Apache-2.0 开源的 Go 语言堡垒机 Casvisor 新增 MCP 服务，让 Claude Code、Codex 等智能体经堡垒机操作服务器、数据库和 Kubernetes，并保留命令规则、会话录像与访问申请。",
-   "content": "对信息安全与管理专业的同学来说，这个更新值得关注：Casvisor 用 Go 编写，支持网页访问 SSH、RDP、VNC、Telnet、数据库和 Kubernetes，本身提供命令规则、会话录像、系统账号托管和访问申请。新增的 MCP 服务让 AI 智能体也能走堡垒机操作服务器和数据库，意味着智能体的每一步操作都被纳入审计与权限控制。你可以把它当作「AI 运维安全」的练手项目：本地起一个 Casvisor，配置命令白名单和录像，再接入一个 MCP 客户端，观察智能体越权时如何被拦截。这比单纯讨论 AI 安全更有说服力。",
-   "source": "开源中国",
-   "date": "2026-12-14",
-   "cat": "tool",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Go",
-    "MCP"
-   ],
-   "diff": 2,
-   "scene": "练手/简历加分",
-   "value": "**用开源堡垒机把 AI 智能体的运维操作纳入审计，是信息安全方向少见的实操切入点。**",
-   "courses": "对应《信息安全技术》《操作系统安全》中的访问控制与审计章节，可做课程实验或毕业设计选题。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "Casvisor 是 Apache-2.0 开源的 Go 语言堡垒机，支持 SSH/RDP/数据库/K8s",
-    "新增 MCP 服务，Claude Code、Codex 等智能体可经堡垒机操作资源",
-    "保留命令规则、会话录像、账号托管与访问申请，适合做 AI 运维审计实验",
-    "可本地部署做「智能体越权拦截」练手项目"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504295"
-  },
-  {
-   "id": "a1568",
-   "title": "别再给 AI Agent 安排产品经理、技术总监和程序员了：多 Agent 编排从 31 秒降到 18 毫秒",
-   "summary": "作者结合本地多 Agent 控制台踩坑，指出把 AI 包装成产品、总监、开发互相传话会越用越慢且常误报，改用程序自动记账与直查后，统计耗时从 31 秒降到 18 毫秒。",
-   "content": "这篇踩坑文对做 Agent 应用的同学很实用。作者一开始给多个 Agent 分配「产品经理、技术总监、程序员」角色互相传话，结果链路越长越慢，还频繁误报。后来把确定性工作交回程序：自动记账、直接查库，只把真正需要判断的环节留给 AI，统计耗时从 31 秒降到 18 毫秒。核心结论是：能用代码确定的事不要交给模型，多 Agent 编排不是角色扮演。做课设或实习里的 AI 功能时，可以先画一张图，标出哪些步骤是确定性的、哪些需要模型判断，再决定要不要拆 Agent。",
-   "source": "掘金",
-   "date": "2026-12-15",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "AI Agent"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**少拆 Agent、多用代码，是当前 Agent 应用最容易被忽视的性能与正确性经验。**",
-   "courses": "对应《软件工程》《人工智能导论》中的系统设计与智能体应用章节，可做课设架构参考。",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "多 Agent 角色扮演式传话会拉长链路、增加误报",
-    "确定性工作交回程序：自动记账、直查数据库",
-    "统计耗时从 31 秒降到 18 毫秒，AI 只留给需要判断的环节",
-    "做 Agent 功能前先区分确定性步骤与判断性步骤"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7719149243932852233"
   }
  ],
  "jobs": [
