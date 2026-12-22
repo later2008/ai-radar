@@ -1,6 +1,249 @@
 {
- "updatedAt": "2026-12-22 04:57",
+ "updatedAt": "2026-12-22 13:30",
  "news": [
+  {
+   "id": "a1693",
+   "title": "国产AI翻出1996年的老漏洞：新一轮「漏洞风暴」要来了？",
+   "summary": "国产AI安全工具在排查小漏洞时一路追溯到1996年的历史代码，暴露出大量遗留系统的安全隐患。",
+   "content": "这次事件的核心不是某个新漏洞，而是AI把「历史代码审计」的成本压到了极低：原本需要人工逐行翻查的30年遗留代码，现在可以批量扫描、关联CVE、生成复现路径。对信息安全与管理专业的同学，这意味着两件事：一是漏洞挖掘的门槛在降、速度在升，防守方必须把「资产清点+依赖版本管理」做成常态；二是AI生成的漏洞报告仍需人工验证，误报和越权测试的边界要自己把关。建议在课程实验中用开源扫描器+AI辅助做一次完整闭环：资产发现→依赖分析→漏洞验证→修复建议，把过程写成报告，比单纯背CVE编号更有说服力。",
+   "source": "量子位",
+   "date": "2026-12-22",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "漏洞扫描",
+    "依赖分析"
+   ],
+   "value": "**看懂AI如何改变漏洞挖掘的攻防节奏，提前建立资产与依赖管理意识**",
+   "courses": "对应《网络安全》《漏洞分析与渗透测试》，可做一次AI辅助代码审计的课程实验",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "AI把30年遗留代码审计成本大幅压低，漏洞发现速度提升",
+    "防守重点转向资产清点与依赖版本管理",
+    "AI报告需人工验证，注意测试授权边界"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/518752.html"
+  },
+  {
+   "id": "a1694",
+   "title": "OrgAuth 1.0.0-rc14：给业务系统和AI Agent一套共用的权限判定",
+   "summary": "开源组织权限底座OrgAuth发布候选版，解决AI Agent代表谁、能看哪些数据、能调哪些工具的问题。",
+   "content": "当AI Agent开始查数据、调接口、发邮件，企业遇到的第一个问题不是模型能力，而是权限：它代表谁？能看哪些行和字段？被重试或诱导时怎么保证不越权？OrgAuth把组织架构、角色、数据行/字段级权限做成统一判定层，业务系统和Agent共用同一套规则，出了事可追溯。对软件工程和信息安全专业的同学，这是一个很好的课程设计素材：在Java或前端项目里接入统一权限判定，实现「用户调岗后Agent权限自动收敛」的场景，并写清越权测试用例。相比自己写if-else鉴权，这类底座能让你在简历上体现「懂权限模型设计」而非只会CRUD。",
+   "source": "开源中国",
+   "date": "2026-12-22",
+   "cat": "stack",
+   "tracks": [
+    "Java",
+    "信息安全"
+   ],
+   "stack": [
+    "权限模型",
+    "AI Agent"
+   ],
+   "value": "**用一套权限底座同时管住人和Agent，是安全+开发交叉岗位的加分项**",
+   "courses": "对应《数据库原理》《信息安全》中的访问控制章节，可做课设的鉴权模块",
+   "tags": [
+    "信息安全",
+    "Java全栈",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "统一组织、角色、行/字段级权限判定，业务系统与Agent共用",
+    "解决Agent代表谁、能调哪些工具的越权问题",
+    "适合做权限模型课程设计与越权测试"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504456"
+  },
+  {
+   "id": "a1695",
+   "title": "GPUWorks v26.13.0开源版：新增摩尔线程、天数智芯、沐曦国产算力适配",
+   "summary": "GPUWorks开源版扩展内置模型目录与国产算力适配，支持推理容器CPU/内存上限和MCP管理操作。",
+   "content": "这次更新的实用点有三个：一是新增摩尔线程MTT S4000、天数智芯MR-V100、沐曦MXC550单卡及NVIDIA Ampere FP8量化推理支持，做国产化适配的同学可以直接在本地验证推理链路；二是支持为推理容器设置CPU与内存上限，避免实验环境被单个任务吃满；三是开放AI助手与MCP对平台的管理操作，并新增账号两步验证。对工业软件实验班来说，这是接触「国产算力+容器化推理」的低成本入口：可以在课设里搭一个最小推理服务，记录不同芯片上的延迟与显存占用，形成对比报告。注意开源版功能边界，别把管理接口直接暴露到公网。",
+   "source": "开源中国",
+   "date": "2026-12-22",
+   "cat": "tool",
+   "tracks": [
+    "工业软件",
+    "通用开发"
+   ],
+   "stack": [
+    "容器",
+    "国产算力"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**低成本上手国产算力推理部署，工业软件方向可直接写进课设报告**",
+   "courses": "对应《云计算与容器技术》《工业软件》中的部署与适配实验",
+   "tags": [
+    "工业软件",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "新增摩尔线程、天数智芯、沐曦单卡及FP8量化推理适配",
+    "推理容器可设CPU/内存上限，新增MCP管理操作与两步验证",
+    "适合做国产算力推理链路的课设验证"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504471"
+  },
+  {
+   "id": "a1696",
+   "title": "Claude Code新Code Mode跑JavaScript，你的护栏还在检查对的东西吗？",
+   "summary": "Claude Code v2.1.323/326引入Code Mode执行JavaScript，原有基于命令行的安全护栏可能失效。",
+   "content": "文章基于官方文档和版本说明分析：当Agent从「逐条执行命令」变成「写一段JS代码批量执行」时，原先按命令白名单做的护栏可能拦不住组合行为——一次脚本调用里可以包含读文件、发请求、改配置。对信息安全专业的同学，这是一个典型的「安全边界随执行模型变化」案例：护栏要检查的是实际能力（文件系统、网络、进程），而不是表面命令文本。建议在实验里对比两种模式下的审计日志，列出Code Mode新增的攻击面，并给出最小权限配置清单。做开发的同学也应意识到：给Agent的权限应按最小可用原则收窄，而不是图省事全开。",
+   "source": "DEV Community",
+   "date": "2026-12-22",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent",
+    "安全审计"
+   ],
+   "value": "**理解执行模型变化如何让旧护栏失效，是AI安全方向的实操切入点**",
+   "courses": "对应《信息安全》《软件安全测试》，可做Agent权限与审计的专题实验",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "Code Mode从命令执行变为JS脚本批量执行，命令白名单护栏可能失效",
+    "安全边界应基于实际能力而非命令文本",
+    "可做两种模式审计日志对比实验"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Claude Code's New Code Mode Runs JavaScript. Are Your Guardrails Still Checking the Right Thing?",
+   "link": "https://dev.to/bargan/claude-codes-new-code-mode-runs-javascript-are-your-guardrails-still-checking-the-right-thing-2n3e",
+   "cover": "img/a1696.webp"
+  },
+  {
+   "id": "a1697",
+   "title": "别再什么都点同意：我的Claude Code权限配置行",
+   "summary": "作者总结Claude Code两种糟糕用法——事事询问和全盘放行，并给出一行权限配置的折中方案。",
+   "content": "文章指出两种极端：一是每个文件创建、跑测试、改变量都弹窗确认，人成了瓶颈；二是全部放行，风险失控。作者给出一行权限配置，把高频低危操作（读文件、跑测试）预授权，把写操作、网络请求、删除类命令保留确认。对软件工程同学，这套思路可以直接迁移到自己的开发流程：先列出Agent常做的操作，按「可逆/不可逆、本地/联网」分档，再写进配置文件。建议在课设里试一次：记录开启前后的确认次数与误操作次数，用数据说明配置是否合理。这比空谈「AI提效」更有说服力，也适合写进求职时的工程实践描述。",
+   "source": "DEV Community",
+   "date": "2026-12-22",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent",
+    "权限配置"
+   ],
+   "diff": 1,
+   "scene": "练手/求职准备",
+   "value": "**一行配置把AI编码助手从「烦人」调成「顺手」，是工程习惯的直接体现**",
+   "courses": "对应《软件工程》中的开发流程与工具链实践",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "两种极端：事事确认成瓶颈，全盘放行失控",
+    "按可逆性与联网与否分档预授权",
+    "可记录确认次数与误操作数据做对比"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Stop approving everything: my Claude Code permissions line",
+   "link": "https://dev.to/yukikubota0810/stop-approving-everything-my-claude-code-permissions-line-5hnd",
+   "cover": "img/a1697.webp"
+  },
+  {
+   "id": "a1698",
+   "title": "AI编码Agent分布在三台机器上，工作到底在哪跑？",
+   "summary": "笔记本做决策、工作站跑Claude Code、Linux服务器跑Codex，作者讨论多机Agent的任务执行位置问题。",
+   "content": "场景很真实：笔记本用来审PR和做决定，工作站跑Claude Code，Linux服务器跑Codex。问题在于「决策在哪」和「执行在哪」被混在一起，导致环境不一致、密钥散落、任务状态难追踪。文章的核心建议是把执行位置显式化：明确哪台机器负责代码生成、哪台负责构建测试、哪台负责部署，并用统一的任务队列或远程执行接口衔接。对做课设和团队项目的同学，这提醒你：本地能跑不等于协作能跑，提前约定「谁在哪跑什么」能省掉大量环境扯皮。可以试着用SSH+容器把构建测试固定到一台机器，再对比前后排错时间。",
+   "source": "DEV Community",
+   "date": "2026-12-22",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "容器",
+    "远程执行"
+   ],
+   "diff": 2,
+   "scene": "课设/团队项目",
+   "value": "**把「在哪跑」说清楚，多机协作和课设联调能少踩一半环境坑**",
+   "courses": "对应《软件工程》团队项目与《操作系统》环境管理实践",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "决策机与执行机分离，避免环境与密钥散落",
+    "明确代码生成、构建测试、部署各自在哪台机器",
+    "用远程执行或任务队列衔接，减少环境扯皮"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "When AI Coding Agents Live on Three Machines, Where Does the Work Run?",
+   "link": "https://dev.to/bargan/when-ai-coding-agents-live-on-three-machines-where-does-the-work-run-35il",
+   "cover": "img/a1698.webp"
+  },
+  {
+   "id": "a1699",
+   "title": "Ask HN：因为护栏改动不信任模型写安全代码，大家把Agentic编码迁去哪了？",
+   "summary": "一位付费用户因Claude Code护栏调整不再信任其生成安全代码，向社区征集替代的Agentic编码方案。",
+   "content": "这条讨论的价值不在「换哪个工具」，而在它暴露的工程判断：当模型护栏变化影响输出可信度时，开发者如何评估「能不能让它碰生产代码」。帖子里关注点集中在是否自托管、是否按订阅付费、以及如何保留人工审查环节。对准备求职的同学，这是一个很好的面试话题准备：被问到「你怎么保证AI写的代码安全」时，可以答出分层策略——生成阶段限制权限、审查阶段跑静态扫描与测试、合并阶段人工把关，并说明为什么不会把安全责任完全交给模型。也可以借机对比几款Agent的权限模型与审计能力，形成自己的选型清单。",
+   "source": "Hacker News",
+   "date": "2026-12-22",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "value": "**把「怎么保证AI写的代码安全」答成分层策略，是求职面试的实用素材**",
+   "courses": "对应《软件工程》《信息安全》中的代码审查与质量保障",
+   "tags": [
+    "AI工具",
+    "求职就业",
+    "信息安全"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "护栏变化导致开发者重新评估模型输出可信度",
+    "讨论集中在自托管、付费方式与人工审查环节",
+    "可整理成「AI代码安全分层策略」面试话术"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Ask HN: Where did you move to from Claude Code",
+   "link": "https://news.ycombinator.com/item?id=51002896"
+  },
   {
    "id": "a1689",
    "title": "首屏 JS 从 2.1MB 砍到 380KB：不换框架，靠删依赖",
@@ -24,7 +267,7 @@
     "前端开发",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 86,
    "brief": [
     "先跑打包分析工具，按体积排序定位大依赖",
@@ -3804,236 +4047,6 @@
    ],
    "buzz": [],
    "link": "https://juejin.cn/post/7719360294459834383"
-  },
-  {
-   "id": "a1573",
-   "title": "ToolCall 不是授权：工具型 Agent 执行边界的工程化落地",
-   "summary": "AICon 北京分享，讲清「模型能调用工具」不等于「模型被授权执行」，以及如何用工程手段给工具型 Agent 划定执行边界。",
-   "content": "现在很多同学做 Agent 项目，接上 function calling 就以为万事大吉，但 ToolCall 只是模型发出的一个请求，真正的授权、鉴权、审计必须在工程层做。这场分享讨论的是工具型 Agent 的执行边界：哪些操作需要人工确认、权限如何最小化、调用链如何留痕与回滚。对信息安全与管理专业，这是「访问控制 + 审计」在 AI 场景下的新战场；对软件工程同学，做 Agent 课设时加上一层权限校验和操作日志，答辩时就是明显的加分项。建议结合 OWASP LLM Top 10 里的过度代理风险一起看。",
-   "source": "InfoQ中文",
-   "date": "2026-12-15",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Agent"
-   ],
-   "value": "**做 Agent 项目时最容易漏掉的权限与审计环节，正是安全方向同学的核心竞争力。**",
-   "courses": "对应《信息安全导论》《访问控制与审计》，可直接用于 Agent 类课程设计的权限设计章节。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "区分「模型调用工具」与「系统授权执行」两件事",
-    "讨论最小权限、人工确认、调用留痕与回滚等边界设计",
-    "可与 OWASP LLM Top 10 的过度代理风险对照学习"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/5igVpV8F7lXED71fRVYC?utm_source=rss&utm_medium=article",
-   "cover": "img/a1573.webp"
-  },
-  {
-   "id": "a1574",
-   "title": "AI Agent 画图工具横评：Archify、diagram-design、drawio-skill 与 Mermaid 怎么选",
-   "summary": "实测四款让 Claude Code、Cursor 等编码 Agent 画架构图/流程图的方案，指出节点超过 12 个、带回退环和重试路径时 Mermaid 连线会交叉的坑。",
-   "content": "用 AI 画架构图，坑不在「画不出来」，而在图一复杂就崩：节点超过十几个、加上回退环和重试路径，Mermaid 的连线就开始交叉成一团。这篇横评对比了 Archify、diagram-design、drawio-skill 与 Mermaid 四种方案，分别适合快速草图、可编辑交付、以及复杂拓扑。对软件工程同学，课程设计、毕业设计的系统架构图和流程图是必交材料，选对工具能省下大量返工时间；工业软件实验班的同学画工艺流程与状态机图时同样适用。建议先用 Mermaid 出草图，超过 12 个节点就换可编辑方案。",
-   "source": "掘金",
-   "date": "2026-12-15",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Mermaid"
-   ],
-   "diff": 1,
-   "scene": "课设/简历加分",
-   "value": "**直接解决课设与毕设架构图返工问题，选对工具比画得快更重要。**",
-   "courses": "对应《软件工程》系统设计文档与《工业软件》流程建模，用于产出架构图与流程图。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "工业软件"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "横评 Archify、diagram-design、drawio-skill、Mermaid 四种方案",
-    "指出 Mermaid 在节点多、带回退环时连线交叉的典型问题",
-    "给出按图的复杂度选工具的实用建议"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7719378925462634532"
-  },
-  {
-   "id": "a1575",
-   "title": "货拉拉 Agent 六类分层记忆架构：从记住事实到理解用户的取舍",
-   "summary": "AICon 北京分享，货拉拉拆解 Agent 六类分层记忆的架构设计，讲清记忆分层在生产环境中的取舍。",
-   "content": "Agent 记不住上下文、或者把什么都往上下文里塞导致成本爆炸，是学生做 Agent 项目时最常见的两个极端。这场分享把记忆拆成六类分层，讨论哪些该短期缓存、哪些该持久化、哪些该按用户画像抽象，以及在真实业务里的取舍。对软件工程同学，这是设计 Agent 类课程设计时最值得抄的架构思路——不用自己发明轮子，先按分层把记忆模块拆开，再决定存储方案（Redis、向量库、关系库）。建议做课设时先画出自己的记忆分层图，再对照这篇检查遗漏。",
-   "source": "InfoQ中文",
-   "date": "2026-12-15",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Agent"
-   ],
-   "value": "**给 Agent 课设提供一套可直接照搬的记忆分层架构，避免上下文堆砌。**",
-   "courses": "对应《软件工程》系统架构设计与《人工智能导论》，用于 Agent 项目的记忆模块设计。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 64,
-   "brief": [
-    "把 Agent 记忆拆成六类分层，明确各自职责与存储位置",
-    "讨论生产环境中记忆分层的成本与效果取舍",
-    "适合作为 Agent 课程设计的架构参考模板"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/6hNLhG8KHKT4FMmkpK9G?utm_source=rss&utm_medium=article",
-   "cover": "img/a1575.webp"
-  },
-  {
-   "id": "a1576",
-   "title": "React Compiler 悄悄「退出优化」：你的慢列表为什么一点没变快",
-   "summary": "作者启用 React Compiler 后构建通过，但最慢的列表毫无提速——React DevTools 显示该组件没有 Memo 徽章，编译器检查过却放弃了优化。",
-   "content": "开了 React Compiler，构建也过了，结果最慢的那个列表一点没变快。作者用 React DevTools 一查才发现：屏幕上其他组件都带着 Memo ✨ 徽章，唯独这个昂贵的列表没有——编译器检查过它，然后默默放弃了。这类「静默退出优化」是前端性能调优里最隐蔽的坑：没有报错，没有警告，只有性能没变。对前端方向的同学，这提醒你性能优化必须用 DevTools 验证，而不是看构建日志。建议在自己的 React 项目里打开 DevTools 的 Memo 徽章，逐个组件核对哪些被编译器跳过了，再定位是哪些写法触发了 bailout。",
-   "source": "DEV Community",
-   "date": "2026-12-15",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React"
-   ],
-   "diff": 2,
-   "scene": "练手/简历加分",
-   "value": "**教你用 DevTools 徽章验证编译优化是否真的生效，避免「以为优化了」的假象。**",
-   "courses": "对应《Web 前端开发》性能优化章节，可作为 React 项目调优的排查方法。",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "React Compiler 会静默跳过部分组件，构建成功不代表被优化",
-    "用 React DevTools 的 Memo ✨ 徽章核对哪些组件被跳过",
-    "性能优化必须实测验证，不能只看构建日志"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/johnnylemonny/your-react-compiler-is-opting-out-and-not-telling-you-3ckl",
-   "cover": "img/a1576.webp"
-  },
-  {
-   "id": "a1577",
-   "title": "Android 接入 AI Agent 踩坑实录：远没有想象中简单",
-   "summary": "一位 Android 开发者复盘把 AI Agent 接入 App 的真实踩坑过程，涉及调用链路、状态管理与异常处理等工程细节。",
-   "content": "把 AI Agent 接进 App，看起来只是调个接口，实际踩坑不断：流式响应的状态管理、超时与重试、多轮会话的上下文同步、以及 Agent 返回不确定结果时 UI 该怎么兜底。这篇踩坑实录按真实项目顺序复盘了这些问题。对软件工程同学，如果你打算做「带 AI 功能的 App」作为课设或简历项目，这篇能帮你提前避开一半的返工；对信息安全方向，也能从中看到客户端调用外部模型时的数据边界问题。建议对照自己的项目，逐条检查异常处理与降级方案是否齐全。",
-   "source": "InfoQ中文",
-   "date": "2026-12-15",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Android"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**做带 AI 功能的 App 课设前先读这篇，能省掉大量异常处理的返工。**",
-   "courses": "对应《移动应用开发》《软件工程》，用于 AI 功能模块的异常与降级设计。",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "复盘 Android 接入 AI Agent 的真实工程踩坑",
-    "涉及流式响应、超时重试、多轮上下文同步与 UI 兜底",
-    "可对照检查自己 AI 类 App 项目的异常与降级设计"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/hGGePA7XF9DzyStkBjKj?utm_source=rss&utm_medium=article",
-   "cover": "img/a1577.webp"
-  },
-  {
-   "id": "a1578",
-   "title": "美团企业级 Agent 平台实践：从手脑分离到人机协作",
-   "summary": "美团分享企业级 Agent 平台的建设路径，从「手脑分离」的架构拆分讲到人机协作的落地方式。",
-   "content": "企业里做 Agent 平台，难点不是模型，而是把「决策的大脑」和「执行的手」拆开：大脑负责规划与推理，手负责调用内部系统与工具，中间用统一的协议和权限层连接。美团这场分享讲了他们从手脑分离走向人机协作的实践，包括哪些环节必须留人工确认、如何做任务编排与失败恢复。对软件工程同学，这是理解「平台化」与「模块解耦」的绝佳案例，比教科书上的分层架构更贴近真实约束；做 Agent 相关课设时，可以借用这套拆分思路来组织自己的代码结构。",
-   "source": "InfoQ中文",
-   "date": "2026-12-15",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Agent"
-   ],
-   "value": "**用真实企业案例理解平台化与解耦，比教科书分层架构更有参考价值。**",
-   "courses": "对应《软件工程》架构设计章节，用于理解平台化与模块解耦。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "讲清「手脑分离」：规划层与执行层解耦的架构思路",
-    "讨论人机协作中人工确认、任务编排与失败恢复的设计",
-    "可作为平台化与模块解耦的真实工程案例"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/sNQiicKGVyu7eYfzWcPX?utm_source=rss&utm_medium=article",
-   "cover": "img/a1578.webp"
-  },
-  {
-   "id": "a1579",
-   "title": "淘天 SRE Agent 长程任务后训练实践：运维场景的 Agent 怎么训",
-   "summary": "AICon 北京分享，淘天介绍 SRE Agent 在长程运维任务上的后训练实践，涉及任务分解与训练数据构造。",
-   "content": "运维场景的 Agent 和聊天机器人完全不同：一次故障排查可能跨越十几个步骤、持续几十分钟，中间还要处理工具调用失败和状态回滚。淘天这场分享讲的是 SRE Agent 在长程任务上的后训练实践——怎么把长流程拆成可训练的片段、怎么构造训练数据、怎么评估。对信息安全与管理专业，SRE 与安全运营的 Agent 化是同一套方法论，值得关注；对软件工程同学，这是理解「长程任务 Agent」与普通对话 Agent 差异的好材料。建议结合自己的课设，思考任务拆分的粒度如何影响可观测性。",
-   "source": "InfoQ中文",
-   "date": "2026-12-15",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Agent"
-   ],
-   "value": "**理解长程任务 Agent 与对话 Agent 的本质差异，对运维与安全运营方向都有用。**",
-   "courses": "对应《信息安全运维》《软件工程》，用于理解运维自动化与 Agent 任务分解。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "聚焦长程运维任务：跨多步骤、长时间、含失败回滚的 Agent",
-    "讨论后训练中的数据构造与任务分解方法",
-    "对安全运营 Agent 化有直接借鉴意义"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/ojduPqwIxM1HjQeBp1i9?utm_source=rss&utm_medium=article",
-   "cover": "img/a1579.webp"
   }
  ],
  "jobs": [
