@@ -1,6 +1,142 @@
 {
- "updatedAt": "2026-12-22 13:30",
+ "updatedAt": "2026-12-22 17:27",
  "news": [
+  {
+   "id": "a1700",
+   "title": "海光DCU+龙蜥2026：Agent开始修内核，国产算力栈怎么用",
+   "summary": "InfoQ复盘海光DCU与龙蜥社区一年进展：从驱动适配到用Agent自动修内核，国产算力软件栈正在补齐工具链。",
+   "content": "海光与龙蜥的2026年主线是让DCU真正跑顺Linux生态：驱动、编译器、容器与内核补丁的适配，并尝试用Agent自动定位和修复内核问题。对工业软件实验班的同学，这意味着国产算力平台上的部署、调优、排障会变成真实岗位技能。建议在Linux课或操作系统课里，用龙蜥镜像装一套DCU开发环境，跑通一个PyTorch小模型，再读一遍社区的内核补丁流程，简历上写“国产算力栈适配经验”比空谈信创更有说服力。",
+   "source": "InfoQ中文",
+   "date": "2026-12-22",
+   "cat": "industry",
+   "tracks": [
+    "工业软件",
+    "通用开发"
+   ],
+   "stack": [
+    "Linux",
+    "DCU"
+   ],
+   "value": "**国产算力栈的适配与排障能力，是信创岗位最直接的敲门砖**",
+   "courses": "操作系统/Linux课程：用龙蜥镜像搭DCU环境并跑通一个模型",
+   "tags": [
+    "工业软件",
+    "行业动态",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "DCU软件栈适配是国产算力落地的关键瓶颈",
+    "Agent修内核属于AI辅助系统工程的新方向",
+    "国产Linux发行版+加速卡是工业软件常见部署组合"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/dKlU4VgMvxAoEaNo0gfF?utm_source=rss&utm_medium=article",
+   "cover": "img/a1700.webp"
+  },
+  {
+   "id": "a1701",
+   "title": "用Synth搭全双工语音Agent：支持打断与实时工具调用",
+   "summary": "DEV教程用单个WebSocket实现全双工语音Agent，用户可随时打断，模型边听边调用工具。",
+   "content": "半双工语音机器人像对讲机：录音、转写、等LLM、等TTS，用户一插话就崩。这篇教程用Synth在单条WebSocket上做全双工，支持barge-in打断和实时工具调用，架构上把音频流、ASR、LLM、TTS并行编排。对软件工程同学，这是很好的课设题材：用Node或Python复现一个能打断的语音助手，重点练WebSocket状态机、流式处理和工具调用协议。做完能讲清楚“流式架构”和“并发编排”，面试AI应用岗时是硬通货。",
+   "source": "DEV Community",
+   "date": "2026-12-22",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "WebSocket",
+    "Node.js"
+   ],
+   "diff": 3,
+   "scene": "课设/简历加分",
+   "value": "**全双工语音Agent是AI应用开发里少见的、能写进简历的完整项目**",
+   "courses": "Web开发/分布式课程：用WebSocket实现流式语音交互课设",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "单WebSocket承载音频流+ASR+LLM+TTS并行",
+    "barge-in打断是语音交互体验的分水岭",
+    "实时工具调用把语音Agent接到真实业务"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Build a Full-Duplex Voice Agent With Barge-In and Live Tool Calls Using Synth",
+   "link": "https://dev.to/bluwing_ai/build-a-full-duplex-voice-agent-with-barge-in-and-live-tool-calls-using-synth-3d49",
+   "cover": "img/a1701.webp"
+  },
+  {
+   "id": "a1702",
+   "title": "JavaScript又显示NaN？常见成因与修复清单",
+   "summary": "DEV文章梳理JS出现NaN的典型原因：字符串参与运算、undefined参与计算、parseInt失败、除零等，并给出修复方式。",
+   "content": "做计算器、订单表单、价格合计时页面冒出NaN，本质是JS把无法转成数字的值拉进了算术运算。常见来源：表单value是字符串、parseInt没传进制或输入非法、对象属性undefined、0/0、日期解析失败。修复思路是入口处用Number()或parseInt(str,10)显式转换，配合Number.isNaN判断，金额用整数分或decimal库避免浮点误差。前端课和Web课做表单校验时，把这几条写成检查清单，比事后debug省时间。",
+   "source": "DEV Community",
+   "date": "2026-12-22",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**NaN是前端表单类课设最高频的坑，这份清单能直接省掉半天调试**",
+   "courses": "Web前端课程：表单校验与数据转换练习",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "表单输入默认是字符串，参与运算前必须显式转换",
+    "parseInt要带进制，Number.isNaN比全局isNaN可靠",
+    "金额计算避免浮点，用整数分或decimal库"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Why Does My JavaScript Show NaN? Causes and Fixes",
+   "link": "https://dev.to/sheettoapp/why-does-my-javascript-show-nan-causes-and-fixes-6o5",
+   "cover": "img/a1702.webp"
+  },
+  {
+   "id": "a1703",
+   "title": "当代码和执行不再昂贵，软件工程需要什么新范式",
+   "summary": "InfoQ讨论AI让编码与执行成本骤降后，软件工程在需求、验证、架构与协作上的范式变化。",
+   "content": "文章的核心判断是：写代码和跑代码变便宜后，瓶颈转移到需求澄清、架构决策、测试验证和系统可维护性。对软件工程专业学生，这直接改变学习重心：语法熟练度贬值，能把模糊需求拆成可验证的模块、能设计接口与数据流、能写自动化测试的人更值钱。建议在软件工程课和毕业设计里刻意练习“先写验收标准和测试用例，再让AI生成实现”，并保留设计文档。求职时能讲清楚自己如何验证AI产出，比会背框架更有区分度。",
+   "source": "InfoQ中文",
+   "date": "2026-12-22",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**把学习重心从写代码转向拆需求、做验证，是AI时代软件工程学生的护城河**",
+   "courses": "软件工程课程：用验收标准和测试用例驱动AI辅助开发",
+   "tags": [
+    "通用开发",
+    "求职就业",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "编码成本下降后，需求拆解与验证成为核心能力",
+    "自动化测试和设计文档是AI产出的质量闸门",
+    "面试可讲“如何验证AI生成的代码”作为差异化"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/xmu6R3jiRhVuE8bb2wtB?utm_source=rss&utm_medium=article",
+   "cover": "img/a1703.webp"
+  },
   {
    "id": "a1693",
    "title": "国产AI翻出1996年的老漏洞：新一轮「漏洞风暴」要来了？",
@@ -23,7 +159,7 @@
     "AI工具",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "AI把30年遗留代码审计成本大幅压低，漏洞发现速度提升",
@@ -3913,140 +4049,6 @@
    ],
    "buzz": [],
    "link": "https://juejin.cn/post/7719401527127916598"
-  },
-  {
-   "id": "a1584",
-   "title": "JavaScript 六种数据存储类型详解：Object、Array、Map、WeakMap、Set、WeakSet",
-   "summary": "一篇文章讲清 JS 中六种常用数据结构的适用场景与差异，重点对比 Map 与 Object、WeakMap 与 Map 的取舍。",
-   "content": "文章系统梳理 Object、Array、Map、WeakMap、Set、WeakSet 的用法与边界：Map 的键可以是任意类型且保持插入顺序，遍历性能稳定，适合频繁增删的字典场景；WeakMap/WeakSet 持有弱引用，键被回收后条目自动消失，常用于给 DOM 节点挂缓存、避免内存泄漏。对前端方向的同学，这是面试高频题，也是写组件状态管理、事件监听清理时的基本功。建议动手写个小 demo：用 WeakMap 缓存节点计算结果，再用 Chrome 内存面板对比普通 Map 的泄漏差异，比背概念记得牢。",
-   "source": "掘金",
-   "date": "2026-12-15",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "JavaScript"
-   ],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**吃透六种数据结构差异，前端面试和内存泄漏排查都能直接用上。**",
-   "courses": "对应《Web前端开发技术》《JavaScript程序设计》，可用于前端课程作业与面试准备。",
-   "tags": [
-    "前端开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "Map 键可为任意类型且保序，适合频繁增删的字典",
-    "WeakMap/WeakSet 弱引用，适合 DOM 缓存防内存泄漏",
-    "面试高频考点，也是组件状态与事件清理的基本功"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7719415020186828827"
-  },
-  {
-   "id": "a1585",
-   "title": "Rust 写业务代码有多舒服：anyhow 与 thiserror 的错误处理实践",
-   "summary": "文章从 anyhow 和 thiserror 两个库切入，讲 Rust 业务项目中如何区分“对外错误类型”和“内部错误传播”，写出靠谱项目。",
-   "content": "Rust 的错误处理常被吐槽繁琐，anyhow 负责应用层的错误聚合与上下文附加，thiserror 负责库层定义结构化错误类型，两者配合能大幅减少样板代码。文章进一步讨论业务代码里如何划分错误边界：对外暴露的接口用 thiserror 定义枚举，内部调用链用 anyhow 加 context 定位问题。对想接触系统编程或工业软件方向的同学，这是理解 Rust 工程实践的好入口。建议用 cargo new 建个小 CLI 项目，把文件读取、解析、写回三步分别用两种库处理，体会错误信息可读性的差别。",
-   "source": "掘金",
-   "date": "2026-12-16",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "练手/简历加分",
-   "value": "**掌握 Rust 错误处理双库组合，是写工业级 Rust 项目的基本功。**",
-   "courses": "对应《程序设计基础》《软件工程》，可用于系统编程类课程项目与工业软件方向技能储备。",
-   "tags": [
-    "通用开发",
-    "工业软件"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "thiserror 定义库层结构化错误，anyhow 做应用层聚合与上下文",
-    "按错误边界划分：对外枚举、对内 context 定位",
-    "适合作为系统编程与工业软件方向的 Rust 入门练习"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7719433322375987238"
-  },
-  {
-   "id": "a1586",
-   "title": "Ontology 让 Coding Agent 越用越懂项目：不只是 Memory",
-   "summary": "InfoQ 文章讨论在 Memory 之外引入 Ontology（本体）建模，让 Coding Agent 理解项目中的实体、关系与约束，从而减少重复解释。",
-   "content": "文章指出单纯靠 Memory 记录对话历史，Agent 仍会反复问“这个模块是干什么的”。引入 Ontology 后，把项目中的类、接口、配置项、依赖关系显式建模成实体与关系图，Agent 在生成代码前先查询本体，就能知道某个字段属于哪个服务、改动会影响哪些调用方。对做毕业设计或参与开源项目的同学，这提示了一个低成本实践：先用注释或 YAML 维护一份模块关系清单，再喂给 Coding Agent，观察生成代码的准确率变化。工业软件方向尤其受益，因为领域概念多、约束强，本体建模能把隐性知识显性化。",
-   "source": "InfoQ中文",
-   "date": "2026-12-16",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Agent",
-    "LLM"
-   ],
-   "diff": 2,
-   "scene": "简历加分",
-   "value": "**理解本体建模如何让 Coding Agent 真正读懂项目结构，为工业软件智能化提供思路。**",
-   "courses": "对应《软件工程》《人工智能导论》，可用于毕业设计中智能编码辅助与领域建模部分。",
-   "tags": [
-    "AI工具",
-    "工业软件"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "用本体建模项目实体与关系，弥补纯 Memory 的上下文缺失",
-    "Agent 生成前先查本体，减少跨模块改动的误判",
-    "工业软件领域概念多，本体建模价值更高"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/72edR9C3EYF0VLu9aU5e?utm_source=rss&utm_medium=article",
-   "cover": "img/a1586.webp"
-  },
-  {
-   "id": "a1572",
-   "title": "Java jar 防反编译实战：加密、混淆、本地化转换怎么选",
-   "summary": "一篇系统梳理 Java 程序防反编译手段的实操文章，覆盖 Class 加密、转本地代码、符号/数据/控制流混淆与预防性混淆，并给出初始化接口、数据访问接口的案例分析。",
-   "content": "很多人以为 jar 包加个壳就安全了，其实反编译工具几分钟就能还原逻辑。这篇文章把常见手段讲清楚了：隔离 Java 程序、对 Class 文件加密、转成本地代码、以及符号/数据/控制流/预防性四类混淆，并配了初始化接口和数据访问接口的案例分析。对信息安全与管理专业的同学，这是「代码保护」这一课最直接的落地材料；软件工程同学做课程设计或外包交付时，也能用它判断哪些保护值得做、哪些只是心理安慰。建议自己拿一个课设 jar 包，用 jadx 或 CFR 反编译一遍，再逐项加保护对比效果。",
-   "source": "掘金",
-   "date": "2026-12-15",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "信息安全"
-   ],
-   "stack": [
-    "Java"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「代码保护」从概念变成可动手验证的工程手段，直接对应 Java 与代码安全课程。**",
-   "courses": "对应《Java 程序设计》《软件安全/代码审计》，可作为课程设计交付前的加固清单。",
-   "tags": [
-    "Java全栈",
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "梳理 Class 加密、本地代码转换、四类混淆等防反编译手段",
-    "附初始化接口与数据访问接口的案例分析",
-    "建议动手用 jadx/CFR 反编译自己的课设 jar 做对比"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7719360294459834383"
   }
  ],
  "jobs": [
