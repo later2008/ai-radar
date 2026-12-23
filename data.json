@@ -1,6 +1,133 @@
 {
- "updatedAt": "2026-12-23 13:07",
+ "updatedAt": "2026-12-23 17:05",
  "news": [
+  {
+   "id": "a1719",
+   "title": "把同一份 Agent Skill 搬到不同编程 Agent：Markdown 复制之外还要处理脚本路径与工具差异",
+   "summary": "作者分享把一个为某款编程 Agent 写的 skill 迁移到另一款时的踩坑：复制 Markdown 看似简单，但第二个 Agent 找不到辅助脚本、索要它没有的工具、或对工作流步骤理解不同。",
+   "content": "很多同学在课设里用 Cursor、Claude Code、Codex 之类的编程 Agent 写代码，写顺手后会沉淀出 prompt 或 skill 文件。这篇实践提醒：skill 不是纯文本，它隐含了对工具集、脚本路径、执行顺序的假设。迁移到另一个 Agent 时，要逐条检查它调用的命令是否存在、相对路径是否还成立、步骤描述是否会被不同模型解读成不同动作。建议把 skill 拆成「说明文档 + 可执行脚本 + 依赖清单」三部分，脚本用标准 CLI 参数，说明里显式写出前置工具。这样团队里换 Agent、换人接手时不用重写。做毕业设计或团队项目时，这套做法能让你的 AI 辅助开发流程可复现。",
+   "source": "DEV Community",
+   "date": "2026-12-23",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "diff": 2,
+   "scene": "课设/团队项目",
+   "value": "**学会把 AI 编程 skill 做成可迁移、可复现的工程资产，而不是一次性 prompt。**",
+   "courses": "对应《软件工程》课程中的开发流程与配置管理实践，可作为团队协作工具链的加分项。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "skill 迁移失败常见原因：脚本路径、工具缺失、步骤语义歧义",
+    "把 skill 拆成说明+脚本+依赖清单，降低对特定 Agent 的绑定",
+    "团队协作时显式声明前置工具与执行顺序"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Using the Same Agent Skill in Different Coding Agents",
+   "link": "https://dev.to/nnennandukwe/using-the-same-agent-skill-in-different-coding-agents-4oj",
+   "cover": "img/a1719.webp"
+  },
+  {
+   "id": "a1720",
+   "title": "百度连拿央国企大标：Agent 不是当工具卖，而是按经营效益交付",
+   "summary": "百度「搭子」在央国企市场连续中标，核心思路是不把 Agent 当工具售卖，而是绑定企业实际经营指标来交付。",
+   "content": "这条对求职和做项目都有参考价值。企业买 Agent 不看模型多强，看能不能落到具体业务指标上——比如工单处理时长、报表生成效率、审批流转率。对软件工程同学来说，这意味着做课设或毕设时，如果涉及 AI 功能，最好写清楚「替代了哪个人工环节、省了多少时间、准确率多少」，而不是只展示调用了哪个模型。工业软件实验班的同学尤其可以关注：央国企的采购逻辑偏重可验收、可审计、可私有化部署，这决定了 Agent 产品的形态是流程嵌入而非独立聊天框。面试时能讲清「业务指标—系统设计—验收方式」这条链，比背模型参数更有说服力。",
+   "source": "钛媒体",
+   "date": "2026-12-23",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "value": "**理解企业级 Agent 的验收逻辑，让你的项目描述和面试回答对准真实采购标准。**",
+   "courses": "对应《软件工程》需求分析与系统设计章节，可用来练习把功能需求写成可量化的业务指标。",
+   "tags": [
+    "行业动态",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "Agent 落地卖点是经营效益而非模型能力",
+    "央国企采购看重可验收、可审计、可私有化",
+    "项目描述要写清替代的人工环节与量化收益"
+   ],
+   "buzz": [],
+   "link": "https://www.tmtpost.com/8250658.html"
+  },
+  {
+   "id": "a1721",
+   "title": "InfoQ：头部智能终端企业如何体系化升级 AI 人才，学生可对照技能清单补短板",
+   "summary": "InfoQ 报道头部智能终端企业的 AI 人才体系化培养实践，涉及岗位能力模型与培训路径。",
+   "content": "这类文章的价值不在新闻本身，而在它通常会把企业内部的 AI 岗位能力拆开：哪些是通用工程能力（数据结构、系统设计、测试），哪些是 AI 专项（模型调用、RAG、Agent 编排、评测），哪些是业务理解。对软件工程和信息安全专业的同学，可以拿它当一份「求职技能对照表」：把自己会的逐项打勾，缺的排进下学期计划。信息安全方向可以特别留意企业在 AI 应用中的权限控制、数据脱敏、日志审计要求，这些往往是招聘时的隐性门槛。建议读完只做一件事：列出 3 个你目前明显缺失、但企业明确提到的能力，选一个用寒假做个小项目补上。",
+   "source": "InfoQ中文",
+   "date": "2026-12-23",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**把企业 AI 人才标准当成自查清单，比盲目刷课更能对准招聘要求。**",
+   "courses": "对应《职业生涯规划》与专业实习准备，可作为制定个人技能提升计划的依据。",
+   "tags": [
+    "求职就业",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "企业 AI 人才能力通常分通用工程、AI 专项、业务理解三层",
+    "信息安全方向要关注 AI 应用的权限、脱敏、审计要求",
+    "读后动作：列出 3 个缺失能力并选一个做小项目"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/RFf8Qkhugpsuzxi8YgSM?utm_source=rss&utm_medium=article",
+   "cover": "img/a1721.webp"
+  },
+  {
+   "id": "a1722",
+   "title": "GPT-Ada 发布后，200 美元买到顶级 AI 的时代结束：学生该怎么选模型和预算",
+   "summary": "爱范儿评论认为 GPT-Ada 之后，低价获取顶级模型能力的窗口正在关闭，AI 使用成本结构将变化。",
+   "content": "对在校生最直接的影响是：以后「随便调最强模型」的免费或低价额度会收紧，做课设、练手时要开始考虑成本。建议养成三个习惯：一是按任务分级选模型，代码生成、结构化抽取用便宜模型，复杂推理再上贵的；二是把 prompt 和调用逻辑封装好，方便换模型，别把业务代码写死在某家 SDK 上；三是本地能跑的小模型（如量化后的开源模型）留一手，做离线演示和隐私数据处理时用得上。信息安全方向的同学还可以关注 API Key 管理、调用日志与费用监控，这些在企业里都是实打实的工程问题。",
+   "source": "爱范儿",
+   "date": "2026-12-23",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**提前建立模型成本意识与可替换的调用封装，避免课设和实习时被账单和供应商绑定卡住。**",
+   "courses": "对应《软件工程》中的接口设计与可维护性，可练习把外部 AI 服务抽象成可替换模块。",
+   "tags": [
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "按任务难度分级选模型，避免一律调用最贵模型",
+    "把模型调用封装成可替换层，不写死某家 SDK",
+    "保留本地小模型方案，用于离线演示与敏感数据"
+   ],
+   "buzz": [],
+   "link": "https://www.ifanr.com/1704005?utm_source=rss&utm_medium=rss&utm_campaign",
+   "cover": "img/a1722.webp"
+  },
   {
    "id": "a1710",
    "title": "HN 1328 分帖 269 条回答统计：Claude Code 之外，OpenAI 101 票、中国模型 96 票、Google 83 票",
@@ -24,7 +151,7 @@
     "AI工具",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "269 条回答按关键词统计：OpenAI 101、中国模型 96、Google 83",
@@ -3921,138 +4048,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26?utm_source=rss&utm_medium=article",
    "cover": "img/a1601.webp"
-  },
-  {
-   "id": "a1602",
-   "title": "Agentic 攻击工具正在“催收”技术债：开发者的安全欠账比想象中多",
-   "summary": "DEV 文章指出，具备自主能力的攻击工具会更快发现并利用系统中的技术债，开发者需要重新审视遗留代码与依赖风险。",
-   "content": "这篇文章的核心观点是：当攻击工具也具备 Agent 能力后，它们能自动扫描、组合利用系统中的技术债，比如过期依赖、硬编码密钥、未校验的输入。对信息安全与管理专业的同学，这是一次很好的“威胁建模”练习：拿自己或课程项目的代码库，用依赖扫描工具（如 npm audit、pip-audit）和静态分析工具跑一遍，统计高危项并写修复计划。软件工程同学也应把“依赖升级、密钥管理、输入校验”纳入课设验收清单，而不是等上线后再补。",
-   "source": "DEV Community",
-   "date": "2026-12-16",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "依赖扫描",
-    "静态分析"
-   ],
-   "value": "**把技术债当安全风险来管理，是信息安全与开发岗位的共同基本功。**",
-   "courses": "对应《信息安全导论》《软件测试》，可在课程项目中完成一次依赖与代码安全自查。",
-   "tags": [
-    "信息安全",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "Agentic 攻击工具会自动化发现并利用技术债",
-    "重点风险：过期依赖、硬编码密钥、未校验输入",
-    "建议用依赖扫描和静态分析工具做一次课程项目自查"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/korayyalcin/agentic-attack-tools-are-calling-in-tech-debt-developers-hold-more-of-the-receipts-than-they-think-37lo",
-   "cover": "img/a1602.webp"
-  },
-  {
-   "id": "a1603",
-   "title": "SpeakIt Panel：让 Claude Code 用语音朗读回复的免费插件",
-   "summary": "DEV 作者发布 SpeakIt Panel，可把 Claude Code 的每条回复实时朗读出来，适合长时间编码时减少盯屏阅读。",
-   "content": "SpeakIt Panel 是一个面向 Claude Code 的免费小工具，能在回复生成完成后自动朗读，作者还补上了面板控制。对经常用 AI 编程工具的同学，它的价值不在“炫技”，而在于把“读回复”变成“听回复”，适合调试等待、整理思路时并行获取信息。上手很简单：按项目说明安装插件、配置语音引擎即可。建议在课程项目里试用一周，记录它是否真的减少了切换窗口和阅读时间；如果效果一般，也能作为“AI 工具可用性评估”的小案例写进简历。",
-   "source": "DEV Community",
-   "date": "2026-12-16",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Claude Code"
-   ],
-   "diff": 1,
-   "scene": "练手/课设",
-   "value": "**用一个轻量插件体验 AI 编程工具的交互改进，并学会做可用性评估。**",
-   "courses": "对应《人机交互》《软件工程》，可作为课程项目中的工具评估素材。",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "免费 Claude Code 插件，自动朗读 AI 回复",
-    "适合长时间编码时减少盯屏阅读",
-    "可做一次小规模可用性评估，作为简历案例"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/cesarnml/speakit-panel-hear-claude-codes-replies-in-claudes-own-voice-1oa1",
-   "cover": "img/a1603.webp"
-  },
-  {
-   "id": "a1593",
-   "title": "别盲目信任你的 Agent：一次 API Key 泄露，账单多出 40 美元",
-   "summary": "一位开发者让本地 Agent 跑小项目，结果 OpenAI 账户被异常调用、超额欠费 40 美元。文章复盘了 Agent 在本地环境里如何不经意把 API key 带出去。",
-   "content": "这篇博客记录的是真实事故：作者醒来收到 OpenAI 异常活动提醒，后台显示账户超出限额、欠了 40 美元，而他原本只在 100 美元档位跑几个小项目。问题不在模型，而在 Agent 的运行方式——它会在本地读写文件、执行命令、拼接上下文，一旦把 .env、配置文件或日志里的 key 带进请求、写进输出或提交到仓库，就等于把凭证交了出去。对信息安全与管理专业的同学，这是一个可以直接复现的攻防案例：用最小权限的临时 key、把密钥放进环境变量而非代码、给 Agent 限定可读目录、开启账单告警。做课设或实习接入大模型 API 时，先把这几条落到自己的项目里，比事后追账单有用得多。",
-   "source": "开源中国",
-   "date": "2026-12-16",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Agent",
-    "API安全"
-   ],
-   "value": "**把「Agent 会泄露密钥」当成必修的凭证安全课，而不是别人的事故。**",
-   "courses": "对应《信息安全技术》《Web 应用安全》中的密钥管理与访问控制章节，可作为课程案例复现。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "本地 Agent 会读写文件、执行命令，容易把 .env 或日志里的 key 带进上下文",
-    "损失 40 美元，但暴露的是凭证管理流程的缺失",
-    "对策：临时 key、环境变量、目录白名单、账单告警"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504345"
-  },
-  {
-   "id": "a1594",
-   "title": "Java 近期资讯：JDK 28 进入稳定阶段，JDK 29 专家组成立",
-   "summary": "InfoQ 汇总了 JDK 28 进入稳定阶段、JDK 29 专家组成立，以及 MicroProfile、JobRunr、JHipster 的最新更新。",
-   "content": "这条资讯对 Java 方向的同学是「版本节奏表」：JDK 28 进入稳定阶段意味着新特性基本定型，JDK 29 专家组已成立说明下一轮 JEP 讨论开始；MicroProfile、JobRunr、JHipster 的更新则对应微服务、后台任务调度和脚手架生成三个常见工程场景。建议做法：先看 JDK 28 的 release notes 里与自己相关的语言/API 变化，再对照课程里的 Java 项目检查是否用到了被弃用的 API；JobRunr 这类任务调度库可以在课设的「定时任务」需求里替换掉手写 Timer。不要盲目追新版本，重点是知道哪些特性会在你毕业前进入 LTS，简历上写「熟悉 JDK 新特性」时能说清楚具体是哪几条。",
-   "source": "InfoQ中文",
-   "date": "2026-12-16",
-   "cat": "industry",
-   "tracks": [
-    "Java"
-   ],
-   "stack": [
-    "JDK",
-    "MicroProfile"
-   ],
-   "value": "**用版本节奏表判断哪些 Java 特性值得学、哪些该避开。**",
-   "courses": "对应《Java 程序设计》《企业级应用开发》，可用于课程项目的依赖与版本选型。",
-   "tags": [
-    "Java全栈",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "JDK 28 进入稳定阶段，JDK 29 专家组已成立",
-    "MicroProfile、JobRunr、JHipster 均有更新",
-    "关注与自己项目相关的 API 变化和弃用项"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/O0Yd1Dw1RZ6Ak4M9NIfC?utm_source=rss&utm_medium=article",
-   "cover": "img/a1594.webp"
   }
  ],
  "jobs": [
