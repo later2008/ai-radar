@@ -1,6 +1,213 @@
 {
- "updatedAt": "2026-12-23 17:05",
+ "updatedAt": "2026-12-24 04:14",
  "news": [
+  {
+   "id": "a1723",
+   "title": "Lyft 支付压测实战：假乘客、假支付，真生产环境",
+   "summary": "Lyft 在真实生产环境用仿真乘客与仿真支付做压测，验证支付链路在极端流量下的稳定性，同时避免真实资金风险。",
+   "content": "支付系统最怕的不是功能错，而是流量洪峰下的雪崩。Lyft 的做法是：构造假乘客、假支付请求，但让流量真实打到生产环境的支付链路上，观察限流、重试、幂等、对账等环节的真实表现。对信息安全与管理专业同学，这是「生产环境安全测试」的典型案例：如何在真实系统上做可控的故障注入，如何设计仿真数据避免污染真实账务，如何用熔断与降级兜底。做课设里的支付模块时，可以借鉴它的思路——先写清楚「哪些环节必须幂等、哪些必须限流」，再谈压测。",
+   "source": "InfoQ中文",
+   "date": "2026-12-24",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "分布式系统",
+    "压测"
+   ],
+   "value": "**学会在生产环境做可控压测，是支付与安全岗位的硬技能。**",
+   "courses": "对应《软件测试》《信息安全技术》，可作支付模块课设的压测方案参考。",
+   "tags": [
+    "信息安全",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "生产环境压测：仿真数据 + 真实链路",
+    "支付链路重点：幂等、限流、重试、对账",
+    "安全测试视角：可控故障注入与数据隔离"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/2uias3zoHNgK1eXlm9OB?utm_source=rss&utm_medium=article",
+   "cover": "img/a1723.webp"
+  },
+  {
+   "id": "a1724",
+   "title": "亚马逊云给 AI 智能体设硬预算：别等账单告警才后悔",
+   "summary": "亚马逊云科技为 AI 智能体引入硬性预算上限，防止智能体在循环调用中把费用烧穿。",
+   "content": "AI 智能体最大的工程风险之一是「失控循环」：一个 Agent 反复调用模型和工具，账单在告警响起前就已经花出去了。亚马逊云科技的做法是给智能体设硬预算——在调用层做额度扣减与熔断，而不是依赖事后告警。对软件工程同学，这是一个很好的「资源治理」设计题：在调用链里加计数器、配额、超时与重试上限，把成本当作一等公民。做课设里的 AI 功能时，先想清楚「一次请求最多花多少钱、最多调几次」，再写业务逻辑。",
+   "source": "InfoQ中文",
+   "date": "2026-12-24",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "AI Agent",
+    "云服务"
+   ],
+   "value": "**把成本当一等公民，是 AI 应用上线前的必答题。**",
+   "courses": "对应《软件工程》《云计算》，可在 AI 课设中加配额与熔断设计。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "硬预算：调用层扣减额度并熔断",
+    "防失控循环：配额、超时、重试上限",
+    "成本治理是 AI 应用的工程必修课"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb?utm_source=rss&utm_medium=article",
+   "cover": "img/a1724.webp"
+  },
+  {
+   "id": "a1725",
+   "title": "TypeScript 7.1 如何让编码智能体更聪明",
+   "summary": "freeCodeCamp 解析 TypeScript 7.1 的类型系统改进如何提升 AI 编码代理理解代码库的准确度。",
+   "content": "AI 编码代理读代码库时，类型信息就是它的「地图」。TypeScript 7.1 在类型推断与错误信息上的改进，让代理能更准确地判断函数签名、可选字段和泛型约束，减少瞎改。对前端同学，这意味着两件事：一是写清类型注解不只是给人看，也是给 Agent 看；二是项目里类型越严格，AI 辅助重构越可靠。做课设时可以先跑通 tsc 严格模式，再让 AI 帮你重构组件，对比一下类型覆盖率提升前后的返工率。",
+   "source": "freeCodeCamp",
+   "date": "2026-12-22",
+   "cat": "tool",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "TypeScript",
+    "AI 编码"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**类型写得越严，AI 帮你改代码越靠谱。**",
+   "courses": "对应《Web 前端开发》，可在前端课设中实践 strict 模式与 AI 重构。",
+   "tags": [
+    "前端开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 65,
+   "brief": [
+    "类型信息是 AI 代理理解代码的「地图」",
+    "严格类型提升 AI 重构准确度",
+    "实践：先开 strict，再让 AI 重构"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How TypeScript 7.1 Makes Coding Agents Smarter",
+   "link": "https://www.freecodecamp.org/news/how-typescript-7-1-makes-coding-agents-smarter/",
+   "cover": "img/a1725.webp"
+  },
+  {
+   "id": "a1726",
+   "title": "2 天 4 模块 1 个 Agent Skill：公募基金研究员把日报做成「凭证据」",
+   "summary": "InfoQ 案例：头部公募基金研究员用 2 天、4 个模块、1 个 Agent Skill，把研究报告日报从凭感觉改为凭证据。",
+   "content": "这个案例的价值不在金融，而在方法论：一个非工程背景的研究员，用 2 天时间、4 个模块、1 个 Agent Skill，把重复性的日报工作拆成可复用的技能。核心是「凭证据」——每个结论都能追溯到数据来源，而不是模型自由发挥。对软件工程同学，这是 Agent Skill 的最小可行范式：输入结构化、步骤可复现、输出可校验。做课设时可以把「周报生成」「接口文档整理」做成一个 Skill，重点练提示词之外的工程部分：数据源、校验规则、失败重试。",
+   "source": "InfoQ中文",
+   "date": "2026-12-24",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent",
+    "Prompt"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**把重复工作拆成可校验的 Skill，比会写提示词更值钱。**",
+   "courses": "对应《软件工程》《人工智能导论》，可作 Agent 应用课设的案例模板。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "非工程师也能 2 天做出可复用 Agent Skill",
+    "关键在「凭证据」：结论可追溯数据源",
+    "可迁移到周报、文档整理等重复任务"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/TD1Ja5hxkUspAEWrRLIX?utm_source=rss&utm_medium=article",
+   "cover": "img/a1726.webp"
+  },
+  {
+   "id": "a1727",
+   "title": "reef：7.6k 星的持续自我改进智能体基础设施",
+   "summary": "GitHub 项目 reef 提供持续自我改进智能体的基础设施，Python 实现，近 7 日仍在更新。",
+   "content": "reef 是一个 Python 写的智能体基础设施项目，主打「持续自我改进」——让 Agent 在运行中积累经验、迭代策略。对想深入 Agent 方向的同学，它比调用现成 API 更有价值：可以读它的任务调度、记忆存储、反馈回路设计，理解一个 Agent 系统在工程上要解决哪些问题。建议先跑通最小示例，再挑一个模块（如记忆或评估）做二次开发，写进简历比「调过 API」有说服力。",
+   "source": "GitHub",
+   "date": "2026-12-24",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Python",
+    "AI Agent"
+   ],
+   "diff": 3,
+   "scene": "简历加分/练手",
+   "value": "**读一个 Agent 基础设施的源码，胜过调十次 API。**",
+   "courses": "对应《人工智能导论》《Python 程序设计》，可作 Agent 方向课设底座。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "Python 实现，7.6k 星，持续更新",
+    "重点看调度、记忆、反馈回路设计",
+    "适合做二次开发写进简历"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Human-Agent-Society/reef",
+   "link": "https://github.com/Human-Agent-Society/reef",
+   "cover": "img/a1727.webp"
+  },
+  {
+   "id": "a1728",
+   "title": "一月孵化 50+ 落地级 AI 应用：头部互联网公司的内部创新大赛",
+   "summary": "InfoQ 报道某头部互联网公司通过内部创新大赛，一个月孵化 50 多个可落地的 AI 应用，并形成人才培养机制。",
+   "content": "这条对求职准备最直接：企业招 AI 应用方向的人，看的是「能不能把想法做成能跑的东西」。该公司用内部创新大赛的方式，一个月产出 50+ 落地级应用，说明门槛并不在算法，而在工程落地——需求拆解、快速原型、数据接入、上线验证。对软件工程同学，建议在校期间就用课设或竞赛攒 2-3 个「能演示、有数据、有用户」的小应用，面试时比背八股更有说服力。",
+   "source": "InfoQ中文",
+   "date": "2026-12-24",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI 应用"
+   ],
+   "value": "**求职 AI 应用岗，作品集比八股更管用。**",
+   "courses": "对应《软件工程》《创新创业实践》，可结合课设做作品集。",
+   "tags": [
+    "求职就业",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "企业看落地能力，不看会不会调 API",
+    "一个月 50+ 应用的产出节奏靠工程化",
+    "建议攒 2-3 个可演示的小应用"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/IZ65ce9PmI7pFefRUebh?utm_source=rss&utm_medium=article",
+   "cover": "img/a1726.webp"
+  },
   {
    "id": "a1719",
    "title": "把同一份 Agent Skill 搬到不同编程 Agent：Markdown 复制之外还要处理脚本路径与工具差异",
@@ -23,7 +230,7 @@
     "通用开发",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "skill 迁移失败常见原因：脚本路径、工具缺失、步骤语义歧义",
@@ -3845,209 +4052,6 @@
    "buzz": [],
    "link": "https://www.qbitai.com/2026/12/517519.html",
    "cover": "img/a1613.webp"
-  },
-  {
-   "id": "a1604",
-   "title": "用 evals 给 GitHub Copilot 做评测：让 AI 编码助手真正稳定可用",
-   "summary": "GitHub 官方给出分步指南，教你为 Copilot 编写评测集（evals），量化并持续改进日常使用的 AI 编码技能。",
-   "content": "很多人用 Copilot 只靠感觉判断“好不好用”，结果换个项目就翻车。这篇官方指南把评测流程拆成可操作步骤：先定义任务与期望输出，准备一组覆盖典型场景的测试用例，再对提示词、上下文和自定义技能做 A/B 对比，记录通过率与回归情况。对软件工程学生来说，这相当于把单元测试的思路搬到 AI 辅助开发上——你可以给自己的课设写一套小评测，验证不同提示词对代码生成质量的影响，写进简历或课程报告里，比“我会用 Copilot”有说服力得多。",
-   "source": "GitHub Blog",
-   "date": "2026-12-16",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "GitHub Copilot"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**学会给 AI 编码助手写评测，是把“会用 AI”变成“能证明 AI 有效”的关键一步。**",
-   "courses": "对应《软件测试》与《软件工程》课程，可作为课程项目中的 AI 工具质量验证环节。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "为 AI 编码助手建立可量化的评测集，而非凭感觉判断",
-    "覆盖提示词、上下文与自定义技能的对比与回归",
-    "把单元测试思维迁移到 AI 辅助开发流程"
-   ],
-   "buzz": [],
-   "link": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
-   "cover": "img/a1604.webp"
-  },
-  {
-   "id": "a1605",
-   "title": "自建 Rust LLM 网关：解决 429 限流与多模型切换的工程实践",
-   "summary": "作者用 Rust 自建 LLM 网关替代 Node/Python 代理，解决 AI 编码编辑器与工作流中 API 限流、密钥轮换等常见故障。",
-   "content": "用 Cline、Continue 这类 AI 编码工具或跑 n8n 工作流时，最烦的失败模式是中途某个上游 key 触发 429 限流，任务直接断掉。作者的做法是写一个轻量网关：统一入口、多 key 轮询与故障转移、请求重试与超时控制，并利用 Rust 的低内存占用和高并发特性降低代理层开销。对软件工程学生来说，即使不写 Rust，这个架构思路也值得抄——用 Java（Spring Cloud Gateway）或 Node 实现一个多模型路由层，作为毕业设计或实习项目的“AI 基础设施”模块，能体现你对系统稳定性的理解。",
-   "source": "DEV Community",
-   "date": "2026-12-16",
-   "cat": "stack",
-   "tracks": [
-    "通用开发",
-    "Java"
-   ],
-   "stack": [
-    "Rust",
-    "LLM Gateway"
-   ],
-   "value": "**多模型网关是 AI 应用里最容易被忽视却最值钱的一层工程能力。**",
-   "courses": "对应《分布式系统》与《计算机网络》，可做 API 网关与限流重试的课程设计。",
-   "tags": [
-    "通用开发",
-    "Java全栈",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "统一 LLM 入口，多 key 轮询与 429 故障转移",
-    "代理层用 Rust 换取低开销与高并发",
-    "架构思路可平移到 Java/Node 实现"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/ziya_intelligentsolution/why-i-built-a-rust-llm-gateway-instead-of-using-a-node-or-python-proxy-5cci",
-   "cover": "img/a1605.webp"
-  },
-  {
-   "id": "a1606",
-   "title": "CowAgent 开源架构拆解：如何设计一个开放式 Personal Agent",
-   "summary": "AICon 北京分享 CowAgent 的开源架构实践，讲个人 Agent 的模块划分、工具调用与扩展机制。",
-   "content": "Personal Agent 不是套个聊天框就完事，难点在架构：会话与记忆如何分层、工具（tool calling）如何注册与调度、权限与沙箱怎么隔离、插件如何热插拔。这场分享以开源项目 CowAgent 为例，讲它如何把 Agent 拆成可替换的组件，让开发者能按需接入自己的工具和数据源。对软件工程和信息安全专业都有参考价值：前者可以照着做课程设计里的“智能助手”模块，后者可以关注工具调用带来的越权与注入风险，在报告中专门讨论沙箱与权限边界。",
-   "source": "InfoQ中文",
-   "date": "2026-12-16",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Agent",
-    "开源架构"
-   ],
-   "value": "**看懂一个开源 Agent 的架构，比会调 API 更能体现工程能力。**",
-   "courses": "对应《软件体系结构》与《信息安全导论》，可用于课程设计的智能助手模块与安全分析。",
-   "tags": [
-    "通用开发",
-    "信息安全",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "Agent 的记忆分层、工具注册与调度机制",
-    "插件化架构与可替换组件的设计取舍",
-    "工具调用带来的权限与注入风险值得单独讨论"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/csClJCxLQQba7FeLymTO?utm_source=rss&utm_medium=article"
-  },
-  {
-   "id": "a1607",
-   "title": "千问办公开放“应用”与生态平台：Agent 直接接入 SaaS 业务现场",
-   "summary": "千问办公上线应用与生态开放平台，让 Agent 直接操作 SaaS 中的业务数据与流程。",
-   "content": "这次更新的关键不是模型，而是“入口”：Agent 不再只是对话框，而是能直接站进 SaaS 的业务现场，读写表格、审批、文档等对象。对开发者意味着两件事：一是会出现一批基于开放平台的应用开发需求，接口鉴权、数据权限、操作审计是绕不开的工程问题；二是安全专业要关注 Agent 代用户操作时的越权与审计追溯。想做课设的同学，可以尝试用开放平台 API 做一个“自动整理周报/审批单”的小工具，比纯前端 demo 更贴近真实业务。",
-   "source": "InfoQ中文",
-   "date": "2026-12-16",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Agent",
-    "SaaS API"
-   ],
-   "value": "**Agent 接入业务系统后，权限与审计才是开发者的主战场。**",
-   "courses": "对应《Web 应用开发》与《信息安全》，可做开放平台 API 集成与权限控制实验。",
-   "tags": [
-    "通用开发",
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "Agent 从对话入口进入 SaaS 业务对象与流程",
-    "开放平台带来接口鉴权、数据权限、操作审计需求",
-    "可基于开放 API 做自动化办公小工具作为课设"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/ScrTKwjx6j7iA5guWtl6?utm_source=rss&utm_medium=article",
-   "cover": "img/a1607.webp"
-  },
-  {
-   "id": "a1608",
-   "title": "HTTP 402 按次付费接口：给 AI Agent 用的 12 个 B2B 数据端点",
-   "summary": "介绍基于 HTTP 402 与 x402/Stripe MPP 的按次付费 API，让 Agent 无需人工注册即可调用外部数据。",
-   "content": "传统 B2B 数据接口要求人工注册、年费席位、手动轮换密钥，Agent 根本没法自助调用。HTTP 402 Payment Required 配合 x402 协议，让“调用即付费”成为可能：请求返回 402，客户端完成支付后重试即可拿到数据。文章列出 12 个按次计费端点（企业信息、邮箱验证等）。对信息安全专业来说，这是很好的协议与支付安全案例：402 状态码语义、支付凭证防重放、调用方身份与额度控制都值得在课程报告里分析；对开发同学，则是理解“机器对机器计费”接口设计的入口。",
-   "source": "DEV Community",
-   "date": "2026-12-16",
-   "cat": "stack",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "HTTP 402",
-    "x402"
-   ],
-   "value": "**理解机器间按次计费的协议设计，是 Agent 时代接口安全的新考点。**",
-   "courses": "对应《计算机网络》与《信息安全》，可作为 HTTP 协议与支付安全的案例分析。",
-   "tags": [
-    "信息安全",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "HTTP 402 + x402 实现调用即付费，免人工注册",
-    "12 个按次计费的 B2B 数据端点示例",
-    "支付凭证防重放与额度控制是安全分析重点"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/peoplesearchim/12-http-402-pay-per-call-endpoints-for-ai-agents-b2b-people-search-verified-emails-and-company-170g",
-   "cover": "img/a1608.webp"
-  },
-  {
-   "id": "a1601",
-   "title": "Kiro 从 AI IDE 走向 Agentic 工程系统：AI 编程工具的下一个形态",
-   "summary": "InfoQ 介绍 Kiro 如何从 AI IDE 演进为 Agentic 工程系统，把需求、任务拆解、代码生成与验证串成一条工程流水线。",
-   "content": "Kiro 的演进路线值得关注：它不再只是“补全代码的编辑器”，而是把需求描述、任务拆分、代码生成、测试验证串成 Agent 工作流。对软件工程同学来说，这对应的是“如何把大模型接入真实工程流程”，而不是只写 prompt。建议在课设里做一次小实验：用 AI 编程工具完成一个模块，记录它生成的计划、改动文件和测试结果，对比手工开发的返工率。工业软件实验班可以重点看它如何处理需求变更与回归验证，这正是工业软件交付中最怕出问题的环节。",
-   "source": "InfoQ中文",
-   "date": "2026-12-16",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "AI IDE",
-    "Agent"
-   ],
-   "value": "**理解 AI 编程工具如何进入真实工程流程，比只会写 prompt 更有竞争力。**",
-   "courses": "对应《软件工程》《软件测试》，可在课程项目中实践 AI 辅助开发流程。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "AI IDE 正从代码补全升级为 Agentic 工程系统",
-    "关注需求拆解、任务规划、测试验证的闭环",
-    "适合在课设中对比 AI 辅助与手工开发的返工率"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26?utm_source=rss&utm_medium=article",
-   "cover": "img/a1601.webp"
   }
  ],
  "jobs": [
