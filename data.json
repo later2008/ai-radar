@@ -1,6 +1,207 @@
 {
- "updatedAt": "2026-12-24 17:05",
+ "updatedAt": "2026-12-25 03:57",
  "news": [
+  {
+   "id": "a1739",
+   "title": "每天新建 50 万个代码仓库：AI Agent 正在逼 Git 基础设施重新设计",
+   "summary": "InfoQ 报道，AI Agent 每天创建约 50 万个代码仓库，传统 Git 托管与 CI 架构面临压力，基础设施正在被重新设计。",
+   "content": "当 Agent 每天自动创建几十万个仓库时，传统 Git 托管在仓库数量、存储、权限和 CI 触发上都承受压力。文章讨论的重新设计方向包括：仓库生命周期自动化、按需清理、更细粒度的权限与审计，以及把 Agent 产出的代码纳入可追溯的评审流程。对软件工程同学来说，这提醒我们：以后写的代码很可能由 Agent 提交，你更需要掌握分支策略、PR 评审、CI 流水线和仓库治理，而不是只关注本地 git commit。做课设时，可以尝试给自动生成的代码加一套最小评审流程。",
+   "source": "InfoQ中文",
+   "date": "2026-12-25",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Git",
+    "CI/CD"
+   ],
+   "value": "**理解 Agent 时代的代码治理，比会写代码更稀缺**",
+   "courses": "对应《软件工程》《软件配置管理》，可把仓库治理与 CI 流程写进课设报告",
+   "tags": [
+    "通用开发",
+    "行业动态",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "Agent 规模化提交代码，仓库治理成为新瓶颈",
+    "关注分支策略、PR 评审、CI 触发与权限审计",
+    "课设可练习给自动生成代码加最小评审流程"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/8K0d7v7HNFVxhkH5y5yo?utm_source=rss&utm_medium=article",
+   "cover": "img/a1739.webp"
+  },
+  {
+   "id": "a1740",
+   "title": "用 Docker、Compose 和 Nginx 把 MERN 电商微服务容器化：完整实操指南",
+   "summary": "freeCodeCamp 教程演示如何把 MERN 电商微服务应用用 Docker、Docker Compose 和 Nginx 反向代理部署起来。",
+   "content": "这篇教程从零把 MERN 电商拆成多个微服务，再逐个写 Dockerfile、用 Docker Compose 编排、用 Nginx 做反向代理和静态资源分发。对软件工程学生，它覆盖了容器化、服务拆分、环境变量管理、端口映射和网关配置这些求职高频点。建议照着跑一遍，把 Compose 文件改成自己的课设项目，并记录每个服务的依赖关系与启动顺序。注意不要把数据库密码写进镜像，用 .env 或 secrets 管理。",
+   "source": "freeCodeCamp",
+   "date": "2026-12-23",
+   "cat": "tut",
+   "tracks": [
+    "通用开发",
+    "前端"
+   ],
+   "stack": [
+    "Docker",
+    "Nginx"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**一套能直接写进简历的容器化部署实操**",
+   "courses": "对应《Web 开发》《软件工程》，可作为课设部署与运维章节的参考",
+   "tags": [
+    "通用开发",
+    "前端开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "MERN 微服务 + Dockerfile + Compose + Nginx 全链路",
+    "覆盖服务拆分、环境变量、端口映射与网关配置",
+    "可迁移到自己的课设项目作为部署章节"
+   ],
+   "buzz": [],
+   "link": "https://www.freecodecamp.org/news/how-to-dockerize-a-mern-e-commerce-microservices-app/",
+   "cover": "img/a1740.webp"
+  },
+  {
+   "id": "a1741",
+   "title": "NitroUI：用 React 和 TypeScript 直接构建原生 iOS/Android 应用",
+   "summary": "GitHub 项目 NitroUI 让开发者用 React 与 TypeScript 编写原生 iOS 和 Android 应用，Hacker News 讨论热度较高。",
+   "content": "NitroUI 的思路是把 React 组件模型和 TypeScript 类型系统带到原生移动端，而不是走 WebView 或跨平台桥接。对前端方向的同学，它值得关注的点是：组件如何映射到原生视图、TS 类型如何约束原生 API、以及和 React Native 的差异。建议先读 README 跑通示例，再对比 React Native 的架构，写一篇技术笔记。如果你做过 React 项目，这会是一个不错的简历加分项，但要注意生态成熟度，别在课程大作业里贸然全量采用。",
+   "source": "Hacker News",
+   "date": "2026-12-24",
+   "cat": "tool",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "React",
+    "TypeScript"
+   ],
+   "diff": 2,
+   "scene": "练手/简历加分",
+   "value": "**前端同学了解原生渲染新路径的窗口**",
+   "courses": "对应《移动应用开发》《Web 前端开发》，可作为跨端方案对比的案例",
+   "tags": [
+    "前端开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "React + TypeScript 写原生 iOS/Android",
+    "关注组件到原生视图的映射与类型约束",
+    "适合对比 React Native 架构写技术笔记"
+   ],
+   "buzz": [],
+   "link": "https://github.com/margelo/nitro-ui",
+   "cover": "img/a1741.webp"
+  },
+  {
+   "id": "a1742",
+   "title": "几百个 Agent 同时跑怎么不卡？英特尔与龙蜥在操作系统层找答案",
+   "summary": "InfoQ 报道英特尔与龙蜥社区从操作系统层优化多 Agent 并发调度，解决数百个 Agent 同时运行时的资源争用问题。",
+   "content": "当一台机器上同时跑几百个 Agent，瓶颈往往不在模型，而在进程调度、内存隔离、I/O 和上下文切换。文章介绍英特尔与龙蜥在 OS 层的探索，包括资源配额、调度策略和隔离机制。对信息安全与管理专业的同学，这类内容对应系统资源隔离与安全边界；对软件工程同学，则能帮助你理解容器、cgroup 和并发调度的底层逻辑。建议结合 Linux 的 cgroup/namespace 做一次实验，观察限制 CPU 和内存后 Agent 任务的延迟变化。",
+   "source": "InfoQ中文",
+   "date": "2026-12-25",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Linux"
+   ],
+   "value": "**理解 Agent 规模化的底层是系统资源隔离**",
+   "courses": "对应《操作系统》《Linux 系统管理》，可结合 cgroup 实验加深理解",
+   "tags": [
+    "信息安全",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "多 Agent 并发的瓶颈在 OS 调度与资源隔离",
+    "涉及 cgroup、namespace、调度策略",
+    "可做限制 CPU/内存后的延迟对比实验"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/TQ8zJYBA3p4IQveQ3ZWE?utm_source=rss&utm_medium=article",
+   "cover": "img/a1742.webp"
+  },
+  {
+   "id": "a1743",
+   "title": "国产 Agent 盲测直接跑通 CUDA 编译器：5 大难题对标 Anthropic",
+   "summary": "钛媒体实测国产 Agent 在 5 大真实工作难题上的表现，包括直接跑通 CUDA 编译器，并与 Anthropic 能力对标。",
+   "content": "这篇实测把国产 Agent 放进真实工程任务里，其中“直接跑通 CUDA 编译器”这类任务考察的是环境配置、错误定位和迭代修复能力，而不是简单问答。对软件工程同学，值得学的是它的评测思路：给 Agent 一个可验证的目标（编译通过、测试通过），看它能否自主排查。你可以拿自己的课设做类似实验，比如让 Agent 修复一个编译错误或跑通单元测试，记录成功率和耗时。对信息安全同学，也要注意 Agent 执行命令时的权限边界。",
+   "source": "钛媒体",
+   "date": "2026-12-25",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "CUDA"
+   ],
+   "value": "**学会用可验证任务评估 Agent，而不是看演示**",
+   "courses": "对应《软件测试》《编译原理》，可把 Agent 修复实验写进课程报告",
+   "tags": [
+    "通用开发",
+    "工业软件",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "用可验证目标评测 Agent：编译通过、测试通过",
+    "关注环境配置、错误定位与迭代修复能力",
+    "可拿自己的课设做 Agent 修复实验并记录成功率"
+   ],
+   "buzz": [],
+   "link": "https://www.tmtpost.com/8248947.html"
+  },
+  {
+   "id": "a1744",
+   "title": "把 MCP Server 从 Claude Code 迁到 Codex CLI：/import 一条命令",
+   "summary": "DEV 社区教程介绍在 Codex CLI 空会话中输入 /import，选择 Claude Code 并检查检测到的 MCP Server 配置，完成迁移。",
+   "content": "MCP（Model Context Protocol）正在成为 AI 编程工具连接外部工具的标准。这篇教程给出迁移路径：在空闲的 Codex CLI 会话里输入 /import，选择 Claude Code，然后逐项检查系统检测到的 MCP Server 配置，缺失的再手动补。对常用 AI 编程工具的同学，实用点是理解 MCP 配置结构（命令、参数、环境变量），以及不同工具间配置如何复用。建议在自己的项目里配置一个最小 MCP Server，再走一遍迁移流程，顺便检查敏感环境变量是否被带过去。",
+   "source": "DEV Community",
+   "date": "2026-12-25",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "MCP"
+   ],
+   "diff": 1,
+   "scene": "练手",
+   "value": "**掌握 MCP 配置迁移，AI 编程工具切换不再重配**",
+   "courses": "对应《软件工程》工具链实践，可作为开发环境配置章节的补充",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "Codex CLI 中用 /import 迁移 Claude Code 的 MCP 配置",
+    "理解 MCP Server 的命令、参数与环境变量结构",
+    "迁移时检查敏感环境变量是否泄露"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/thanawat_wonchai/withiiyaay-mcp-servers-cchaak-claude-code-aipyang-codex-1m6b",
+   "cover": "img/a1744.webp"
+  },
   {
    "id": "a1734",
    "title": "面壁智能让AI从零写训练框架：刘知远预判2027年AI三大转向",
@@ -23,7 +224,7 @@
     "AI工具",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "AI从零写训练框架，工程验证环节仍需人把关",
@@ -3839,211 +4040,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/ofixbeYa8lkBqSaSxvZB?utm_source=rss&utm_medium=article",
    "cover": "img/a1627.webp"
-  },
-  {
-   "id": "a1628",
-   "title": "AnySearch 升级代码搜索：覆盖 2.5 亿+ 真实源码，可直接搜开源项目实现",
-   "summary": "AI 搜索产品 AnySearch 升级代码搜索能力，覆盖 2.5 亿+ 真实源码，支持按代码片段检索开源实现。",
-   "content": "写课设卡在“这个功能别人怎么实现的”时，通用搜索引擎给的多是博客二手结论。代码搜索能直接命中真实仓库里的实现片段，覆盖 2.5 亿+ 源码，适合查 API 用法、找相似项目结构、对比不同写法。建议用法：把报错信息或关键函数名丢进去，限定语言和仓库，优先看 star 高、近期有提交的项目；找到后别照抄，读它的目录结构和异常处理，再自己重写一遍。注意核对许可证，课程项目引用开源代码要注明来源。",
-   "source": "量子位",
-   "date": "2026-12-17",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "diff": 1,
-   "scene": "课设/练手",
-   "value": "**卡壳时用它找真实实现而不是二手博客，能显著缩短课设调试时间。**",
-   "courses": "对应《程序设计》《软件工程》，可用于课程设计与开源代码调研。",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "覆盖 2.5 亿+ 真实源码，可按片段检索",
-    "适合查 API 用法、找相似项目结构",
-    "引用时需核对开源许可证并注明来源"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/12/517687.html",
-   "cover": "img/a1628.webp"
-  },
-  {
-   "id": "a1621",
-   "title": "OpenCode 弃用 Electron 改用原生 Rust：最高快 100 倍，内存仅 40MB",
-   "summary": "开源编码工具 OpenCode v2.6.0 用 Rust 重写桌面端，放弃 Electron，宣称性能最高提升 100 倍、常驻内存降到约 40MB。",
-   "content": "Electron 应用动辄几百 MB 内存、启动慢，是很多同学做课设时的痛点。OpenCode 这次把桌面端整体换成 Rust，官方给出「最高 100 倍提速、40MB 内存」的数据，说明客户端性能瓶颈往往在运行时和框架，而非业务逻辑本身。对软件工程同学，值得看它的 changelog 和迁移思路：如何拆分前后端、如何用 Rust 做本地进程与 IPC、如何保持插件生态兼容。如果你正在做「本地工具 + 前端界面」类项目，可以对比 Electron、Tauri、原生 Rust 三种方案的内存与启动开销，写进课设报告里就是很好的技术选型论证。",
-   "source": "Hacker News",
-   "date": "2026-12-17",
-   "cat": "stack",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Rust",
-    "Electron"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**客户端性能优化不是玄学，框架选型直接决定内存与启动速度，值得在课设里做一次实测对比。**",
-   "courses": "对应《软件工程》《程序设计》课程，可作为技术选型与性能对比案例写进课设报告。",
-   "tags": [
-    "通用开发",
-    "前端开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "Electron → 原生 Rust 的迁移路径与收益数据",
-    "40MB 内存、启动提速对本地工具选型的启示",
-    "可对比 Electron/Tauri/原生 Rust 做技术选型报告"
-   ],
-   "buzz": [],
-   "link": "https://opencode.ai/changelog/v2.6.0",
-   "cover": "img/a1621.webp"
-  },
-  {
-   "id": "a1622",
-   "title": "Shields Up Arena 拿满分：给企业级 ADK Agent 做安全加固的实战清单",
-   "summary": "作者在 Google Cloud 的 Shields Up Arena 安全挑战中拿到 20/20，分享如何给能查数据库、生成图表的 AI Agent 做权限与隔离加固。",
-   "content": "让 LLM 直接访问数据库和基础设施，本质是把「注入」和「越权」风险放大到系统层。这篇实战记录了作者如何拿满 20/20：最小权限的数据库账号、工具调用的白名单与参数校验、敏感操作的二次确认、输出侧的数据脱敏，以及日志审计与限流。对信息安全与管理专业的同学，这是一份可直接对照的 Agent 安全威胁建模清单——提示注入、工具滥用、数据外泄、权限提升四类风险都能对应到具体控制点。做毕业设计或安全课设时，可以照这个思路给自己的 Agent 项目写一份安全加固方案。",
-   "source": "DEV Community",
-   "date": "2026-12-17",
-   "cat": "tut",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "LLM Agent",
-    "GCP"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**AI Agent 的安全边界是信息安全专业的新战场，这份加固清单能直接变成你的课设安全章节。**",
-   "courses": "对应《信息安全导论》《网络安全》课程，可用于 Agent 项目的威胁建模与安全加固设计。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "Agent 安全四类风险：提示注入、工具滥用、数据外泄、权限提升",
-    "最小权限账号 + 工具白名单 + 参数校验的具体做法",
-    "可直接套用为毕业设计的安全加固章节"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/bayu_frassetyowibowo_530/reaching-2020-in-the-shields-up-arena-hardening-an-enterprise-adk-agent-on-google-cloud-lmn",
-   "cover": "img/a1622.webp"
-  },
-  {
-   "id": "a1623",
-   "title": "用 JavaScript 写一个 BMR 基础代谢计算器（含 1780 kcal/天示例）",
-   "summary": "一篇手把手教程，用原生 JavaScript 实现基础代谢率计算器，给出具体数值示例，适合前端入门练手。",
-   "content": "BMR 计算器是个小而完整的练手项目：表单输入（性别、年龄、身高、体重）、Mifflin-St Jeor 公式计算、结果展示与单位校验，正好覆盖前端最基础的三件事——DOM 操作、事件处理、表单验证。教程给了 1780 kcal/天的具体算例，方便你写单元测试对拍。建议动手时加两件事：一是把计算公式抽成纯函数，用 Jest 写几个边界用例（体重为 0、负数、非数字）；二是用 localStorage 保存历史记录。做完这个再去做课程设计里的表单类页面，会顺手很多。",
-   "source": "DEV Community",
-   "date": "2026-12-17",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "JavaScript"
-   ],
-   "diff": 1,
-   "scene": "练手/课设",
-   "value": "**一个下午能做完的前端入门项目，练完表单验证和纯函数测试，课设表单页面不再发怵。**",
-   "courses": "对应《Web 前端开发》课程，可作为 DOM 操作与表单验证的课后练习。",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "覆盖 DOM 操作、事件处理、表单验证三大基础",
-    "把公式抽成纯函数并用 Jest 写边界测试",
-    "可扩展 localStorage 历史记录作为加分项"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/lucyaria1230/daily-code-build-a-bmr-calculator-in-javascript-1780-kcalday-example-2567",
-   "cover": "img/a1623.webp"
-  },
-  {
-   "id": "a1614",
-   "title": "别让 Agent 裸跑：Docker 沙箱 + MCP 密钥隔离 + 浏览器接管实战",
-   "summary": "基于 Kith 源码拆解 WSL2 Docker 零信任沙箱、MCP 密钥注入、CDP 哨兵防串号与人机登录闭环，解决 Agent 在宿主机裸跑和明文密钥泄露的问题。",
-   "content": "很多同学写 Agent 时直接让它跑在本机、把 API Key 写进 prompt，一旦被注入或误操作就是灾难。这篇实战给出可复用的隔离方案：用 WSL2 + Docker 做零信任沙箱，把 Agent 执行环境与宿主机隔离；MCP 密钥通过注入而非明文传递；浏览器侧用 CDP 哨兵防止会话串号，并保留人工登录闭环；对外部写入做幂等台账，避免重复提交。你可以把它当作课设里「让 AI 助手调用工具」的安全底座，照着搭一遍，比单纯调 API 更能体现工程能力。",
-   "source": "掘金",
-   "date": "2026-12-17",
-   "cat": "tut",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Docker",
-    "MCP"
-   ],
-   "diff": 3,
-   "scene": "课设/简历加分",
-   "value": "**把 Agent 从「裸跑」变成可审计、可隔离的工程系统，是安全方向最值钱的实战经验。**",
-   "courses": "对应《信息安全技术》《操作系统》课程，可作为课程设计的安全隔离模块。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 88,
-   "brief": [
-    "WSL2 + Docker 零信任沙箱隔离 Agent 执行环境",
-    "MCP 密钥注入替代明文，防泄露与注入攻击",
-    "CDP 哨兵 + 人机登录闭环防会话串号",
-    "外部写入幂等台账，避免重复操作"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7720049581875052578"
-  },
-  {
-   "id": "a1615",
-   "title": "网络安全全景扫盲：Burp 抓包改包、PoC 验证到内网横向一篇讲透",
-   "summary": "面向安全入门者的真机实战专栏开篇，串起 Web 代理、Burp 抓包改包、PoC 漏洞验证、攻击模拟与内网横向的完整链路。",
-   "content": "信息安全与管理专业的同学常卡在「知道概念但不会动手」。这篇把渗透测试的常见环节按顺序串起来：先配 Web 代理和 Burp 抓包改包，理解请求如何被篡改；再写最小 PoC 验证漏洞是否真实存在；最后讲攻击模拟与内网横向的基本思路。作者有多年 Java 后端背景，讲解偏工程视角，适合作为实验课的路线图。建议在授权靶场（如 DVWA、VulnHub）里跟着做一遍，把每一步的命令和抓包结果整理成实验报告，比背概念有用得多。",
-   "source": "掘金",
-   "date": "2026-12-17",
-   "cat": "tut",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "Burp Suite"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**给你一条从抓包到漏洞验证的可执行安全学习路线，直接对应实验课与实习面试。**",
-   "courses": "对应《网络安全》《渗透测试》课程，可作为实验课操作手册。",
-   "tags": [
-    "信息安全",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 82,
-   "brief": [
-    "Web 代理与 Burp 抓包改包实操",
-    "PoC 漏洞验证的最小闭环",
-    "攻击模拟与内网横向思路",
-    "附全系列规划，可作学习路线图"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7720072182710091776"
   }
  ],
  "jobs": [
