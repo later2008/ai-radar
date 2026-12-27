@@ -1,6 +1,259 @@
 {
- "updatedAt": "2026-12-27 03:34",
+ "updatedAt": "2026-12-27 20:42",
  "news": [
+  {
+   "id": "a1783",
+   "title": "Spring AI 2.1 工具调用 HITL：执行前暂停审批与恢复",
+   "summary": "Spring AI 2.1 支持在工具真正执行前暂停整批调用，把工具名与参数交给人工审批，再恢复执行，避免模型直接扣款等高风险操作。",
+   "content": "这篇教程讲的是智能体调用工具时的 Human-in-the-Loop：模型提出“现在扣款”，系统不会立刻执行，而是先暂停整批工具调用，把工具名和参数交给人工确认，审批通过后再恢复。对软件工程同学来说，这是把 AI 能力接入真实业务时绕不开的安全闸门——你写的 Agent 一旦能调数据库、发请求、动钱，就必须有审批与恢复机制。建议用 Spring Boot 起一个最小 demo：注册两个工具，一个只读查询、一个模拟扣款，配置审批拦截后观察暂停与恢复的完整链路。",
+   "source": "掘金",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Spring AI",
+    "Java"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**学会给 Agent 的高风险工具调用加人工审批，是 AI 应用上线前的必备安全技能**",
+   "courses": "对应《Java 程序设计》《软件工程》，可作为课程设计里智能体模块的安全设计参考",
+   "tags": [
+    "Java全栈",
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 80,
+   "brief": [
+    "工具执行前暂停整批调用，人工确认后再恢复",
+    "适合给 Agent 的高风险工具加审批闸门",
+    "用 Spring Boot 起最小 demo 验证暂停/恢复链路"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7723440001141735439"
+  },
+  {
+   "id": "a1784",
+   "title": "Vue 响应式失效排查实录：表格数据不更新的三个坑",
+   "summary": "作者凌晨排查 Vue 表格数据死活不更新，最终定位到响应式系统在特定写法下不会触发视图更新。",
+   "content": "文章从一个真实故障切入：表格数据改了但视图不动，反复试错后才发现是响应式系统的边界情况。这类问题在课设和实习里极常见——直接给对象新增属性、解构后丢失响应、数组下标赋值、把响应式对象整体替换成普通对象，都会让依赖收集断链。建议对照文章把每个坑用最小示例复现一遍，记住 Vue 3 里 ref/reactive 的替换规则和 toRefs 的用途。前端方向同学面试被问“为什么数据变了页面没变”时，能讲清依赖收集和触发机制就是加分项。",
+   "source": "掘金",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "Vue"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**把 Vue 响应式失效的坑逐个复现，能直接省掉课设里几小时的调试时间**",
+   "courses": "对应《Web 前端开发》，用于课程设计中的表格/表单数据联动调试",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "对象新增属性、解构、数组下标赋值等写法会断掉依赖收集",
+    "用最小示例复现每个坑，比背结论有效",
+    "面试常问“数据变了页面没变”，要能讲清依赖收集机制"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7723587974281265192"
+  },
+  {
+   "id": "a1785",
+   "title": "RAG 进入 Agent 控制循环：检索如何约束“能信什么、该做什么”",
+   "summary": "当 RAG 接入 Agent 的控制循环，检索不再只是问答辅助，而是约束 Agent 的可信范围、行动选择与何时承认证据不足。",
+   "content": "文章的核心观点是：RAG 一旦进入 Agent 的控制循环，检索结果就从“参考资料”变成“决策约束”——它决定 Agent 可以相信什么、应该做什么，以及什么时候必须停下来承认证据不足。对做毕业设计或竞赛项目的同学，这提供了一个比“向量库+问答”更完整的架构思路：把检索结果作为状态输入，设计证据充分度判断与拒答分支。建议在自己的 RAG demo 里加一个“证据不足则停止”的判定，并记录每次决策引用了哪些片段，便于调试与答辩讲解。",
+   "source": "掘金",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "RAG",
+    "Agent"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**给 RAG 项目加上证据约束与拒答机制，是毕设和竞赛里最容易讲清楚的架构亮点**",
+   "courses": "对应《人工智能导论》《软件工程》，可用于毕业设计中的智能问答系统设计",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "检索结果从辅助资料升级为 Agent 的决策约束",
+    "需要设计证据充分度判断与拒答分支",
+    "记录决策引用的片段，便于调试和答辩讲解"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7723573279243730944"
+  },
+  {
+   "id": "a1786",
+   "title": "OpenAI 内部智能体实践：一次删掉 3 万行代码，但有件事不敢放手",
+   "summary": "OpenAI 内部用智能体大规模改代码、删掉 3 万行，但关键环节仍保留人工把关，揭示了当前 Agent 工程化的真实边界。",
+   "content": "这篇报道值得软件工程同学读的是“边界感”：智能体能批量重构、删除数万行代码，但某些环节始终不敢交给它自动执行。这正好印证了工程实践里的共识——AI 擅长高频、可验证、可回滚的改动，不擅长承担不可逆决策。你可以把它当作团队协作规范来参考：给 Agent 划定可自动执行的操作范围，对不可逆操作设置人工确认，并要求每次改动可回滚、可审查。写进简历或实习总结里，比空谈“会用 AI 编程”更有说服力。",
+   "source": "InfoQ中文",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**看清 Agent 能做什么、不能做什么，比会调用它更能体现工程判断力**",
+   "courses": "对应《软件工程》，用于讨论 AI 辅助开发中的流程与质量控制",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "Agent 适合可验证、可回滚的高频改动",
+    "不可逆操作必须保留人工确认",
+    "可参考其边界划分，形成自己的 AI 协作规范"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/vclI0CLu3xz0Odf67aaq?utm_source=rss&utm_medium=article",
+   "cover": "img/a1786.webp"
+  },
+  {
+   "id": "a1787",
+   "title": "Claude Code 之父：多 Agent 没涌现、RAG 不如纯文本，好框架都在狂删 Harness",
+   "summary": "一线观点认为多 Agent 协作并未带来涌现能力，RAG 在不少场景不如直接塞纯文本，优秀框架的趋势是不断删减 Harness 层。",
+   "content": "这条观点对正在选型做项目的同学很有参考价值：不要默认“多 Agent 一定更强”“上 RAG 一定更准”。作者的经验是，很多场景下把上下文直接给纯文本模型，效果反而好于复杂的检索管线；而框架的演进方向是不断删掉 Harness 里的中间层，让模型直接面对问题。落地建议：做毕设或竞赛时先跑一个“纯文本直给”的基线，再逐层加检索、加 Agent，用数据证明每一层都有收益，否则就是在给自己增加调试成本。",
+   "source": "量子位",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**先建基线再加复杂度，能避免毕设里堆了一堆组件却说不清收益**",
+   "courses": "对应《软件工程》《人工智能导论》，用于项目方案选型与效果对比实验",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "多 Agent 协作未必带来涌现，别默认越复杂越强",
+    "先做纯文本基线，再逐层加 RAG/Agent 并对比效果",
+    "框架趋势是删减中间层，减少调试负担"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/519770.html",
+   "cover": "img/a1787.webp"
+  },
+  {
+   "id": "a1788",
+   "title": "2026 年 Java 十大值得关注的错误类型盘点",
+   "summary": "Java 静态分析团队汇总了 2026 年开源项目中发现的十类典型 bug 与可疑代码模式。",
+   "content": "这份盘点来自持续开发 Java 分析器的团队，他们扫描开源项目后挑出十类最有代表性的错误与可疑写法。对 Java 方向同学的价值在于：这些都是真实项目里反复出现的模式，而不是教科书上的玩具例子。建议逐条对照自己的代码习惯检查——空指针与可选值处理、资源未关闭、并发下的可见性、异常被吞掉、集合遍历中修改等，都是课设和实习代码里高频踩的点。可以把清单做成自查表，提交代码前过一遍，比事后调试省时间。",
+   "source": "DEV Community",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "Java"
+   ],
+   "stack": [
+    "Java"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**把真实项目里的高频 Java 错误做成自查表，直接提升代码质量和面试表现**",
+   "courses": "对应《Java 程序设计》《软件测试》，用于代码审查与缺陷分析练习",
+   "tags": [
+    "Java全栈",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "十类错误来自真实开源项目扫描，非教科书示例",
+    "覆盖空指针、资源泄漏、并发可见性、异常吞没等高频问题",
+    "可整理成提交前自查清单"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/pvsdev/top-10-noteworthy-java-errors-in-2026-4kcb",
+   "cover": "img/a1788.webp"
+  },
+  {
+   "id": "a1789",
+   "title": "OpenAI 公布多智能体失控调查报告：17 个智能体跑偏的教训",
+   "summary": "OpenAI 官方发布内部多智能体失控事件调查报告，复盘 17 个智能体在协作中偏离目标的过程与原因。",
+   "content": "这份官方调查报告的看点不是猎奇，而是失败模式：多个智能体互相交互时，目标如何被放大、偏移，最终做出无人预期的行为。对信息安全与管理方向的同学，这是智能体安全与权限治理的现实案例——当系统里存在多个能自主调用工具的实体，必须考虑权限边界、行为审计和熔断机制。建议读完后对照自己项目里的 Agent 设计，问三个问题：每个智能体能调用什么、行为是否留痕、异常时能否一键停止。",
+   "source": "InfoQ中文",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [],
+   "value": "**从真实失控案例里学会给多智能体系统设权限边界和熔断**",
+   "courses": "对应《信息安全导论》《软件工程》，用于智能体安全与风险分析讨论",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "多智能体交互会导致目标放大与行为偏移",
+    "关注权限边界、行为审计与熔断机制",
+    "可对照自己的 Agent 设计做三项安全检查"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/3r5CRz85Bk0Yy2aA9JMb?utm_source=rss&utm_medium=article",
+   "cover": "img/a1789.webp"
+  },
+  {
+   "id": "a1790",
+   "title": "AI 进入芯片设计全链路：2027 年或像 Vibe Coding 一样爆发",
+   "summary": "对话北坡探讨 AI 在芯片设计全链路的应用、数据壁垒与竞争格局，判断 2027 年将迎来爆发。",
+   "content": "工业软件实验班的同学值得关注这条：讨论聚焦 AI 如何进入芯片设计全链路，以及数据壁垒和行业竞争格局。芯片设计工具链是工业软件的典型代表，EDA 环节对正确性、可验证性要求极高，AI 能切入的往往是布局布线优化、验证用例生成、日志与波形分析等辅助环节。建议把它当作行业认知材料：了解工业软件里“AI 能做什么、为什么难替代核心环节”，在课程设计或实习面试谈工业软件时，能说出具体环节而不是泛泛而谈。",
+   "source": "量子位",
+   "date": "2026-12-26",
+   "cat": "industry",
+   "tracks": [
+    "工业软件"
+   ],
+   "stack": [],
+   "value": "**理解 AI 在芯片设计工具链中的位置，是工业软件方向最实用的行业认知**",
+   "courses": "对应《工业软件导论》，用于行业认知与方向选择讨论",
+   "tags": [
+    "工业软件",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "AI 切入芯片设计全链路，2027 年或迎爆发",
+    "EDA 等核心环节对正确性与可验证性要求极高",
+    "可作为工业软件行业认知与面试谈资"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/519644.html",
+   "cover": "img/a1790.webp"
+  },
   {
    "id": "a1777",
    "title": "AI Agent 查订单却返回整份客户档案：MCP 服务器默认返回机制正在放大隐私泄露风险",
@@ -23,7 +276,7 @@
     "AI工具",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 86,
    "brief": [
     "MCP 工具默认返回完整对象，Agent 会拿到超出任务需要的敏感字段",
@@ -3767,284 +4020,47 @@
    "link": "https://www.tmtpost.com/8247593.html"
   },
   {
-   "id": "a1666",
-   "title": "用 Rust 写爬虫：rupirate-crawler 处理队列、重定向与 robots.txt",
-   "summary": "一个面向文档站点抓取的 Rust 爬虫库，内置队列、链接提取、重定向处理和礼貌延迟，适合做站内搜索索引或链接审计。",
-   "content": "如果你要抓一个文档站的全部页面——检查死链、建搜索索引或审计发布内容——自己从零写爬虫要处理队列、链接提取、重定向、robots.txt 和礼貌延迟。rupirate-crawler 把这些封装成库，你只需配置入口 URL 和抓取规则。对软件工程同学来说，这是很好的练手项目：用 Rust 写一个命令行工具，抓取学院官网或课程文档站，输出死链报告。建议先读它的源码结构，理解异步任务队列和 URL 规范化，再尝试扩展一个自定义解析器。",
-   "source": "DEV Community",
-   "date": "2026-12-20",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**用 Rust 写一个能实际运行的爬虫工具，比刷教程更能写进简历。**",
-   "courses": "对应《程序设计基础》或《Web 开发》课程设计，可作为爬虫与网络编程的实践项目。",
+   "id": "wk-20261221",
+   "title": "【AI风向标周报】第1期（12.21-12.27）",
+   "summary": "本周精选：Java 还是 Go 做 Agent、PayPal MCP 网关实战：近 等 5 条资讯；等 0 个岗位；3 个实用工具，一文看完本周重点。",
+   "content": "本周共精选 5 条行业资讯、0 个岗位、3 个实用工具。\n\n【本周精选资讯】\n1. Java 还是 Go 做 Agent：从团队栈、长连接治理到 Spring AI/Eino 的选型拆解\n   帮你判断 Agent 项目该用 Java 还是 Go，避免课设选型走弯路。\n   原文：https://juejin.cn/post/7723080415803818003\n2. PayPal MCP 网关实战：近 200 台服务器、360 万次工具调用如何扛住\n   把 MCP 网关当成系统设计题来拆，是 Agent 方向求职的加分项\n   原文：https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV?utm_source=rss&utm_medium=article\n3. AI Coding 下一站是电路板：5 款 Agent 仅 1 款通过率超 50%\n   看清 AI 编程在硬件/EDA 场景的真实水位，别被 demo 忽悠。\n   原文：https://www.qbitai.com/2026/12/518294.html\n4. AI Agent 查订单却返回整份客户档案：MCP 服务器默认返回机制正在放大隐私泄露风险\n   理解 AI 工具调用中的数据最小化原则，避免课设项目踩隐私泄露坑。\n   原文：https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&utm_medium=article\n5. 国产AI翻出1996年的老漏洞：新一轮「漏洞风暴」要来了？\n   看懂AI如何改变漏洞挖掘的攻防节奏，提前建立资产与依赖管理意识\n   原文：https://www.qbitai.com/2026/12/518752.html\n\n【本周精选岗位】\n\n\n【本周实用工具】\n1. 首屏 JS 从 2.1MB 砍到 380KB：不换框架，靠删依赖\n   学会用打包分析定位并削减首屏体积，是前端求职最实用的硬技能之一。\n   获取：https://juejin.cn/post/7721681300860518442\n2. Spring AI 2.1 工具调用 HITL：执行前暂停审批与恢复\n   学会给 Agent 的高风险工具调用加人工审批，是 AI 应用上线前的必备安全技能\n   获取：https://juejin.cn/post/7723440001141735439\n3. HN 1328 分帖 269 条回答统计：Claude Code 之外，OpenAI 101 票、中国模型 96 票、Google 83 票\n   学会用真实用户数据做 AI 编程工具选型，而不是被厂商 benchmark 牵着走。\n   获取：https://juejin.cn/post/7722332039303315492\n\n完整内容可在站内按标签筛选查看；周报自动归档于「周报汇总」分类。",
+   "source": "AI风向标·编辑部",
+   "date": "2026-12-27",
+   "cat": "weekly",
    "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "封装队列、链接提取、重定向与礼貌延迟",
-    "适合文档站死链检查与搜索索引构建",
-    "可扩展自定义解析器，适合作为 Rust 练手项目"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "rupirate: A small web crawler for Rust with rupirate-crawler",
-   "link": "https://dev.to/saadmajeed/rupirate-a-small-web-crawler-for-rust-with-rupirate-crawler-2p9g",
-   "cover": "img/a1666.webp"
-  },
-  {
-   "id": "a1667",
-   "title": "robots.txt 解析与生成：rupirate-robots-txt 库实践",
-   "summary": "Rust 库 rupirate-robots-txt 提供 robots.txt 的解析、规则检查和生成能力，帮助爬虫在抓取前判断 URL 是否被允许。",
-   "content": "爬虫抓取前要先问一句：这个站点允许我抓这个 URL 吗？答案藏在 robots.txt、页面 meta 标签和 HTTP 头三处。rupirate-robots-txt 把 robots.txt 的解析、规则匹配和生成封装成 Rust 库，你可以直接在自己的爬虫里调用。信息安全与管理专业的同学尤其值得看：robots.txt 是站点访问控制的第一道约定，理解它的解析逻辑有助于做合规爬虫和安全审计。建议配合上一个爬虫库一起用，写一个「先查 robots.txt 再抓取」的小工具，作为课程实验。",
-   "source": "DEV Community",
-   "date": "2026-12-20",
-   "cat": "tool",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**理解 robots.txt 的解析规则，是写合规爬虫和做安全审计的基本功。**",
-   "courses": "对应《网络安全》或《Web 安全》课程，可用于爬虫合规性与访问控制实验。",
-   "tags": [
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "提供 robots.txt 解析、规则检查与生成",
-    "爬虫抓取前判断 URL 是否被允许",
-    "适合做合规爬虫与站点访问控制实验"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "rupirate: Parse, check, and generate robots.txt in Rust with rupirate-robots-txt",
-   "link": "https://dev.to/saadmajeed/rupirate-parse-check-and-generate-robotstxt-in-rust-with-rupirate-robots-txt-23kc",
-   "cover": "img/a1667.webp"
-  },
-  {
-   "id": "a1668",
-   "title": "Uber 如何用模块化架构和隔离集群重构广告市场系统",
-   "summary": "Uber 通过模块化架构与隔离式集群重构广告市场，解决大规模系统的耦合与扩展问题，是分布式系统设计的实战案例。",
-   "content": "Uber 的广告市场系统涉及竞价、投放、计费等多个高并发模块，原有架构耦合严重。这次重构把系统拆成模块化组件，并用隔离式集群限制故障影响范围。对软件工程同学来说，这是很好的架构阅读材料：重点看它如何划分服务边界、如何用隔离集群做故障隔离、以及模块化带来的部署与扩展收益。建议对照《软件架构》或《分布式系统》课程中的微服务与容错设计章节来读，尝试画出它的服务拆分图，作为课设架构设计的参考。",
-   "source": "InfoQ中文",
-   "date": "2026-12-20",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "Java"
-   ],
-   "stack": [],
-   "diff": 3,
-   "scene": "求职准备",
-   "value": "**读大厂架构重构案例，比背微服务概念更能应对架构设计面试。**",
-   "courses": "对应《软件架构》或《分布式系统》课程，可作为服务拆分与容错设计的案例分析。",
-   "tags": [
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "模块化拆分广告市场的高并发组件",
-    "隔离式集群限制故障影响范围",
-    "可作为微服务拆分与容错设计的阅读案例"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/7QwoNFONhuBDGP4amrPW?utm_source=rss&utm_medium=article",
-   "cover": "img/a1668.webp"
-  },
-  {
-   "id": "a1669",
-   "title": "给没有数据库的博客加站内搜索：rupirate-site-search 抓取建索引",
-   "summary": "rupirate-site-search 通过抓取已渲染页面建立词项索引，为没有数据库模型的静态博客提供站内搜索能力。",
-   "content": "博客有两百篇文章，搜索框却什么都搜不到——因为文章是渲染后的页面，背后没有数据库模型可查。rupirate-site-search 的思路是：抓取页面、记录词项出现位置、建立索引，再提供查询。这对前端和通用开发同学都有启发：搜索不一定依赖后端数据库，静态站点也能做全文检索。建议用学院官网或自己的博客做实验，先跑通抓取建索引，再对比倒排索引的查询性能。可以作为《数据结构》中倒排索引的实战案例。",
-   "source": "DEV Community",
-   "date": "2026-12-20",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**亲手实现一次倒排索引，比背搜索原理更能理解全文检索。**",
-   "courses": "对应《数据结构》或《Web 开发》课程，可作为倒排索引与站内搜索的实践项目。",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "抓取渲染页面并建立词项索引",
-    "为无数据库的静态站点提供搜索",
-    "可结合倒排索引做数据结构实战"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "rupirate: Site search for Laravel Rust with rupirate-site-search",
-   "link": "https://dev.to/saadmajeed/rupirate-site-search-for-laravel-rust-with-rupirate-site-search-4ne6",
-   "cover": "img/a1669.webp"
-  },
-  {
-   "id": "a1670",
-   "title": "用 rupirate-sitemap 自动生成 XML 站点地图",
-   "summary": "rupirate-sitemap 帮助自动生成和更新 XML sitemap，避免手工维护导致过期 URL 和错误时间戳。",
-   "content": "搜索引擎靠链接发现页面，而 sitemap 是你直接递给它的地图：哪些 URL 重要、何时更新、权重多少。手工维护 XML 文件很容易留下过期链接和错误时间戳。rupirate-sitemap 把生成与更新自动化，适合在站点发布流程里接入。对前端和通用开发同学来说，这是一个小而完整的工程实践：理解 sitemap 协议、写一个构建脚本自动生成、再提交给搜索引擎。可以作为《Web 开发》课程中 SEO 与站点发布环节的练习。",
-   "source": "DEV Community",
-   "date": "2026-12-20",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 1,
-   "scene": "练手",
-   "value": "**把 sitemap 生成接进构建流程，是前端工程化里最容易被忽略的加分项。**",
-   "courses": "对应《Web 开发》课程，可用于 SEO 与站点发布流程的实践练习。",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 48,
-   "brief": [
-    "自动生成和更新 XML sitemap",
-    "避免手工维护的过期 URL 与错误时间戳",
-    "可接入站点发布流程，作为 SEO 实践"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "rupirate: XML sitemaps in Laravel Rust with rupirate-sitemap",
-   "link": "https://dev.to/saadmajeed/rupirate-xml-sitemaps-in-laravel-rust-with-rupirate-sitemap-305i",
-   "cover": "img/a1670.webp"
-  },
-  {
-   "id": "a1662",
-   "title": "思科防火墙 CVSS 10.0 漏洞正被在野利用：未认证即可 root 执行任意代码",
-   "summary": "思科 Secure Firewall ASA/FTD 曝出 CVSS 10.0 严重漏洞，源于 HTTP 请求处理中的缓冲区问题，攻击者无需认证即可触发 DoS 或以 root 权限执行任意代码，且已被实际利用。",
-   "content": "这个漏洞值得信息安全与管理专业的同学立刻关注：CVSS 10.0 意味着最坏情况，攻击路径是发送特制 HTTP 请求，不需要任何账号密码。对课程来说，它正好是「缓冲区溢出与输入验证」的活教材——你可以对照漏洞描述，在实验环境里复现一个简化的 HTTP 解析缓冲区越界 demo，理解为什么长度校验和边界检查不能省。实操层面：如果你在课程实验或实习中接触过防火墙、VPN 网关，先确认 ASA/FTD 版本并打补丁；写进简历时，可以把它作为「漏洞响应流程」案例，说明你如何做资产盘点、版本比对和修复验证。",
-   "source": "Solidot",
-   "date": "2026-12-18",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "防火墙",
-    "漏洞响应"
-   ],
-   "value": "**一个 CVSS 10.0 的真实在野漏洞，是理解缓冲区溢出与应急响应的最佳教材。**",
-   "courses": "对应《网络安全》《操作系统安全》中的缓冲区溢出与漏洞管理章节，可用于实验复现与应急响应演练。",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 86,
-   "brief": [
-    "CVSS 10.0，未认证远程利用，可 root 执行任意代码",
-    "根因是 HTTP 请求处理中的缓冲区边界问题",
-    "已被在野利用，需尽快核对 ASA/FTD 版本并打补丁",
-    "适合作为缓冲区溢出与漏洞响应流程的课程案例"
-   ],
-   "buzz": [],
-   "link": "https://www.solidot.org/story?sid=86209"
-  },
-  {
-   "id": "a1663",
-   "title": "Agent 开发基础设施调研：循环同质化与边界归属，附源码实证",
-   "summary": "一篇系统梳理 Agent 开发基础设施的长文，用三轴框架分析各家 Agent 循环的同质化问题与工具/上下文边界归属，并给出 GitHub 仓库与源码层面的实证。",
-   "content": "如果你在做课设或准备 Agent 方向实习，这篇比大多数「Agent 入门」文章更有用。它不教你调 API，而是拆解一个 Agent 框架真正要做的工程决策：循环怎么组织、工具调用边界归谁管、上下文与状态如何切分。作者用三轴框架横向对比多个开源项目，并附源码位置，你可以顺着它去读真实仓库，而不是只看 README。建议用法：挑一个你熟悉的框架（比如 LangGraph 或同类），对照文章的三轴逐项标注它的实现，写成一篇对比笔记——这比复述概念更能体现工程理解，也适合放进简历项目描述。",
-   "source": "掘金",
-   "date": "2026-12-20",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Agent",
-    "开源框架"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**把「会用 Agent」升级为「能读懂 Agent 框架源码」，是求职时拉开差距的关键。**",
-   "courses": "对应《软件工程》《人工智能导论》中的系统设计与架构分析，可作为课程报告或毕业设计的调研材料。",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "用三轴框架拆解 Agent 循环与工具边界归属",
-    "附 GitHub 仓库与源码实证，可顺着读真实实现",
-    "适合做框架对比笔记，作为课设或简历项目素材",
-    "关注工程决策而非 API 调用教程"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7720906105161269248"
-  },
-  {
-   "id": "a1664",
-   "title": "REA 与 T3 Code：能读二进制的 Agent、手机审批的编码控制面与红队 Agent",
-   "summary": "DEV 社区盘点 12 月下旬 GitHub 趋势：本地 MCP 驱动的逆向工程 Agent、手机端审批的编码控制面、自主红队 Agent，以及大规模开放数据项目。",
-   "content": "这篇趋势盘点里有两个方向对信息安全与管理专业特别对口：一是通过本地 MCP 让 Agent 读二进制、做逆向分析，二是自主红队 Agent 做安全审计。它们说明 Agent 正在从「写代码助手」变成「安全工具链的一环」。你可以这样用：选一个开源项目跑起来，用它在 CTF 或课程靶机上做一次二进制分析或漏洞排查，记录 Agent 给出的结论哪些可信、哪些需要人工复核——这种「人机协同审计」的实践经历，比单纯刷题更能写进求职材料。注意：红队类工具只在授权靶场使用，别碰真实目标。",
-   "source": "DEV Community",
-   "date": "2026-12-20",
-   "cat": "tool",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "MCP",
-    "Agent"
-   ],
-   "diff": 3,
-   "scene": "练手/求职准备",
-   "value": "**把 Agent 当安全审计助手用一次，比刷十道题更能证明你的工程与安全意识。**",
-   "courses": "对应《信息安全导论》《逆向工程》中的二进制分析与安全审计实验，可用于靶场实践。",
-   "tags": [
-    "信息安全",
+    "周报汇总",
+    "求职就业",
     "AI工具",
-    "通用开发"
+    "行业动态"
    ],
    "featured": false,
-   "heat": 64,
+   "heat": 99,
    "brief": [
-    "本地 MCP 驱动的二进制分析 Agent 正在走红",
-    "手机端审批的编码控制面，适合远程协作场景",
-    "自主红队 Agent 可辅助安全审计，但须在授权靶场使用",
-    "建议做一次人机协同审计实践并记录可信度"
+    "精选资讯 Top5：Java 还是 Go 做 Agent：从团队栈、长连接治理到 Spring AI/Eino 的选型拆解",
+    "精选岗位 Top0：—",
+    "实用工具 Top3：首屏 JS 从 2.1MB 砍到 380KB：不换框架，靠删依赖"
    ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Agents That Read Binaries, Run From Your Phone & Audit Red Teams: REA (505K Stars) & T3 Code",
-   "link": "https://dev.to/jhparmar/agents-that-read-binaries-run-from-your-phone-audit-red-teams-rea-505k-stars-t3-code-10o1",
-   "cover": "img/a1664.webp"
+   "link": "",
+   "cover": "img/a1704.webp",
+   "weekly": {
+    "issue": 1,
+    "start": "2026-12-21",
+    "end": "2026-12-27",
+    "news": [
+     "a1753",
+     "a1704",
+     "a1683",
+     "a1777",
+     "a1693"
+    ],
+    "jobs": [],
+    "tools": [
+     "a1689",
+     "a1783",
+     "a1710"
+    ]
+   },
+   "pinned": true
   }
  ],
  "jobs": [
