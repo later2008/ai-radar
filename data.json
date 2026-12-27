@@ -1,6 +1,315 @@
 {
- "updatedAt": "2026-12-27 20:42",
+ "updatedAt": "2026-12-27 16:51",
  "news": [
+  {
+   "id": "a1791",
+   "title": "Java 虚拟线程实战：高并发写法与容量边界如何重写",
+   "summary": "把线程池从 200 调到 500 吞吐没涨、P99 先失控；换虚拟线程后数据库又可能先倒下。文章从线程模型讲到生产迁移，重点在旧模型消失后如何接住背压。",
+   "content": "这篇实战文值得 Java 方向同学精读：它不讲“开个开关就提速”，而是讲虚拟线程真正改变的是高并发写法与容量边界。线程池调大后吞吐不涨、P99 先崩，说明瓶颈在排队与背压；换成虚拟线程后，阻塞点会转移到数据库连接池、下游限流等资源上。作者给出从线程模型到生产迁移的路径，包括如何识别阻塞调用、如何给外部依赖加限流、如何做压测对比。建议你在课设里用 Spring Boot + 虚拟线程跑一个接口压测，记录 P99 与连接池指标，把“容量边界”写进实验报告。",
+   "source": "掘金",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "Java",
+    "通用开发"
+   ],
+   "stack": [
+    "Java",
+    "Spring Boot"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**让你在面试里讲清虚拟线程的收益与代价，而不是只会背“轻量级线程”**",
+   "courses": "对应《Java 程序设计》《软件工程》课程设计，可用于高并发接口压测与性能分析实验",
+   "tags": [
+    "Java全栈",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "虚拟线程改变的是并发写法与容量边界，不是单纯提速",
+    "线程池调大后 P99 先失控，说明背压没被接住",
+    "迁移后数据库/连接池可能成为新瓶颈，需限流与压测",
+    "适合做一次虚拟线程 vs 平台线程的压测对比实验"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7723573279244206080"
+  },
+  {
+   "id": "a1792",
+   "title": "SHA-512 37/38 轮迭代可实现碰撞攻击：哈希安全边界再被推近",
+   "summary": "清华两位研究者评估减少迭代轮次下的碰撞攻击可行性：37、38 轮可实现实际碰撞，39 轮尚不可行，标准 SHA-512 为 80 轮。",
+   "content": "这条对信息安全专业很对口：SHA-512 标准做 80 轮迭代，研究把实际碰撞攻击推进到 37、38 轮，39 轮仍不可行，并降低了理论攻击复杂度。它不意味着现有 SHA-512 被攻破，但说明“轮数就是安全余量”，也展示了消息差分结构、SAT 特征搜索、提前终止筛选等攻击工程化思路。你可以把它当作《密码学》课程的案例：对比 SHA-2 家族轮数设计、碰撞攻击与生日攻击的区别，并在实验里用哈希长度扩展、轮数裁剪做小规模验证，理解为什么生产系统仍应使用完整轮数并配合 HMAC。",
+   "source": "Solidot",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "密码学"
+   ],
+   "value": "**帮你把“哈希轮数为什么不能省”讲成有数据支撑的安全结论**",
+   "courses": "对应《密码学》《信息安全导论》，可用于碰撞攻击原理与哈希安全余量分析",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 78,
+   "brief": [
+    "标准 SHA-512 为 80 轮，37/38 轮可实现实际碰撞，39 轮尚不可行",
+    "不代表现有 SHA-512 被攻破，但说明轮数是安全余量",
+    "攻击用了消息差分、SAT 搜索、提前终止筛选等工程化手段",
+    "适合做密码学课程案例：碰撞攻击 vs 生日攻击、轮数裁剪实验"
+   ],
+   "buzz": [],
+   "link": "https://www.solidot.org/story?sid=86270"
+  },
+  {
+   "id": "a1793",
+   "title": "EZTV 被入侵：种子文件被替换为 Windows 恶意程序，杀软尚未识别",
+   "summary": "流行种子站 EZTV 的磁力链接被篡改，指向含 Windows 程序与 readme 的恶意 zip，运行后会从远程下载第二个文件，多数安全软件尚未正确识别。",
+   "content": "这是一条典型供应链投毒案例，信息安全同学可以直接拿来做分析素材：攻击者篡改 EZTV 的磁力链接，把电视节目文件替换成恶意 zip，里面是 Windows 程序和 readme；VirusTotal 自动分析显示它会从远程服务器下载并运行第二个文件，且多数杀软尚未识别。你可以按“入口—载荷—回连—持久化”拆解攻击链，练习静态特征提取、沙箱行为观察和 IOC 整理；同时思考下载站信任模型、文件哈希校验、最小权限运行等防护措施。写进实验报告时，重点不是复述新闻，而是给出可复现的检测思路。",
+   "source": "Solidot",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "恶意代码分析"
+   ],
+   "value": "**把一条下载站投毒新闻变成可复现的恶意样本分析练习**",
+   "courses": "对应《恶意代码分析》《网络安全》，可用于攻击链拆解与 IOC 提取实验",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "磁力链接被篡改，种子文件替换为恶意 zip",
+    "zip 内含 Windows 程序与 readme，运行后远程下载第二阶段",
+    "多数安全软件尚未正确识别，说明检测存在窗口期",
+    "可拆解攻击链并练习 IOC 提取、沙箱行为分析"
+   ],
+   "buzz": [],
+   "link": "https://www.solidot.org/story?sid=86266"
+  },
+  {
+   "id": "a1794",
+   "title": "Kona：用一套操作统一管理 20+ Coding Agent",
+   "summary": "面向多 Agent 管理的工具，Kona 用统一操作体验管理 20 多个 Coding Agent，减少每个 Agent 学一套操作的重复成本。",
+   "content": "如果你已经在用 Claude Code、Codex、Cursor 等编码 Agent，痛点通常是每个工具一套操作、上下文和配置不互通。Kona 的定位是用一套操作体验统一管理 20+ Coding Agent，适合课设里做“多 Agent 协作”或“Agent 工作流”时减少切换成本。建议你先在个人项目里试用：把同一需求分别交给两个 Agent，记录提示词、上下文长度、修改文件数和返工次数，形成对比表。注意别把它当“自动写代码神器”，重点观察它是否真的降低了多工具切换与配置维护成本。",
+   "source": "掘金",
+   "date": "2026-12-27",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "diff": 1,
+   "scene": "练手/课设",
+   "value": "**让你在多 Agent 开发里少折腾配置，把精力放回需求与验证**",
+   "courses": "对应《软件工程》《人工智能导论》，可用于多 Agent 协作流程实验",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "统一管理 20+ Coding Agent，减少多工具切换成本",
+    "适合多 Agent 协作、Agent 工作流类课设",
+    "建议做同一需求的双 Agent 对比实验并记录返工次数",
+    "定位是操作体验统一，不是替代你理解代码"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7723616472899633190"
+  },
+  {
+   "id": "a1795",
+   "title": "Claude Code 订阅还是 API Key？按模型算每月跑几个 session 才回本",
+   "summary": "用可改的小计算器估算：Opus 5.6 跑 40 轮 session，Pro 约每月 10 个回本；Sonnet 5.6 约 21 个；Haiku 5.5 要超过 120 个。",
+   "content": "学生用编码 Agent 最现实的问题是：订阅还是按量付费。这篇文章给了一个可自己改参数的小计算器，并用 Anthropic 公布数字验算：Opus 5.6 跑 40 轮 session，Pro 约每月 10 个回本；Sonnet 5.6 约 21 个；Haiku 5.5 要超过 120 个。结论是选哪种主要看你跑哪个模型，而不是大家常争的那个假设。你可以把计算器改成自己的课设场景：每天几次、每次多少轮、平均 token 消耗，算出月成本。写进简历或实验报告时，这比“我会用 AI 写代码”更有说服力。",
+   "source": "DEV Community",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Claude Code"
+   ],
+   "diff": 1,
+   "scene": "练手/求职准备",
+   "value": "**用一张成本表决定 AI 编码工具怎么付费，而不是凭感觉**",
+   "courses": "对应《软件工程》《创新创业实践》，可用于开发工具成本估算与团队预算",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "订阅 vs API Key 的回本点取决于所用模型与 session 轮数",
+    "Opus 5.6 约 10 个/月回本，Sonnet 5.6 约 21 个，Haiku 5.5 超 120 个",
+    "计算器可改参数，适合按自己的课设用量估算月成本",
+    "影响最大的假设不是常被争论的那个"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/bbt-zh/zai-osfoundry-yong-claude-codemei-yue-pao-ji-ge-session-ding-yue-cai-hui-bi-api-key-hua-suan--43ik",
+   "cover": "img/a1795.webp"
+  },
+  {
+   "id": "a1796",
+   "title": "AgentFigureGallery：16k+ Nature 风格科研图参考库，给编码 Agent 用",
+   "summary": "一个面向 Claude Code、Codex、Cursor 等编码 Agent 的视觉参考库，收录 16k+ Nature 风格科研图，并带自演化视觉品味记忆。",
+   "content": "做课设、论文或竞赛报告时，图表“像不像科研图”往往比代码更影响观感。AgentFigureGallery 收录 16k+ Nature 风格科研图，作为编码 Agent 的绘图参考库，并带自演化视觉品味记忆，支持 Claude Code、Codex、Cursor 等。你可以让 Agent 先检索同类图，再生成 matplotlib/Plotly 代码，最后人工检查坐标轴、图例、配色和可读性。注意：参考库解决的是风格与结构，不替你保证数据正确；实验报告里仍要写清数据来源与绘图脚本。",
+   "source": "GitHub",
+   "date": "2026-12-27",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Python",
+    "AI Agent"
+   ],
+   "diff": 1,
+   "scene": "课设/简历加分",
+   "value": "**让 Agent 帮你把课设图表做得更像科研图，而不是默认样式**",
+   "courses": "对应《数据可视化》《软件工程》，可用于实验报告图表规范化",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "16k+ Nature 风格科研图，作为编码 Agent 的绘图参考",
+    "支持 Claude Code、Codex、Cursor 等工具",
+    "适合课设/论文/竞赛报告的图表风格对齐",
+    "参考库不保证数据正确，仍需人工核对坐标轴与图例"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Dsadd4/AgentFigureGallery（615★）",
+   "link": "https://github.com/Dsadd4/AgentFigureGallery",
+   "cover": "img/a1796.webp"
+  },
+  {
+   "id": "a1797",
+   "title": "Rust 的 LLM 政策为什么行不通：开源治理与 AI 生成代码的冲突",
+   "summary": "一篇 HN 讨论文章，讨论 Rust 项目对 LLM 生成代码的政策为何难以执行，涉及贡献者信任、审查成本与许可证风险。",
+   "content": "这不是 Rust 语法教程，而是开源治理案例：Rust 项目对 LLM 生成代码的政策为什么“行不通”。核心矛盾在于难以验证代码是否由 LLM 生成、审查成本上升、贡献者信任与许可证风险难界定。对软件工程和信息安全同学的价值在于：你未来参与开源或企业代码审查时，需要写清 AI 辅助代码的披露规则、审查清单和责任边界。建议结合课程设计做一份“AI 辅助代码提交规范”：哪些场景必须披露、哪些文件禁止 AI 生成、如何做许可证扫描与人工复核。",
+   "source": "Hacker News",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [
+    "开源治理"
+   ],
+   "value": "**帮你理解 AI 写代码进入团队后，规范与审查该怎么定**",
+   "courses": "对应《软件工程》《开源软件》，可用于代码审查规范与许可证风险分析",
+   "tags": [
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "讨论 Rust 项目 LLM 生成代码政策为何难以执行",
+    "涉及贡献者信任、审查成本与许可证风险",
+    "适合做 AI 辅助代码提交规范与审查清单",
+    "不是 Rust 语法内容，偏开源治理与工程规范"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Rust's LLM policy doesn't work",
+   "link": "https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/"
+  },
+  {
+   "id": "a1798",
+   "title": "Laravel Rust 构建目录涨到 42GB：target/ 里到底装了什么",
+   "summary": "作者把站点迁到 Laravel Rust 0.7 后发现构建目录达 42GB，对比 PHP 的 vendor/ 只有几百 MB，拆解 Rust target/ 的膨胀来源。",
+   "content": "这条对做 Rust 或混合栈项目的同学很实用：作者把站点迁到 Laravel Rust 0.7 后，构建目录涨到 42GB，而 PHP 的 vendor/ 通常只有几百 MB。文章拆解 target/ 里到底装了什么，以及为什么增量构建、多目标、调试符号会迅速膨胀。你可以把它当成工程习惯课：在 CI 里加缓存清理策略、区分 debug/release、用 cargo clean 与磁盘监控，避免把构建产物提交进仓库或撑爆服务器。课设里如果用到 Rust 组件，建议先看磁盘占用再决定是否保留多目标构建。",
+   "source": "DEV Community",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 2,
+   "scene": "练手/课设",
+   "value": "**让你在混合栈项目里提前管住构建产物的磁盘炸弹**",
+   "courses": "对应《软件工程》《操作系统》，可用于构建缓存与磁盘空间管理实验",
+   "tags": [
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 54,
+   "brief": [
+    "Laravel Rust 项目 target/ 达 42GB，PHP vendor/ 仅几百 MB",
+    "膨胀来自增量构建、多目标与调试符号等",
+    "CI 需加缓存清理、区分 debug/release、监控磁盘",
+    "避免把构建产物提交进仓库或撑爆服务器"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "My Laravel Rust Build Folder Hit 42 GB. Here's Where It Went",
+   "link": "https://dev.to/axvidev/my-laravel-rust-build-folder-hit-42-gb-heres-where-it-went-bnp",
+   "cover": "img/a1798.webp"
+  },
+  {
+   "id": "a1799",
+   "title": "用 React + TypeScript 做全球信用卡对比平台：金融信息如何采集、校验与呈现",
+   "summary": "作者复盘用 React 和 TypeScript 构建信用卡对比平台，重点不在展示卡片，而在金融信息的采集、结构化、校验与可理解呈现。",
+   "content": "前端同学可以把它当“信息型产品”案例：信用卡对比平台的难点不是卡片 UI，而是金融信息的采集、结构化、校验和呈现。文章用 React + TypeScript 复盘了数据模型、字段校验、来源可信度和用户可理解性。你可以迁移到课设：做一个“课程/奖学金/实习信息对比平台”，重点设计字段 schema、必填校验、来源标注和排序筛选。注意金融类信息涉及合规与免责声明，练手时不要抓取真实敏感数据，用公开样例或自造数据即可。",
+   "source": "DEV Community",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "React",
+    "TypeScript"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**把“信息对比平台”做成可复用的前端课设模板**",
+   "courses": "对应《Web 前端开发》《数据库原理》，可用于信息建模与表单校验实验",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 50,
+   "brief": [
+    "难点在金融信息采集、结构化、校验与呈现，不是卡片 UI",
+    "用 React + TypeScript 构建，可迁移到信息对比类课设",
+    "重点设计字段 schema、校验规则、来源标注与筛选排序",
+    "金融信息涉及合规，练手用公开样例或自造数据"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "How I Built a Global Credit Card Comparison Platform Using React and TypeScript",
+   "link": "https://dev.to/omkarjadhav/how-i-built-a-global-credit-card-comparison-platform-using-react-and-typescript-1d6",
+   "cover": "img/a1799.webp"
+  },
   {
    "id": "a1783",
    "title": "Spring AI 2.1 工具调用 HITL：执行前暂停审批与恢复",
@@ -26,7 +335,7 @@
     "通用开发",
     "AI工具"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 80,
    "brief": [
     "工具执行前暂停整批调用，人工确认后再恢复",
@@ -3718,349 +4027,6 @@
    ],
    "buzz": [],
    "link": "https://www.oschina.net/news/504421"
-  },
-  {
-   "id": "a1679",
-   "title": "Yubikey-Agent加入后量子SSH密钥：硬件密钥与PQC的落地样本",
-   "summary": "yubikey-agent新增对后量子SSH密钥的支持，展示硬件安全密钥与后量子密码算法在SSH认证场景的实际集成方式。",
-   "content": "后量子密码不再只是论文话题：yubikey-agent把PQC密钥算法接入SSH agent流程，意味着用硬件密钥做SSH登录时可以抵御“先存储后解密”的长期威胁。对信息安全与管理专业，这是理解PQC迁移路径的好样本——算法替换会牵动密钥生成、签名、agent协议、服务端兼容性整条链路。建议阅读原文了解其算法选择与兼容性处理，并在实验环境用ssh-keygen尝试PQC相关选项，观察与现有服务器的握手差异。",
-   "source": "Hacker News",
-   "date": "2026-12-21",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "SSH"
-   ],
-   "value": "**提前理解后量子密码迁移的真实工程链路**",
-   "courses": "对应《密码学》《信息安全导论》，可作PQC专题阅读材料",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 52,
-   "brief": [
-    "硬件安全密钥+后量子SSH密钥的实际集成案例",
-    "关注PQC迁移涉及的密钥、agent与服务端兼容链路",
-    "可在实验环境用ssh-keygen验证PQC选项"
-   ],
-   "buzz": [],
-   "link": "https://words.filippo.io/yubikey-agent-pqc/",
-   "cover": "img/a1679.webp"
-  },
-  {
-   "id": "a1680",
-   "title": "TheAlgorithms/Java：6.7万星的Java算法实现库，刷题与课设都能用",
-   "summary": "GitHub上6.7万星的Java算法仓库，覆盖排序、图论、动态规划等常见算法的完整Java实现，近期仍在更新。",
-   "content": "学数据结构与算法时，只看伪代码容易卡在“写不出来”。这个仓库把每个算法都落成可运行的Java类，带注释和测试，适合对照课本逐章阅读。用法建议：不要整库clone后就放着，挑《数据结构》当前章节的算法，先自己写，再对比仓库实现，重点看边界处理和复杂度；也可以把其中的测试用例改造成自己的单元测试。Java全栈方向的同学还能顺带熟悉Maven项目结构与JUnit写法，为后续课设打基础。",
-   "source": "GitHub",
-   "date": "2026-12-21",
-   "cat": "tool",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Java"
-   ],
-   "diff": 1,
-   "scene": "课设/练手/求职准备",
-   "value": "**把算法课本知识变成能跑能测的Java代码**",
-   "courses": "对应《数据结构》《Java程序设计》，用于课后练习与刷题",
-   "tags": [
-    "Java全栈",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "6.7万星，算法实现完整且持续更新",
-    "建议先自己写再对照，重点看边界与复杂度",
-    "可顺带熟悉Maven结构与JUnit测试"
-   ],
-   "buzz": [],
-   "link": "https://github.com/TheAlgorithms/Java",
-   "cover": "img/a1680.webp"
-  },
-  {
-   "id": "a1681",
-   "title": "Apache Doris 4.2发布：统一SQL引擎增强向量搜索与Agent日志检索",
-   "summary": "Apache Doris 4.2集成Lance数据访问与S3原生倒排索引SNII，支持多模态湖仓上的向量搜索、全文搜索与Agent日志高效检索。",
-   "content": "Doris 4.2把向量搜索、全文搜索和即席分析放进同一个SQL引擎，还针对海量Agent日志引入S3原生倒排索引，降低长文本检索成本。对做数据分析类课设的同学，这意味着不用再拼多个组件就能实现“日志检索+统计分析”。建议用Docker起一个单机Doris，导入一批模拟日志或课程数据集，写SQL同时做关键词检索和聚合统计，体会倒排索引与向量检索在同一引擎里的用法。工业软件方向可关注其在实时分析场景的定位。",
-   "source": "开源中国",
-   "date": "2026-12-21",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "SQL"
-   ],
-   "value": "**一个引擎搞定检索与分析，适合数据类课设选型**",
-   "courses": "对应《数据库原理》，可作课程设计的数据分析后端",
-   "tags": [
-    "通用开发",
-    "工业软件",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 48,
-   "brief": [
-    "统一SQL引擎同时支持向量搜索、全文搜索与即席分析",
-    "SNII倒排索引面向海量Agent日志检索",
-    "可用Docker单机部署做日志分析课设"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504437"
-  },
-  {
-   "id": "a1682",
-   "title": "淘宝重构Agent时代研发生产体系：企业级工程实践参考",
-   "summary": "淘宝分享当Agent成为研发主体后，如何重构企业级生产体系，涉及研发流程、质量保障与协作方式的调整。",
-   "content": "这篇实践的价值不在技术细节，而在它回答了一个现实问题：当AI承担大量编码工作时，团队的分工、评审、测试和发布流程要怎么改。对即将实习或求职的同学，可重点关注其中的角色变化——哪些环节被Agent接管、哪些人工卡点被保留、质量如何度量。写简历时，能说清“我在项目中如何划分人机分工、用什么标准验收AI产出”，比单纯罗列会用哪些AI工具更有说服力。建议结合自己的课设团队，尝试设计一套简单的AI协作规范。",
-   "source": "InfoQ中文",
-   "date": "2026-12-21",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**提前理解企业里人机协作的研发流程，面试有话可说**",
-   "courses": "对应《软件工程》，用于团队项目流程设计参考",
-   "tags": [
-    "通用开发",
-    "求职就业",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 45,
-   "brief": [
-    "关注Agent介入后研发流程与质量保障的变化",
-    "重点看人工卡点与验收标准如何设计",
-    "面试可讲人机分工与AI产出验收经验"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/Ayev066zCxWVVyIE3NI7?utm_source=rss&utm_medium=article",
-   "cover": "img/a1682.webp"
-  },
-  {
-   "id": "a1671",
-   "title": "AI Agent 沙箱横评：E2B、Modal、Cloudflare、Browserbase 怎么选",
-   "summary": "一篇对比四家 AI Agent 代码执行沙箱的选型文章：需要隔离执行代码、保留文件系统与内存状态优先看 E2B，通用无服务器计算与 GPU 推理则看 Modal。",
-   "content": "如果你在做「让 Agent 跑代码」的课设或毕设，这篇文章给了一张清晰的选型表：核心需求是安全执行代码、跑 shell 命令并保留文件系统/内存状态，先评估 E2B；需要通用无服务器计算、GPU 推理与训练、弹性伸缩，则看 Modal；Cloudflare Agents 适合贴近边缘与 Workers 生态；Browserbase 偏浏览器自动化。对软件工程同学的实际用法：做 Agent 工具链时，别自己用 Docker 硬搭沙箱，先用现成 API 跑通「生成代码→沙箱执行→回传结果」闭环，再考虑自建。注意沙箱本质是安全边界，涉及用户输入执行时务必限制网络与文件权限。",
-   "source": "DEV Community",
-   "date": "2026-12-21",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Docker",
-    "Serverless"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**帮你用现成沙箱快速搭出可安全执行代码的 Agent 原型，省掉自建隔离环境的时间。**",
-   "courses": "对应《软件工程》《云计算与容器技术》课程设计，可作为 Agent 项目的基础设施选型依据。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "代码执行沙箱优先 E2B，通用算力/GPU 优先 Modal",
-    "Cloudflare Agents 贴近边缘与 Workers，Browserbase 偏浏览器自动化",
-    "课设可先用托管沙箱跑通闭环，别一上来自建 Docker 隔离",
-    "沙箱即安全边界：限制网络与文件权限，防用户输入注入"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/aiboss88/ai-agent-sandboxes-code-execution-compared-2026-e2b-vs-modal-vs-cloudflare-agents-vs-4059",
-   "cover": "img/a1671.webp"
-  },
-  {
-   "id": "a1672",
-   "title": "AI 编码助手常漏的两类 IDOR：批量删除与 PATCH 批量赋值",
-   "summary": "作者在单条记录 owner_id 校验之外，补充了 AI 编码 Agent 在生产 API 中经常漏掉的两类越权漏洞：批量/列表接口的越权删除，以及 PATCH 接口的 mass-assignment。",
-   "content": "这是信息安全与管理专业同学能直接抄进实验报告的内容。第一类：批量删除与列表接口——AI 生成的代码常只对单条 GET/PUT 校验 owner_id，但 DELETE /items?ids=... 或列表接口忘了逐条校验归属，攻击者传别人的 id 就能批量删数据。第二类：PATCH 批量赋值——请求体里塞入 is_admin、owner_id 等字段，后端直接对象映射入库，导致越权改权限或转移归属。实操建议：在课设后端加一个统一中间件，对批量接口逐条校验归属，对 PATCH 用白名单字段映射（DTO）而非直接绑定实体；再把这两条写进你的代码审计 checklist，面试讲「AI 生成代码的安全盲区」很有说服力。",
-   "source": "DEV Community",
-   "date": "2026-12-21",
-   "cat": "tut",
-   "tracks": [
-    "信息安全",
-    "Java"
-   ],
-   "stack": [
-    "REST API"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**两类高频越权漏洞的成因与修法，直接可用于安全课设与代码审计面试。**",
-   "courses": "对应《Web 安全》《数据库安全》与《软件工程》课程设计，可作为后端接口安全自查清单。",
-   "tags": [
-    "信息安全",
-    "Java全栈",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "批量/列表接口常漏逐条 owner_id 校验，可被越权批量删除",
-    "PATCH 直接绑定实体导致 mass-assignment，可改 is_admin/owner_id",
-    "修复：批量接口逐条校验 + PATCH 用 DTO 白名单字段映射",
-    "把这两条加入代码审计 checklist，面试可讲 AI 生成代码盲区"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/thetanklog/2-hidden-idor-bugs-ai-coding-agents-miss-bulk-delete-patch-mass-assignment-16bp",
-   "cover": "img/a1672.webp"
-  },
-  {
-   "id": "a1673",
-   "title": "Canva 给队列 Worker 加自适应反压，缓解下游依赖过载",
-   "summary": "Canva 为队列 Worker 引入自适应反压机制，根据下游依赖的响应情况动态调节消费速率，避免依赖过载时雪崩。",
-   "content": "做后端课设时，消息队列消费者一股脑拉消息、下游数据库扛不住就全链路超时，是常见翻车点。Canva 的做法是「自适应反压」：Worker 不再固定并发消费，而是根据下游依赖的延迟/错误率动态调整拉取速率与并发度，下游变慢就主动降速，恢复后再提速。对学生的落地方式：在 Java 或 Go 的消费者里加一个滑动窗口统计下游 P95 延迟与失败率，超过阈值就降低 prefetch/并发数，并配合重试退避与死信队列。这比简单加机器更能体现工程思维，写进简历的「高并发/消息队列」项目里是加分项。",
-   "source": "InfoQ中文",
-   "date": "2026-12-21",
-   "cat": "industry",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "消息队列"
-   ],
-   "value": "**学会用反压保护下游，让你的消息队列课设不再一压就崩。**",
-   "courses": "对应《分布式系统》《软件工程》课程设计，可用于消息队列消费者限流与容错设计。",
-   "tags": [
-    "Java全栈",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "根据下游延迟与错误率动态调节消费速率和并发度",
-    "下游变慢主动降速，恢复后再提速，避免雪崩",
-    "落地：滑动窗口统计 P95 + 降 prefetch + 退避重试 + 死信队列",
-    "比堆机器更能体现工程能力，适合写进高并发项目简历"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/rvcsF39DazicvjCEJEGD?utm_source=rss&utm_medium=article",
-   "cover": "img/a1673.webp"
-  },
-  {
-   "id": "a1674",
-   "title": "Orca 开源爆款：让 Claude 和 Codex 同台组队写代码",
-   "summary": "前谷歌工程师带队 4 人 9 个月做出 18 万星开源项目 Orca，支持让 Claude 与 Codex 等多个编码 Agent 协同完成同一代码任务。",
-   "content": "Orca 的核心思路是「多 Agent 组队」：把同一个编码任务分派给 Claude、Codex 等不同模型，让它们并行产出或互相评审，再合并结果。对学生最实用的用法：在课设里用它做「代码评审搭子」——一个 Agent 写实现，另一个 Agent 专门找 bug 和安全问题（正好配合 IDOR 那类检查），比单模型自说自话更靠谱。注意别盲信多 Agent 结论，合并前要自己跑测试；另外多模型调用成本不低，练手时限定小任务。想进 AI 工具链方向的同学，读它的开源代码能学到 Agent 编排、工具调用与结果聚合的工程实现。",
-   "source": "InfoQ中文",
-   "date": "2026-12-21",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "AI Agent"
-   ],
-   "diff": 2,
-   "scene": "练手/简历加分",
-   "value": "**用多 Agent 互评提升代码质量，同时摸清 Agent 编排的工程实现。**",
-   "courses": "对应《软件工程》《人工智能导论》课程设计，可用于代码评审与自动化测试环节。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 64,
-   "brief": [
-    "多编码 Agent 并行/互评同一任务，再合并结果",
-    "课设可用作代码评审搭子：一个写实现，一个专找 bug 与安全问题",
-    "多模型调用成本高，练手限定小任务并自行跑测试",
-    "读源码可学 Agent 编排、工具调用与结果聚合实现"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk?utm_source=rss&utm_medium=article",
-   "cover": "img/a1674.webp"
-  },
-  {
-   "id": "a1675",
-   "title": "纳德拉警告 AI 攻防催生「永久税」，提议改革安全 AI 计费",
-   "summary": "微软 CEO 纳德拉发长文指出 AI 攻防正在向全世界征收一笔永久性成本，并提议对安全 AI 的计费方式做改革。",
-   "content": "这条对信息安全与管理专业的意义在于行业趋势判断：AI 让攻击自动化、攻击面扩大，防御方要持续投入检测、响应与合规成本，这部分成本会长期存在，被称为「永久税」。对求职的启示：安全岗位的预算逻辑正在从「一次性建设」转向「持续运营」，SOC 值守、AI 辅助威胁检测、安全运营自动化这类岗位需求更稳。建议在简历里体现你能把 AI 用于安全运营（如日志异常检测、告警降噪、漏洞优先级排序），而不只是会背攻防原理；同时关注安全 AI 的计费与合规话题，面试聊行业趋势时有话可说。",
-   "source": "钛媒体",
-   "date": "2026-12-21",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**看清安全岗位从建设转向持续运营的趋势，提前对齐简历与求职方向。**",
-   "courses": "对应《信息安全导论》《网络安全》课程，可用于行业趋势分析与职业规划。",
-   "tags": [
-    "信息安全",
-    "求职就业",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "AI 让攻击自动化、攻击面扩大，防御成本长期化即「永久税」",
-    "安全预算从一次性建设转向持续运营，SOC/威胁检测岗位更稳",
-    "简历可突出 AI 用于日志异常检测、告警降噪、漏洞排序",
-    "关注安全 AI 计费与合规，面试聊行业趋势有素材"
-   ],
-   "buzz": [],
-   "link": "https://www.tmtpost.com/8247593.html"
-  },
-  {
-   "id": "wk-20261221",
-   "title": "【AI风向标周报】第1期（12.21-12.27）",
-   "summary": "本周精选：Java 还是 Go 做 Agent、PayPal MCP 网关实战：近 等 5 条资讯；等 0 个岗位；3 个实用工具，一文看完本周重点。",
-   "content": "本周共精选 5 条行业资讯、0 个岗位、3 个实用工具。\n\n【本周精选资讯】\n1. Java 还是 Go 做 Agent：从团队栈、长连接治理到 Spring AI/Eino 的选型拆解\n   帮你判断 Agent 项目该用 Java 还是 Go，避免课设选型走弯路。\n   原文：https://juejin.cn/post/7723080415803818003\n2. PayPal MCP 网关实战：近 200 台服务器、360 万次工具调用如何扛住\n   把 MCP 网关当成系统设计题来拆，是 Agent 方向求职的加分项\n   原文：https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV?utm_source=rss&utm_medium=article\n3. AI Coding 下一站是电路板：5 款 Agent 仅 1 款通过率超 50%\n   看清 AI 编程在硬件/EDA 场景的真实水位，别被 demo 忽悠。\n   原文：https://www.qbitai.com/2026/12/518294.html\n4. AI Agent 查订单却返回整份客户档案：MCP 服务器默认返回机制正在放大隐私泄露风险\n   理解 AI 工具调用中的数据最小化原则，避免课设项目踩隐私泄露坑。\n   原文：https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&utm_medium=article\n5. 国产AI翻出1996年的老漏洞：新一轮「漏洞风暴」要来了？\n   看懂AI如何改变漏洞挖掘的攻防节奏，提前建立资产与依赖管理意识\n   原文：https://www.qbitai.com/2026/12/518752.html\n\n【本周精选岗位】\n\n\n【本周实用工具】\n1. 首屏 JS 从 2.1MB 砍到 380KB：不换框架，靠删依赖\n   学会用打包分析定位并削减首屏体积，是前端求职最实用的硬技能之一。\n   获取：https://juejin.cn/post/7721681300860518442\n2. Spring AI 2.1 工具调用 HITL：执行前暂停审批与恢复\n   学会给 Agent 的高风险工具调用加人工审批，是 AI 应用上线前的必备安全技能\n   获取：https://juejin.cn/post/7723440001141735439\n3. HN 1328 分帖 269 条回答统计：Claude Code 之外，OpenAI 101 票、中国模型 96 票、Google 83 票\n   学会用真实用户数据做 AI 编程工具选型，而不是被厂商 benchmark 牵着走。\n   获取：https://juejin.cn/post/7722332039303315492\n\n完整内容可在站内按标签筛选查看；周报自动归档于「周报汇总」分类。",
-   "source": "AI风向标·编辑部",
-   "date": "2026-12-27",
-   "cat": "weekly",
-   "tags": [
-    "周报汇总",
-    "求职就业",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 99,
-   "brief": [
-    "精选资讯 Top5：Java 还是 Go 做 Agent：从团队栈、长连接治理到 Spring AI/Eino 的选型拆解",
-    "精选岗位 Top0：—",
-    "实用工具 Top3：首屏 JS 从 2.1MB 砍到 380KB：不换框架，靠删依赖"
-   ],
-   "link": "",
-   "cover": "img/a1704.webp",
-   "weekly": {
-    "issue": 1,
-    "start": "2026-12-21",
-    "end": "2026-12-27",
-    "news": [
-     "a1753",
-     "a1704",
-     "a1683",
-     "a1777",
-     "a1693"
-    ],
-    "jobs": [],
-    "tools": [
-     "a1689",
-     "a1783",
-     "a1710"
-    ]
-   },
-   "pinned": true
   }
  ],
  "jobs": [
