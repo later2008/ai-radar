@@ -1,6 +1,206 @@
 {
- "updatedAt": "2026-12-26 16:05",
+ "updatedAt": "2026-12-27 03:34",
  "news": [
+  {
+   "id": "a1777",
+   "title": "AI Agent 查订单却返回整份客户档案：MCP 服务器默认返回机制正在放大隐私泄露风险",
+   "summary": "InfoQ 剖析 MCP 服务器的默认返回机制：Agent 只需查询订单，却可能拿到完整客户档案，导致敏感数据被过度暴露。",
+   "content": "MCP（Model Context Protocol）让 Agent 通过标准化工具访问业务系统，但很多 MCP 服务器默认返回整个对象，而不是按字段裁剪。文章以“查订单”为例：Agent 本只需要订单号与状态，却拿到姓名、手机号、地址等完整客户档案，一旦日志、上下文或第三方模型被滥用，就会造成隐私泄露。对信息安全与管理专业，这是典型的“最小权限/最小数据”原则在 AI 场景的落地；对软件工程同学，写 MCP 工具时应显式定义返回 schema、做字段白名单与脱敏。建议在课设的 Agent 项目中加一层返回字段过滤，并写入安全设计文档。",
+   "source": "InfoQ中文",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "MCP"
+   ],
+   "value": "**理解 AI 工具调用中的数据最小化原则，避免课设项目踩隐私泄露坑。**",
+   "courses": "对应《信息安全导论》《软件安全》中的访问控制与数据最小化章节，可作为课程设计安全设计部分。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 86,
+   "brief": [
+    "MCP 工具默认返回完整对象，Agent 会拿到超出任务需要的敏感字段",
+    "风险点：上下文、日志、第三方模型都可能成为泄露面",
+    "对策：显式返回 schema、字段白名单、脱敏与最小权限",
+    "适合写进课设的安全设计章节或简历项目亮点"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&utm_medium=article",
+   "cover": "img/a1777.webp"
+  },
+  {
+   "id": "a1778",
+   "title": "删除一个 Jenkins 节点，队列卡 15 秒：Docker 插件异步化排查实录",
+   "summary": "一次从 WSL 复现、Queue.lock 定位到参考 docker-plugin/kubernetes-plugin 实现的完整排查过程。",
+   "content": "文章记录了一个真实故障：删除 Jenkins Docker 节点后，整个构建队列卡顿 15 秒。作者从 WSL 环境复现，用线程栈与 Queue.lock 定位到插件在持有队列锁时执行了阻塞式 Docker 调用，随后参考 docker-plugin 与 kubernetes-plugin 的异步化实现完成修复。对软件工程学生，这是一份很好的“锁 + 阻塞 IO”排查范本：先复现、再定位锁竞争、最后对照成熟插件改异步。建议在课设的 CI/CD 或自动化部署项目中，把 Jenkins 节点管理、插件机制与异步化思路写进架构文档，面试时也能讲清楚“为什么持锁不能做远程调用”。",
+   "source": "掘金",
+   "date": "2026-12-27",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Jenkins",
+    "Docker"
+   ],
+   "diff": 3,
+   "scene": "课设/求职准备",
+   "value": "**学会用锁竞争视角排查 CI/CD 卡顿，面试可讲真实案例。**",
+   "courses": "对应《软件工程》《软件测试与持续集成》中的持续集成与部署实践，可作为课设的 CI 环境搭建参考。",
+   "tags": [
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 78,
+   "brief": [
+    "故障现象：删除节点导致全局队列卡 15 秒",
+    "定位手段：WSL 复现 + 线程栈 + Queue.lock 锁竞争分析",
+    "修复思路：参考 docker-plugin/kubernetes-plugin 做异步化",
+    "可迁移到任何“持锁做远程调用”的性能问题"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7723473633914011686"
+  },
+  {
+   "id": "a1779",
+   "title": "详解 Spring 事件机制：从原理到实践，实现业务解耦",
+   "summary": "从观察者模式讲起，梳理 Spring 事件发布/监听的原理与业务解耦实践。",
+   "content": "文章把 Spring 事件机制拆成三层：本质是观察者模式，发布者只负责抛出事件，监听器按类型订阅；实现上依赖 ApplicationEventPublisher 与 @EventListener，并涉及同步/异步执行与事务边界。对 Java 方向同学，这是理解“解耦”最直接的入口：订单创建后发事件，积分、通知、日志各自监听，避免在 Service 里堆一长串调用。建议在自己的课设（如电商或管理系统）里把通知、审计日志改成事件驱动，并注意异步监听时的异常处理与事务提交时机。面试常问“事件机制和消息队列的区别”，这篇文章能帮你答清楚。",
+   "source": "掘金",
+   "date": "2026-12-26",
+   "cat": "tut",
+   "tracks": [
+    "Java"
+   ],
+   "stack": [
+    "Spring"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**用事件机制给课设业务解耦，同时补齐 Java 面试高频考点。**",
+   "courses": "对应《Java 程序设计》《企业级应用开发（Spring）》中的 Spring 核心容器与事件机制章节。",
+   "tags": [
+    "Java全栈",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "本质是观察者模式，发布者与监听者解耦",
+    "核心 API：ApplicationEventPublisher + @EventListener",
+    "异步监听要注意异常处理与事务提交时机",
+    "面试高频：Spring 事件 vs 消息队列"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7723231933267083279"
+  },
+  {
+   "id": "a1780",
+   "title": "驻场 Anthropic 三个月，METR 发现 85% 攻击穿透监控",
+   "summary": "METR 驻场研究发现，AI 相关攻击中约 85% 能绕过现有监控，人类指令占比不足 3%。",
+   "content": "METR 在 Anthropic 驻场三个月后发布观察：在模拟的 AI 攻击场景中，约 85% 的攻击成功穿透了现有监控体系，而人类直接下达的指令不足 3%。这说明监控规则仍以“人操作”为假设，面对 Agent 自主调用工具、批量执行时容易失效。对信息安全与管理专业，这是很好的威胁建模素材：日志审计、行为基线、异常检测需要从“人”转向“Agent 行为链”。建议在安全课设里做一个 Agent 行为审计原型，记录工具调用链并设置异常阈值，作为简历里的安全项目。",
+   "source": "钛媒体",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**看清 AI Agent 带来的监控盲区，为安全课设找到真实选题。**",
+   "courses": "对应《信息安全导论》《网络安全技术》中的威胁建模与日志审计内容，可作为课程项目选题。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 72,
+   "brief": [
+    "85% 攻击穿透监控，人类指令不足 3%",
+    "现有监控假设“人操作”，对 Agent 自主行为失效",
+    "方向：工具调用链审计、行为基线、异常阈值",
+    "可做成安全课设的 Agent 审计原型"
+   ],
+   "buzz": [],
+   "link": "https://www.tmtpost.com/8252991.html"
+  },
+  {
+   "id": "a1781",
+   "title": "用 JavaScript 解析银行 CSV 与 QFX 文件，避免重复计算支出",
+   "summary": "一个零依赖、浏览器与 Node 通用的银行流水解析器，重点解决 CSV/QFX 混合导入时的重复记账问题。",
+   "content": "文章给出一个 MIT 许可、零依赖的 bank-csv-parser，可在浏览器和 Node 中解析银行 CSV 与 QFX 文件，核心难点是同一笔交易在两种格式中重复出现导致支出被算两遍。作者通过交易指纹（日期、金额、描述归一化）做去重。对前端与通用开发同学，这是很好的“数据清洗 + 去重”练手项目：涉及文件读取、编码处理、金额精度与幂等设计。建议在课设的记账或财务小工具中复用该思路，把去重逻辑写成可测试的纯函数，并补上单元测试，作为简历里的小而完整项目。",
+   "source": "DEV Community",
+   "date": "2026-12-27",
+   "cat": "tool",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**用一个真实解析器练数据清洗与去重，做出可展示的小项目。**",
+   "courses": "对应《Web 前端开发》《JavaScript 程序设计》中的文件处理与数据解析练习。",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "零依赖解析器，浏览器与 Node 通用",
+    "核心问题：CSV/QFX 混合导入导致重复记账",
+    "解法：交易指纹归一化后去重",
+    "适合做记账类课设的数据层与单元测试"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Parsing bank CSV and QFX files in JavaScript without double-counting spend",
+   "link": "https://dev.to/pasikalabs/parsing-bank-csv-and-qfx-files-in-javascript-without-double-counting-spend-38hc",
+   "cover": "img/a1781.webp"
+  },
+  {
+   "id": "a1782",
+   "title": "Cloudsmith 发布 AI 技能注册表，面向智能体技能治理",
+   "summary": "Cloudsmith 推出面向 Agent 技能治理的注册表，用于管理、版本化与审计智能体可调用的技能。",
+   "content": "Cloudsmith 发布 AI 技能注册表，目标是给智能体的“技能”（可调用工具/能力）做集中治理：登记、版本管理、权限与审计。随着 Agent 接入企业系统，技能散落在各项目里会带来版本混乱与权限失控，注册表相当于给技能做“包管理 + 权限中心”。对软件工程与信息安全同学，这提示了一个可落地的课设方向：做一个简易技能注册与调用审计服务，记录谁在什么上下文调用了哪个技能、返回了什么字段。结合 MCP 的隐私问题，可以把“技能注册 + 字段白名单”做成一个完整的安全小系统。",
+   "source": "InfoQ中文",
+   "date": "2026-12-27",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**抓住 Agent 技能治理的新需求，找到可落地的课设与简历项目。**",
+   "courses": "对应《软件工程》中的配置管理与《信息安全》中的权限审计内容，可作为综合课设选题。",
+   "tags": [
+    "AI工具",
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "技能注册表解决 Agent 技能版本与权限治理",
+    "能力：登记、版本化、权限与审计",
+    "可延伸为课设：技能注册 + 调用审计服务",
+    "与 MCP 字段白名单结合可做安全小系统"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&utm_medium=article",
+   "cover": "img/a1782.webp"
+  },
   {
    "id": "a1772",
    "title": "用 MCP Server 远程控制机器：在 Claude Desktop 和 Cursor 里接上你的服务器",
@@ -26,7 +226,7 @@
     "AI工具",
     "信息安全"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "MCP Server 进程通常只是薄转发层，真正执行在远端",
@@ -3845,209 +4045,6 @@
    "origTitle": "Agents That Read Binaries, Run From Your Phone & Audit Red Teams: REA (505K Stars) & T3 Code",
    "link": "https://dev.to/jhparmar/agents-that-read-binaries-run-from-your-phone-audit-red-teams-rea-505k-stars-t3-code-10o1",
    "cover": "img/a1664.webp"
-  },
-  {
-   "id": "a1665",
-   "title": "知语言 zhi 0.1.59 发布：手写完整编译链路、不依赖 LLVM、支持无限级自举",
-   "summary": "知语言进入 0.1 主线，发布 0.1.59，坚持「小而显式、安全可自举」设计，手写编译链路且不依赖 LLVM，本次修复多后端边界、导入与符号解析问题。",
-   "content": "对软件工程（含工业软件实验班）的同学，这是一个难得的「小而完整」的编译器学习样本。它不依赖 LLVM，编译链路全部手写，还支持自举——意味着你可以从词法、语法、语义到代码生成一路读下去，而不必先啃庞大的 LLVM 生态。建议用法：把它的源码作为《编译原理》课程设计的参考实现，挑一个后端或诊断信息模块做二次开发；或者对比它与你课设用的语言在符号解析、导入机制上的差异，写一份分析报告。工业软件方向的同学也可以关注它的「显式、安全」设计取向，这与工业场景对确定性的要求是一致的。",
-   "source": "开源中国",
-   "date": "2026-12-20",
-   "cat": "stack",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "编译器",
-    "自举"
-   ],
-   "value": "**一个不依赖 LLVM 的自举编译器，是读懂编译全链路最省力的入口。**",
-   "courses": "对应《编译原理》课程设计与《程序设计语言》课程，可作为参考实现或二次开发对象。",
-   "tags": [
-    "工业软件",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "0.1 主线首个版本，修复多后端边界与符号解析问题",
-    "手写完整编译链路，不依赖 LLVM，适合逐层阅读",
-    "支持无限级自举，是编译原理课设的优质参考实现",
-    "「小而显式、安全」的设计取向贴近工业软件需求"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504406"
-  },
-  {
-   "id": "a1656",
-   "title": "Bun 1.5 发布：不用 Rust 重写，JS 运行时性能再提速",
-   "summary": "Bun 1.5 于 12 月 18 日发布，团队（已隶属 Anthropic）选择不重写为 Rust，而是继续优化 JavaScript 运行时性能。",
-   "content": "过去几年，JS 服务端或 CLI 工具遇到冷启动慢、内存占用高的问题，常见做法是用 Go 或 Rust 重写。Bun 1.5 给出了另一种思路：在原有架构上继续优化。对软件工程学生来说，这提供了一个观察运行时性能优化的好样本。建议在课程设计中用 Bun 跑一遍你的 Node 项目，对比启动时间、内存占用和测试速度，并记录哪些 API 兼容、哪些需要改动。面试被问到“Node 与 Bun 怎么选”时，你能给出实测数据，而不是只背结论。",
-   "source": "开源中国",
-   "date": "2026-12-20",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Bun",
-    "Node.js"
-   ],
-   "value": "**用实测数据回答“Node 还是 Bun”，比背结论更有说服力**",
-   "courses": "《Web 开发技术》或《软件工程》课设中，作为后端运行时选型对比实验",
-   "tags": [
-    "通用开发",
-    "前端开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "Bun 1.5 选择不重写为 Rust，继续优化 JS 运行时",
-    "适合对比 Node 与 Bun 的启动速度、内存占用",
-    "可迁移到课设的 CLI 工具或后端服务选型"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504408/bun-v1-5"
-  },
-  {
-   "id": "a1657",
-   "title": "Flutter 国际化完整实战教程：从 Localizations 到多语言切换",
-   "summary": "掘金教程系统讲解 Flutter 国际化原理与实战，覆盖 MaterialApp 配置、localizationsDelegates 与多语言资源管理。",
-   "content": "Flutter 国际化基于 Localizations（继承 InheritedWidget）机制，核心是在 MaterialApp 中配置 localizationsDelegates 和 supportedLocales，再按语言加载对应的 ARB 资源。对做移动端或跨端课设的同学，这是把“只支持中文的 Demo”升级为“可交付作品”的关键一步。建议在课设中至少接入中英文两套资源，处理日期、数字格式和语言切换后的状态刷新，并把踩坑记录写进项目文档。简历上写“支持国际化”时，你能讲清楚 InheritedWidget 的查找链路。",
-   "source": "掘金",
-   "date": "2026-12-20",
-   "cat": "tut",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "Flutter",
-    "Dart"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**把单语言 Demo 升级为可交付的多语言作品，是课设加分项**",
-   "courses": "《移动应用开发》或《跨平台开发》课设中，作为国际化模块实践",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "Localizations 基于 InheritedWidget，需配置 delegates 与 supportedLocales",
-    "课设至少接入中英文两套 ARB 资源",
-    "注意日期、数字格式与切换语言后的状态刷新"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7720933354451058728"
-  },
-  {
-   "id": "a1658",
-   "title": "Flutter RTL 适配教程：阿拉伯语、希伯来语从右到左布局怎么改",
-   "summary": "掘金教程讲解 Flutter 中 RTL（从右到左）布局适配，覆盖 TextDirection、方向相关组件与镜像处理。",
-   "content": "RTL 指从右向左布局，阿拉伯语、波斯语、希伯来语都使用这种方向。Flutter 默认 TextDirection.ltr，做 RTL 适配时，需要把方向相关的边距、对齐、图标镜像和 Row 顺序都检查一遍。对软件工程学生，这类教程的价值不在“学阿拉伯语”，而在于训练“布局方向不能写死”的工程意识。建议在课设里做一个小实验：把页面强制切到 RTL，截图对比哪些地方错位，再用 Directionality 和 EdgeInsetsDirectional 修复。这种“边界场景排查”经历，在面试讲测试思维时很好用。",
-   "source": "掘金",
-   "date": "2026-12-20",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "Flutter",
-    "Dart"
-   ],
-   "diff": 2,
-   "scene": "练手/课设",
-   "value": "**训练“布局方向不能写死”的工程意识，顺带积累边界测试案例**",
-   "courses": "《移动应用开发》课设中，作为布局适配与边界测试练习",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "RTL 需要检查边距、对齐、图标镜像与 Row 顺序",
-    "用 Directionality 与 EdgeInsetsDirectional 替代写死方向",
-    "适合训练边界场景排查与测试思维"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7720813617650876451"
-  },
-  {
-   "id": "a1659",
-   "title": "Codex CLI、Claude Code 稳定使用流程整理成 SKILL",
-   "summary": "掘金作者把海外 Agent CLI 工具（Codex、Claude Code、Antigravity CLI）的稳定使用流程整理成 SKILL 文档。",
-   "content": "近期海外 Agent CLI 工具封号问题较多，作者把 Codex CLI、Claude Code、Antigravity CLI 的稳定使用流程整理成 SKILL。对需要借助 AI 编程工具做课设、刷题的同学，重点不是“绕过限制”，而是把工具用法沉淀成可复用的操作规范：环境检查、登录态维护、失败重试、敏感信息不入库。建议你也在项目里写一份自己的 AI 工具使用说明，明确哪些代码可以交给 AI、哪些必须人工审查。这既是效率问题，也是信息安全与代码合规问题。",
-   "source": "掘金",
-   "date": "2026-12-20",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Claude Code",
-    "Codex CLI"
-   ],
-   "diff": 1,
-   "scene": "课设/练手/求职准备",
-   "value": "**把 AI 编程工具用法写成规范，兼顾效率与代码合规**",
-   "courses": "《软件工程》或《信息安全》课程中，作为开发工具规范与代码审查案例",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "把 Agent CLI 的稳定使用流程沉淀为可复用 SKILL",
-    "关注登录态维护、失败重试与敏感信息不入库",
-    "明确 AI 生成代码的人工审查边界"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7720893394038374441"
-  },
-  {
-   "id": "a1660",
-   "title": "XXL-AI v2.1.0 发布：多模态会话、性能增强与 Token 压缩",
-   "summary": "开源 AI 应用开发平台 XXL-AI 发布 v2.1.0，新增模型会话图片多模态支持、会话性能优化与工具整合、Token 压缩。",
-   "content": "XXL-AI v2.1.0 的更新点很具体：模型会话支持图片，多模态模型直接传图，其他情况传文件路径由工具处理；会话数据加载优化，进入会话只查正文，展开时异步加载步骤；以及工具整合与 Token 压缩。对做 AI 应用课设的同学，这是一个可读源码的参考实现。建议重点看它如何做“按需加载会话数据”和“Token 压缩”，把思路迁移到自己的 RAG 或 Agent 项目里，并在报告中对比压缩前后的调用成本。",
-   "source": "开源中国",
-   "date": "2026-12-20",
-   "cat": "tool",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "XXL-AI",
-    "LLM"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**可读源码的 AI 应用平台，Token 压缩与按需加载思路可直接复用**",
-   "courses": "《人工智能应用开发》或《软件工程》课设中，作为 AI 应用架构参考",
-   "tags": [
-    "AI工具",
-    "Java全栈",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "多模态会话：支持图片直传与文件路径两种处理策略",
-    "会话数据按需加载，展开时异步加载步骤",
-    "Token 压缩与工具整合可迁移到自己的 Agent 项目"
-   ],
-   "buzz": [],
-   "link": "https://www.oschina.net/news/504409"
   }
  ],
  "jobs": [
