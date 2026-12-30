@@ -1,6 +1,171 @@
 {
- "updatedAt": "2026-12-29 17:47",
+ "updatedAt": "2026-12-30 04:16",
  "news": [
+  {
+   "id": "a1853",
+   "title": "TanStack Start 1.0 稳定版发布：显式 API 与 5.5 倍 SSR 吞吐提升",
+   "summary": "TanStack Start 1.0 正式稳定，主打显式 API 设计和 SSR 吞吐量提升 5.5 倍，是 React 全栈框架的新选择。",
+   "content": "如果你在做课设或毕业设计时需要 SSR 和全栈能力，TanStack Start 1.0 值得关注。它基于 TanStack Router，强调显式 API、类型安全的路由与数据加载，SSR 吞吐量相比此前提升约 5.5 倍。相比 Next.js 的约定式路由，它更接近“自己掌控数据流”的风格，适合想理解 SSR 原理、而非只会调框架的同学。建议用一个现有 React 项目做迁移实验，对比构建产物和首屏性能，写进简历项目里。",
+   "source": "InfoQ中文",
+   "date": "2026-12-30",
+   "cat": "stack",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "React",
+    "TypeScript"
+   ],
+   "value": "**理解 SSR 原理并多一个全栈框架选型，课设和简历都能用上**",
+   "courses": "《Web前端开发》《软件工程》课程设计中可作为 SSR 方案对比实验",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "1.0 稳定版，显式 API 设计",
+    "SSR 吞吐量提升约 5.5 倍",
+    "基于 TanStack Router，类型安全",
+    "可作为 Next.js 之外的 SSR 选型对比"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/YrjlVQZS8Esh5rDwIa7b?utm_source=rss&utm_medium=article",
+   "cover": "img/a1853.webp"
+  },
+  {
+   "id": "a1854",
+   "title": "开源 Rust 工作台 MateOne v0.3.2：统一纳管 30 款 AI CLI，内置替代 IDEA/Navicat/Postman 的研发面板",
+   "summary": "MateOne 用 Rust 打造，把多个 AI CLI、Git、数据库、SSH、API 调试和 K8s 面板整合进一个轻量工作台。",
+   "content": "日常开发要在 Claude Code、Codex、Gemini 等多个 AI CLI 之间切换，还要开数据库客户端、SSH 工具、Postman，内存被重型 IDE 吃掉不少。MateOne v0.3.2 用 Rust 写成一个统一工作台，纳管 30 款 AI CLI，并内置 Git Diff/Blame、数据库、SSH、API 调试、K8s 面板。对软件工程学生来说，它适合作为课设和练手项目的轻量开发环境，也能让你观察一个 Rust 桌面工具如何做插件化与多工具集成。建议在虚拟机里试用，评估稳定性和数据安全后再决定是否替换现有工具链。",
+   "source": "开源中国",
+   "date": "2026-12-29",
+   "cat": "tool",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [
+    "Rust"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**一个工具串起 AI CLI 与研发面板，练手项目可参考其插件化设计**",
+   "courses": "《软件工程》《工业软件导论》中可作为开发工具链与集成方案案例",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "工业软件"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "Rust 编写，统一纳管 30 款 AI CLI",
+    "内置 Git、数据库、SSH、API 调试、K8s 面板",
+    "轻量替代重型 IDE 与多个客户端",
+    "适合课设练手，注意数据安全"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504635"
+  },
+  {
+   "id": "a1855",
+   "title": "Cloudflare 为 Workers 和 Durable Objects 推出支出限额",
+   "summary": "Cloudflare 新增支出限额功能，防止 Workers 与 Durable Objects 因流量或调用异常产生意外账单。",
+   "content": "用 Cloudflare Workers 做课设或练手项目时，最怕的是被刷流量或死循环调用导致账单失控。现在 Workers 和 Durable Objects 支持设置支出限额，达到阈值后可限制继续产生费用。对信息安全与管理专业同学，这也是一个理解“云上成本即攻击面”的实例：资源滥用、循环调用、密钥泄露都可能直接变成钱。建议在自己的 Workers 项目里配置限额并记录告警，作为云安全与成本控制的实践写进实验报告。",
+   "source": "InfoQ中文",
+   "date": "2026-12-30",
+   "cat": "industry",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "Cloudflare Workers"
+   ],
+   "value": "**云上成本控制是安全实践的一部分，做项目前先设限额**",
+   "courses": "《信息安全与管理》《云计算》课程中可作为云资源滥用与成本控制案例",
+   "tags": [
+    "信息安全",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "Workers 与 Durable Objects 支持支出限额",
+    "防止异常调用导致账单失控",
+    "云成本控制也是安全议题",
+    "适合写入云安全实验报告"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/j2qARufR74pAocOowN8q?utm_source=rss&utm_medium=article",
+   "cover": "img/a1855.webp"
+  },
+  {
+   "id": "a1856",
+   "title": "Anthropic 被指为抓账号倒卖在 Claude 中植入检测代码，OpenAI 也曾考虑",
+   "summary": "报道称 Anthropic 为追踪账号倒卖在 Claude 客户端加入检测机制，引发对 AI 工具客户端安全与隐私的讨论。",
+   "content": "这条新闻对信息安全与管理专业更有价值：AI 客户端为了反滥用，可能在本地加入检测、上报甚至类似“间谍软件”的行为。无论细节如何，它提醒我们：安装任何 AI 工具前要看清权限、网络请求和本地数据访问范围。建议在实验环境中用抓包工具观察客户端外联行为，结合《网络安全》课程做一次“客户端隐私与合规”分析；同时提醒自己不要共享或倒卖账号，避免触发风控与法律风险。",
+   "source": "InfoQ中文",
+   "date": "2026-12-30",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**学会审查 AI 客户端的外联与权限，是信息安全学生的基本功**",
+   "courses": "《网络安全》《信息安全法律法规》中可作为客户端隐私与合规案例",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "AI 客户端可能内置反滥用检测与上报",
+    "安装前应审查权限与外联行为",
+    "账号共享/倒卖有风控与法律风险",
+    "适合做客户端隐私合规分析实验"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/6I20FatNIYxGLVf8XfLM?utm_source=rss&utm_medium=article",
+   "cover": "img/a1856.webp"
+  },
+  {
+   "id": "a1857",
+   "title": "Devframe：面向可插拔开发工具的框架无关基础架构",
+   "summary": "Devframe 提出一种框架无关的基础架构，用于构建可插拔的开发工具，降低工具与框架的耦合。",
+   "content": "如果你在做课设时写过“工具脚本”，常会遇到换框架就要重写的问题。Devframe 的思路是把开发工具做成可插拔组件，并与具体框架解耦，让同一套工具能力复用到不同项目。对软件工程和工业软件实验班同学，这适合作为“插件化架构”的学习样本：关注它的扩展点设计、生命周期管理和配置方式，再对照自己项目里的硬编码脚本做一次重构。建议只做小规模原型验证，不必一开始就全盘采用。",
+   "source": "InfoQ中文",
+   "date": "2026-12-30",
+   "cat": "stack",
+   "tracks": [
+    "通用开发",
+    "工业软件"
+   ],
+   "stack": [],
+   "value": "**用插件化思路重构课设工具脚本，理解解耦架构的价值**",
+   "courses": "《软件工程》《工业软件导论》中可作为插件化架构与工具链设计案例",
+   "tags": [
+    "通用开发",
+    "工业软件"
+   ],
+   "featured": false,
+   "heat": 48,
+   "brief": [
+    "框架无关的可插拔开发工具架构",
+    "关注扩展点与生命周期设计",
+    "适合学习插件化与解耦",
+    "可对照现有脚本做小规模重构"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/eUWaqIfApBLcBNB44exF?utm_source=rss&utm_medium=article",
+   "cover": "img/a1857.webp"
+  },
   {
    "id": "a1847",
    "title": "Sand.ai开源视频模型MAGI-2：全套代码与权重放出，国产算力快速适配",
@@ -26,7 +191,7 @@
     "AI工具",
     "工业软件"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "代码与权重全量开源，可本地部署推理",
@@ -3798,174 +3963,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/rWkOEexC2tmBTze1BQKB?utm_source=rss&utm_medium=article",
    "cover": "img/a1734.webp"
-  },
-  {
-   "id": "a1735",
-   "title": "北大系科研Agent Fili开源：从论文追踪一路干到实验台，附RSI4S-Bench",
-   "summary": "北大系团队推出科研Personal Agent Fili，覆盖论文追踪到实验执行，并开源RSI4S-Bench用于实测科研Agent的递归自我改进能力。",
-   "content": "别把它当“科研八卦”看，真正可复用的是它开源的RSI4S-Bench评测思路：用可自动判定的任务序列衡量Agent能否在迭代中改进自身策略。软件工程学生可以拿它练Agent工程的三件套——工具调用编排、状态持久化、失败重试与日志回放；信息安全方向可研究Agent执行实验代码时的沙箱隔离与权限最小化。建议在课设里做一个简化版：给定若干可自动校验的任务（如修复测试用例、生成数据清洗脚本），记录每轮改进前后的通过率，画出自我改进曲线。",
-   "source": "量子位",
-   "date": "2026-12-24",
-   "cat": "tool",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "Python"
-   ],
-   "diff": 2,
-   "scene": "课设/练手/简历加分",
-   "value": "**把开源评测基准变成自己的Agent工程练手项目，比空谈“AI科研”有用得多**",
-   "courses": "对应《软件工程》《人工智能导论》：课设中实现简化版Agent评测，记录自我改进曲线。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "开源RSI4S-Bench，可复用的Agent自我改进评测框架",
-    "可练工具调用编排、状态持久化、失败重试与日志回放",
-    "安全视角：Agent执行代码的沙箱与权限最小化"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/12/519301.html"
-  },
-  {
-   "id": "a1736",
-   "title": "Rust 1.101.0发布：系统编程语言持续迭代，值得纳入你的技术栈视野",
-   "summary": "Rust 1.101.0正式发布，延续该语言在内存安全与系统编程方向的稳定迭代节奏。",
-   "content": "Rust的版本更新本身不算大新闻，但对信息安全与管理专业学生有实际意义：内存安全漏洞长期占据CVE高发类型，Rust的所有权与借用检查是理解“编译期消除一类漏洞”的最佳教材。建议做法：用Rust重写课程里一个C语言小工具（如简易HTTP解析器或文件哈希校验器），对比两者在越界、悬垂指针上的表现；再读一遍发布说明里的编译器与标准库变更，体会语义化版本与向后兼容的工程约束。工业软件方向可关注Rust在嵌入式与高性能模块中的落地案例。",
-   "source": "Hacker News",
-   "date": "2026-12-24",
-   "cat": "stack",
-   "tracks": [
-    "信息安全",
-    "工业软件"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "value": "**用Rust对照C语言理解“编译期消除内存漏洞”，是安全课最扎实的实践**",
-   "courses": "对应《程序设计基础》《信息安全技术》：用Rust重写课程小工具，对比内存安全表现。",
-   "tags": [
-    "信息安全",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "内存安全是CVE高发类型，Rust是理解编译期防护的最佳教材",
-    "练手：用Rust重写C语言小工具并对比漏洞面",
-    "读发布说明体会语义化版本与向后兼容约束"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Rust 1.101.0",
-   "link": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
-   "cover": "img/a1736.webp"
-  },
-  {
-   "id": "a1737",
-   "title": "国产AI造硬件仿真提速1000倍：物理AI的第三个Scaling维度",
-   "summary": "国产AI方案将硬件仿真提速1000倍，被视为物理AI规模化落地的第三个Scaling维度。",
-   "content": "对工业软件实验班来说，这条的关键词是“仿真加速”：硬件与物理系统仿真长期受算力与求解器效率限制，AI代理模型（surrogate model）用学习到的近似替代部分高成本数值求解，是当前工业CAE/CAD领域最现实的落地路径。你可以这样用：在课程项目中选一个简单物理过程（如热传导或弹簧阻尼），先用有限差分求解，再训练一个小型神经网络拟合输入输出，比较精度与耗时，理解“代理模型+误差校验”的工程取舍。注意仿真结果用于工程决策时必须有可信度评估，别只报加速比。",
-   "source": "爱范儿",
-   "date": "2026-12-24",
-   "cat": "industry",
-   "tracks": [
-    "工业软件"
-   ],
-   "stack": [
-    "Python"
-   ],
-   "value": "**把“仿真提速”落到一个可复现的代理模型小实验上，工业软件方向最有说服力**",
-   "courses": "对应《数值分析》《工业软件概论》：课设中实现代理模型并与数值解对比精度和耗时。",
-   "tags": [
-    "工业软件",
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "AI代理模型替代部分高成本数值求解，是工业CAE现实路径",
-    "练手：有限差分求解 vs 神经网络拟合，比较精度与耗时",
-    "工程决策场景必须做误差与可信度评估"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1704177?utm_source=rss&utm_medium=rss&utm_campaign",
-   "cover": "img/a1737.webp"
-  },
-  {
-   "id": "a1738",
-   "title": "2027年AI将拓展企业任务边界、重塑组织形态：三线并进",
-   "summary": "InfoQ分析指出2027年AI将从三条线并进，拓展企业任务边界并重塑组织形态。",
-   "content": "这类趋势文容易空泛，但你可以把它当成“岗位能力清单”来读：AI接管标准化任务后，企业更需要能把业务需求拆成可自动执行流程的人，也就是懂接口设计、数据契约、权限与审计的开发者。对软件工程学生，建议把课程设计从“功能实现”升级为“流程编排+可观测性”：给系统加上任务队列、重试策略、操作日志与权限校验；对信息安全学生，重点看AI接入企业系统后的身份认证、数据出境与审计留痕。求职时用一两个这样的项目讲清“我让流程可自动执行且可追责”，比背趋势结论有用。",
-   "source": "InfoQ中文",
-   "date": "2026-12-24",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**把宏观趋势翻译成“流程编排+可观测性+权限审计”的可交付能力**",
-   "courses": "对应《软件工程》《信息安全技术》：课设中加入任务队列、日志审计与权限校验模块。",
-   "tags": [
-    "通用开发",
-    "信息安全",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "把趋势文当岗位能力清单：需求拆解、接口设计、权限审计",
-    "课设升级方向：任务队列+重试+日志+权限校验",
-    "面试话术：我让流程可自动执行且可追责"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/m606MAcsbeTJXsoVJU9V?utm_source=rss&utm_medium=article",
-   "cover": "img/a1738.webp"
-  },
-  {
-   "id": "a1729",
-   "title": "Netflix开源终端开发环境ja预览版：面向Java模块、Maven与Gradle",
-   "summary": "Netflix发布ja预览版，一个在终端中管理Java模块、Maven与Gradle项目的开发环境，适合命令行工作流。",
-   "content": "Netflix开源了ja预览版，定位是面向Java模块、Maven与Gradle的终端开发环境。对软件工程同学来说，它把项目构建、模块依赖和终端操作收进一个入口，适合在Linux服务器或无IDE环境下做Java课设、实验班项目。建议在《Java程序设计》或《软件工程》课程中，用ja跑一次Maven多模块项目的构建与测试，对比IDEA的体验；信息安全方向也可用它快速搭建靶场服务端。注意是预览版，生产项目慎用，先在小仓库验证。",
-   "source": "InfoQ中文",
-   "date": "2026-12-24",
-   "cat": "tool",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Java",
-    "Maven"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**让你在终端里也能高效构建Java多模块项目，补齐无IDE环境下的工程能力**",
-   "courses": "《Java程序设计》《软件工程》：用ja完成Maven多模块项目的构建与测试",
-   "tags": [
-    "Java全栈",
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "Netflix开源的终端Java开发环境，预览版",
-    "支持Java模块、Maven、Gradle",
-    "适合无IDE的服务器/容器环境",
-    "预览版，生产慎用"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/YpdVdvToxUXdKFwryJb0?utm_source=rss&utm_medium=article",
-   "cover": "img/a1729.webp"
   }
  ],
  "jobs": [
