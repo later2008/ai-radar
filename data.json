@@ -1,6 +1,238 @@
 {
- "updatedAt": "2026-12-30 04:16",
+ "updatedAt": "2026-12-30 13:43",
  "news": [
+  {
+   "id": "a1858",
+   "title": "AI智能体已成网络攻防主体：360发布全自动防御体系，银企直联系统刚遭AI攻击",
+   "summary": "360就银企直联系统遭AI攻击事件召开说明会，周鸿祎判断智能体将成为未来网络攻防主体，并推出AI全自动防御体系。",
+   "content": "12月29日，360就近期银企直联系统遭AI攻击事件举办媒体说明会，周鸿祎明确表态：智能体将取代人成为未来网络攻防的主体。这意味着攻击侧可以用Agent自动化探测、横向移动，防守侧也必须用Agent做检测与响应。对信息安全与管理专业的你，这不是遥远的行业新闻：以后做渗透测试、日志分析、应急响应，对手和工具都是Agent。建议在课程设计中尝试用大模型写检测规则、做告警归因，同时把「AI生成的攻击脚本如何识别」当作毕业设计选题方向。",
+   "source": "量子位",
+   "date": "2026-12-29",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "value": "**攻防两端都在Agent化，安全专业学生必须提前把AI纳入技能树**",
+   "courses": "对应《网络安全》《渗透测试》课程，可作为课程设计或毕业设计的选题背景",
+   "tags": [
+    "信息安全",
+    "行业动态",
+    "AI工具"
+   ],
+   "featured": true,
+   "heat": 78,
+   "brief": [
+    "360就银企直联系统遭AI攻击事件召开说明会",
+    "周鸿祎：智能体将成为未来网络攻防主体",
+    "推出AI全自动防御体系，攻防两端都在Agent化"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2026/12/520070.html",
+   "cover": "img/a1858.webp"
+  },
+  {
+   "id": "a1859",
+   "title": "76%企业Agent连续60天没干活：企业级Agent批量死亡的真相",
+   "summary": "Arrakis Security追踪数千个企业生产环境Agent 12周，发现76%已连续60天未执行任务，44%沉睡超180天。",
+   "content": "网络安全公司Arrakis Security对数千个企业生产环境中的AI Agent做了12周追踪：76%的已启用Agent连续60天没执行过任何任务，44%沉睡超过180天。原因不是模型不行，而是缺少自进化能力、没有明确的触发条件和验收标准，上线即废弃。这对做课设和实习的你有直接启发：别只做一个「能对话的Demo」，要写清楚Agent的触发条件、失败重试、日志与人工兜底，否则在企业里就是那76%。简历上写「做过Agent」不值钱，写「设计过可观测、可回滚的Agent流程」才值钱。",
+   "source": "极客公园",
+   "date": "2026-12-29",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "value": "**做Agent课设别停在Demo，可观测与兜底设计才是企业真正要的**",
+   "courses": "对应《软件工程》《人工智能导论》，可用来审视自己课设项目的工程完整性",
+   "tags": [
+    "通用开发",
+    "行业动态",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "76%的Agent连续60天未执行任何任务",
+    "44%的Agent沉睡超过180天",
+    "缺少自进化与可观测设计是主要死因"
+   ],
+   "buzz": [],
+   "link": "http://www.geekpark.net/news/376088",
+   "cover": "img/a1859.webp"
+  },
+  {
+   "id": "a1860",
+   "title": "让AI Coding Agent写登录和数据库，它可能把你的Supabase密钥写进前端",
+   "summary": "一篇AI Agent安全系列文章指出，让Agent「加个登录和数据库」时，它可能把服务端密钥暴露到客户端，必须先锁死RLS。",
+   "content": "作者在AI Agent安全系列第一篇里复盘了一个高频事故：你让AI Coding Agent「加个登录和数据库」，十分钟就跑通了，但你没看到它把哪个key放进了前端代码。Supabase的anon key可以公开，service_role key一旦进浏览器就是全库裸奔。正确做法是先启用行级安全策略（RLS）并逐表写策略，再让Agent生成代码，最后用grep扫一遍密钥。这对信息安全与管理专业是极好的练手素材：用AI写全栈Demo时，把「密钥是否泄露到客户端」「RLS是否覆盖所有表」做成检查清单，比单纯会用AI更有竞争力。",
+   "source": "DEV Community",
+   "date": "2026-12-30",
+   "cat": "tut",
+   "tracks": [
+    "信息安全",
+    "前端"
+   ],
+   "stack": [
+    "Supabase"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**用AI写全栈Demo前先锁RLS，密钥泄露是学生项目最常见的真实漏洞**",
+   "courses": "对应《Web安全》《数据库原理》，可作为课程实验的安全检查清单",
+   "tags": [
+    "信息安全",
+    "前端开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "AI Agent生成登录与数据库代码时可能把服务端密钥写进前端",
+    "Supabase需先启用RLS并逐表配置策略",
+    "建议用grep扫描密钥，把安全检查做成清单"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/unicornbharat/your-ai-coding-agent-can-leak-your-supabase-keys-lock-down-rls-before-you-vibe-code-5dak",
+   "cover": "img/a1860.webp"
+  },
+  {
+   "id": "a1861",
+   "title": "为什么split(',')解析CSV一定会翻车：RFC 4180四条规则与30行JS解析器",
+   "summary": "一篇英文教程用RFC 4180的四条规则解释split(',')为何在含逗号、引号的字段上失效，并给出30行JavaScript解析器。",
+   "content": "几乎每个开发者都写过line.split(',')解析CSV，第一个文件能跑、测试也过，直到有人导出一份表格，客户名叫Smith, Jane，整张表就错位一列。文章按RFC 4180讲清四条规则：字段可被双引号包裹、引号内逗号不算分隔符、引号本身用双引号转义、字段内可含换行。然后手写一个30行状态机解析器，比正则更易读也更好测。对前端和Java方向都实用：课设里导入Excel/CSV数据是高频需求，自己写一遍状态机比调库更能理解边界条件，面试被问「怎么解析带引号的CSV」也能答上来。",
+   "source": "DEV Community",
+   "date": "2026-12-30",
+   "cat": "tut",
+   "tracks": [
+    "前端",
+    "通用开发"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**手写一遍CSV状态机，课设数据导入和面试边界题都能直接用**",
+   "courses": "对应《Web前端开发》《程序设计基础》，可用于课设的数据导入模块",
+   "tags": [
+    "前端开发",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 62,
+   "brief": [
+    "split(',')在含逗号、引号、换行的字段上必然错位",
+    "RFC 4180规定引号包裹、引号转义、字段内可换行",
+    "30行状态机解析器比正则更易读、更好测"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/unlimitedpocket/why-split-breaks-your-csv-the-4-rules-of-rfc-4180-and-a-30-line-parser-in-javascript-494o",
+   "cover": "img/a1861.webp"
+  },
+  {
+   "id": "a1862",
+   "title": "Copilot Fusion优化Agent编码的每一轮交互以降低成本",
+   "summary": "InfoQ报道Copilot Fusion针对智能体编码任务的每一轮交互做优化，以降低token消耗与调用成本。",
+   "content": "InfoQ报道了Copilot Fusion的做法：不是只在任务开始时优化一次提示词，而是对智能体编码任务的每一轮交互都做优化，减少无效上下文和重复调用，从而压低成本。对经常用AI写代码的学生，这背后的思路可以直接抄：把长对话拆成有明确目标的小轮次、每轮只带必要文件、让Agent先给计划再动手。你在课设里用AI Coding Agent时，token烧得快往往不是模型贵，而是上下文里塞了太多无关文件。学会控制上下文，既省钱又能让生成的代码更准。",
+   "source": "InfoQ中文",
+   "date": "2026-12-30",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AI Coding"
+   ],
+   "value": "**控制上下文比换模型更能省钱，也是用好AI Coding的关键技能**",
+   "courses": "对应《软件工程》，可用于指导课设中AI辅助编码的工作流",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "Copilot Fusion对Agent编码的每一轮交互做优化",
+    "目标是降低token消耗与调用成本",
+    "思路可迁移：拆小轮次、只带必要上下文、先计划后动手"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&utm_medium=article",
+   "cover": "img/a1862.webp"
+  },
+  {
+   "id": "a1863",
+   "title": "CloudCanal新版本：OceanBase Oracle原生直连CDC，支持60+数据库互通",
+   "summary": "CloudCanal免费社区版发布新版本，新增OceanBase Oracle原生直连CDC，支持60+关系库、数仓、消息中间件之间的迁移同步。",
+   "content": "CloudCanal免费社区版新版本发布，重点是把OceanBase的Oracle模式做成原生直连CDC，不再绕路；整体支持60+款关系型数据库、实时数仓、消息中间件、缓存和搜索引擎之间的结构迁移、数据迁移、数据同步与校验订正。对工业软件实验班和Java方向的同学，这类工具在国产化替代项目里很常见：老系统从Oracle迁到OceanBase，数据不能停。建议在《数据库原理》课设里用Docker起一套源库和目标库，跑一遍全量+增量同步，观察延迟和校验结果，比只看文档更能理解CDC的边界。",
+   "source": "开源中国",
+   "date": "2026-12-30",
+   "cat": "tool",
+   "tracks": [
+    "工业软件",
+    "Java"
+   ],
+   "stack": [
+    "OceanBase"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**国产数据库迁移是工业软件项目的常见活，动手跑一遍CDC比背概念有用**",
+   "courses": "对应《数据库原理》，可用于课设中的异构数据同步实验",
+   "tags": [
+    "工业软件",
+    "Java全栈",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "新增OceanBase Oracle模式原生直连CDC",
+    "支持60+数据库、数仓、消息中间件互通",
+    "提供结构迁移、数据迁移、同步与校验订正"
+   ],
+   "buzz": [],
+   "link": "https://www.oschina.net/news/504649"
+  },
+  {
+   "id": "a1864",
+   "title": "Claude Code周额度几天就烧完？用Downshift减少token消耗",
+   "summary": "一篇葡萄牙语DEV文章分享如何用Downshift降低Claude Code的token消耗，避免Pro套餐周额度几天耗尽。",
+   "content": "作者用Claude Code Pro套餐时，周额度几天就见底，却不知道token花在哪，比喻成电费高却只关灯、没发现冰箱门开着。文章介绍用Downshift来减少token消耗。核心思路对学生同样适用：先搞清楚token流向，再针对性削减——别把整个仓库塞进上下文、别让Agent反复读同一批文件、把长任务拆成可验证的小步。你在课设里用AI Coding工具时，如果额度总是不够，先做一次「token审计」，往往能省下一大半。",
+   "source": "DEV Community",
+   "date": "2026-12-30",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Claude Code"
+   ],
+   "diff": 1,
+   "scene": "练手",
+   "value": "**先做token审计再谈省钱，AI Coding额度不够多半是上下文管理问题**",
+   "courses": "对应《软件工程》，可用于优化课设中AI辅助编码的使用方式",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 52,
+   "brief": [
+    "Claude Code Pro周额度几天耗尽，问题在token流向不明",
+    "Downshift用于降低token消耗",
+    "可迁移做法：控制上下文、拆分任务、做token审计"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/tiagovilasboas/limite-semanal-do-claude-code-como-gastar-menos-tokens-com-o-downshift-2e5e",
+   "cover": "img/a1864.webp"
+  },
   {
    "id": "a1853",
    "title": "TanStack Start 1.0 稳定版发布：显式 API 与 5.5 倍 SSR 吞吐提升",
@@ -23,7 +255,7 @@
     "前端开发",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "1.0 稳定版，显式 API 设计",
@@ -3729,243 +3961,213 @@
    "buzz": [],
    "link": "https://www.ifanr.com/1704388?utm_source=rss&utm_medium=rss&utm_campaign",
    "cover": "img/a1751.webp"
-  },
-  {
-   "id": "a1739",
-   "title": "每天新建 50 万个代码仓库：AI Agent 正在逼 Git 基础设施重新设计",
-   "summary": "InfoQ 报道，AI Agent 每天创建约 50 万个代码仓库，传统 Git 托管与 CI 架构面临压力，基础设施正在被重新设计。",
-   "content": "当 Agent 每天自动创建几十万个仓库时，传统 Git 托管在仓库数量、存储、权限和 CI 触发上都承受压力。文章讨论的重新设计方向包括：仓库生命周期自动化、按需清理、更细粒度的权限与审计，以及把 Agent 产出的代码纳入可追溯的评审流程。对软件工程同学来说，这提醒我们：以后写的代码很可能由 Agent 提交，你更需要掌握分支策略、PR 评审、CI 流水线和仓库治理，而不是只关注本地 git commit。做课设时，可以尝试给自动生成的代码加一套最小评审流程。",
-   "source": "InfoQ中文",
-   "date": "2026-12-25",
-   "cat": "industry",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Git",
-    "CI/CD"
-   ],
-   "value": "**理解 Agent 时代的代码治理，比会写代码更稀缺**",
-   "courses": "对应《软件工程》《软件配置管理》，可把仓库治理与 CI 流程写进课设报告",
-   "tags": [
-    "通用开发",
-    "行业动态",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "Agent 规模化提交代码，仓库治理成为新瓶颈",
-    "关注分支策略、PR 评审、CI 触发与权限审计",
-    "课设可练习给自动生成代码加最小评审流程"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/8K0d7v7HNFVxhkH5y5yo?utm_source=rss&utm_medium=article",
-   "cover": "img/a1739.webp"
-  },
-  {
-   "id": "a1740",
-   "title": "用 Docker、Compose 和 Nginx 把 MERN 电商微服务容器化：完整实操指南",
-   "summary": "freeCodeCamp 教程演示如何把 MERN 电商微服务应用用 Docker、Docker Compose 和 Nginx 反向代理部署起来。",
-   "content": "这篇教程从零把 MERN 电商拆成多个微服务，再逐个写 Dockerfile、用 Docker Compose 编排、用 Nginx 做反向代理和静态资源分发。对软件工程学生，它覆盖了容器化、服务拆分、环境变量管理、端口映射和网关配置这些求职高频点。建议照着跑一遍，把 Compose 文件改成自己的课设项目，并记录每个服务的依赖关系与启动顺序。注意不要把数据库密码写进镜像，用 .env 或 secrets 管理。",
-   "source": "freeCodeCamp",
-   "date": "2026-12-23",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "Docker",
-    "Nginx"
-   ],
-   "diff": 2,
-   "scene": "课设/简历加分",
-   "value": "**一套能直接写进简历的容器化部署实操**",
-   "courses": "对应《Web 开发》《软件工程》，可作为课设部署与运维章节的参考",
-   "tags": [
-    "通用开发",
-    "前端开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "MERN 微服务 + Dockerfile + Compose + Nginx 全链路",
-    "覆盖服务拆分、环境变量、端口映射与网关配置",
-    "可迁移到自己的课设项目作为部署章节"
-   ],
-   "buzz": [],
-   "link": "https://www.freecodecamp.org/news/how-to-dockerize-a-mern-e-commerce-microservices-app/",
-   "cover": "img/a1740.webp"
-  },
-  {
-   "id": "a1741",
-   "title": "NitroUI：用 React 和 TypeScript 直接构建原生 iOS/Android 应用",
-   "summary": "GitHub 项目 NitroUI 让开发者用 React 与 TypeScript 编写原生 iOS 和 Android 应用，Hacker News 讨论热度较高。",
-   "content": "NitroUI 的思路是把 React 组件模型和 TypeScript 类型系统带到原生移动端，而不是走 WebView 或跨平台桥接。对前端方向的同学，它值得关注的点是：组件如何映射到原生视图、TS 类型如何约束原生 API、以及和 React Native 的差异。建议先读 README 跑通示例，再对比 React Native 的架构，写一篇技术笔记。如果你做过 React 项目，这会是一个不错的简历加分项，但要注意生态成熟度，别在课程大作业里贸然全量采用。",
-   "source": "Hacker News",
-   "date": "2026-12-24",
-   "cat": "tool",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React",
-    "TypeScript"
-   ],
-   "diff": 2,
-   "scene": "练手/简历加分",
-   "value": "**前端同学了解原生渲染新路径的窗口**",
-   "courses": "对应《移动应用开发》《Web 前端开发》，可作为跨端方案对比的案例",
-   "tags": [
-    "前端开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "React + TypeScript 写原生 iOS/Android",
-    "关注组件到原生视图的映射与类型约束",
-    "适合对比 React Native 架构写技术笔记"
-   ],
-   "buzz": [],
-   "link": "https://github.com/margelo/nitro-ui",
-   "cover": "img/a1741.webp"
-  },
-  {
-   "id": "a1742",
-   "title": "几百个 Agent 同时跑怎么不卡？英特尔与龙蜥在操作系统层找答案",
-   "summary": "InfoQ 报道英特尔与龙蜥社区从操作系统层优化多 Agent 并发调度，解决数百个 Agent 同时运行时的资源争用问题。",
-   "content": "当一台机器上同时跑几百个 Agent，瓶颈往往不在模型，而在进程调度、内存隔离、I/O 和上下文切换。文章介绍英特尔与龙蜥在 OS 层的探索，包括资源配额、调度策略和隔离机制。对信息安全与管理专业的同学，这类内容对应系统资源隔离与安全边界；对软件工程同学，则能帮助你理解容器、cgroup 和并发调度的底层逻辑。建议结合 Linux 的 cgroup/namespace 做一次实验，观察限制 CPU 和内存后 Agent 任务的延迟变化。",
-   "source": "InfoQ中文",
-   "date": "2026-12-25",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "Linux"
-   ],
-   "value": "**理解 Agent 规模化的底层是系统资源隔离**",
-   "courses": "对应《操作系统》《Linux 系统管理》，可结合 cgroup 实验加深理解",
-   "tags": [
-    "信息安全",
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 64,
-   "brief": [
-    "多 Agent 并发的瓶颈在 OS 调度与资源隔离",
-    "涉及 cgroup、namespace、调度策略",
-    "可做限制 CPU/内存后的延迟对比实验"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/TQ8zJYBA3p4IQveQ3ZWE?utm_source=rss&utm_medium=article",
-   "cover": "img/a1742.webp"
-  },
-  {
-   "id": "a1743",
-   "title": "国产 Agent 盲测直接跑通 CUDA 编译器：5 大难题对标 Anthropic",
-   "summary": "钛媒体实测国产 Agent 在 5 大真实工作难题上的表现，包括直接跑通 CUDA 编译器，并与 Anthropic 能力对标。",
-   "content": "这篇实测把国产 Agent 放进真实工程任务里，其中“直接跑通 CUDA 编译器”这类任务考察的是环境配置、错误定位和迭代修复能力，而不是简单问答。对软件工程同学，值得学的是它的评测思路：给 Agent 一个可验证的目标（编译通过、测试通过），看它能否自主排查。你可以拿自己的课设做类似实验，比如让 Agent 修复一个编译错误或跑通单元测试，记录成功率和耗时。对信息安全同学，也要注意 Agent 执行命令时的权限边界。",
-   "source": "钛媒体",
-   "date": "2026-12-25",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "CUDA"
-   ],
-   "value": "**学会用可验证任务评估 Agent，而不是看演示**",
-   "courses": "对应《软件测试》《编译原理》，可把 Agent 修复实验写进课程报告",
-   "tags": [
-    "通用开发",
-    "工业软件",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "用可验证目标评测 Agent：编译通过、测试通过",
-    "关注环境配置、错误定位与迭代修复能力",
-    "可拿自己的课设做 Agent 修复实验并记录成功率"
-   ],
-   "buzz": [],
-   "link": "https://www.tmtpost.com/8248947.html"
-  },
-  {
-   "id": "a1744",
-   "title": "把 MCP Server 从 Claude Code 迁到 Codex CLI：/import 一条命令",
-   "summary": "DEV 社区教程介绍在 Codex CLI 空会话中输入 /import，选择 Claude Code 并检查检测到的 MCP Server 配置，完成迁移。",
-   "content": "MCP（Model Context Protocol）正在成为 AI 编程工具连接外部工具的标准。这篇教程给出迁移路径：在空闲的 Codex CLI 会话里输入 /import，选择 Claude Code，然后逐项检查系统检测到的 MCP Server 配置，缺失的再手动补。对常用 AI 编程工具的同学，实用点是理解 MCP 配置结构（命令、参数、环境变量），以及不同工具间配置如何复用。建议在自己的项目里配置一个最小 MCP Server，再走一遍迁移流程，顺便检查敏感环境变量是否被带过去。",
-   "source": "DEV Community",
-   "date": "2026-12-25",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "MCP"
-   ],
-   "diff": 1,
-   "scene": "练手",
-   "value": "**掌握 MCP 配置迁移，AI 编程工具切换不再重配**",
-   "courses": "对应《软件工程》工具链实践，可作为开发环境配置章节的补充",
-   "tags": [
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 55,
-   "brief": [
-    "Codex CLI 中用 /import 迁移 Claude Code 的 MCP 配置",
-    "理解 MCP Server 的命令、参数与环境变量结构",
-    "迁移时检查敏感环境变量是否泄露"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/thanawat_wonchai/withiiyaay-mcp-servers-cchaak-claude-code-aipyang-codex-1m6b",
-   "cover": "img/a1744.webp"
-  },
-  {
-   "id": "a1734",
-   "title": "面壁智能让AI从零写训练框架：刘知远预判2027年AI三大转向",
-   "summary": "面壁智能展示AI从零生成训练框架的能力，刘知远预判2027年AI将出现三大转向，端侧递归自我改进（RSI）或在2028年出现。",
-   "content": "这条对软件工程学生的价值在于看清“AI写代码”的边界正在从补全函数走向生成完整训练框架。面壁智能的演示说明：模型已能根据目标从零搭建训练代码骨架，但工程落地仍依赖人来定义接口、校验数值正确性、做性能剖析。建议你在课程设计里刻意练习“让AI生成框架+自己写测试验证”的协作模式，例如用PyTorch复现一个小型训练循环，再让模型重构为可配置框架，对比两者的显存占用与吞吐。信息安全方向可关注端侧RSI带来的模型自更新与供应链风险。",
-   "source": "InfoQ中文",
-   "date": "2026-12-24",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "PyTorch"
-   ],
-   "value": "**看清AI写代码的能力边界，学会用测试与性能剖析守住工程底线**",
-   "courses": "对应《机器学习》《软件工程》：课设中让AI生成训练框架，自己补单元测试与性能基准。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "AI从零写训练框架，工程验证环节仍需人把关",
-    "2027年三大转向、2028年端侧RSI是行业时间表参考",
-    "练手方式：AI生成框架+自己写测试与性能对比"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/rWkOEexC2tmBTze1BQKB?utm_source=rss&utm_medium=article",
-   "cover": "img/a1734.webp"
   }
  ],
  "jobs": [
+  {
+   "id": "j59",
+   "company": "商米科技",
+   "title": "实习生（实习）",
+   "type": "实习",
+   "loc": "上海",
+   "deadline": "尽快投递",
+   "salary": "",
+   "positions": [
+    "实习生"
+   ],
+   "link": "https://github.com/jinliqiuzhi/2027-AI-LLM-Jobs",
+   "source": "GitHub·2027-AI-LLM-Jobs",
+   "date": "2026-12-30",
+   "summary": "商米科技在上海招聘实习生，岗位归入技术方向。面向在校生提供实习机会，适合积累软硬件或技术研发经验。",
+   "cls": "软件工程类",
+   "plain": "可获得技术类实习经历，了解智能硬件与软件研发流程。",
+   "courses": "程序设计、数据结构、计算机网络",
+   "hardReq": [
+    "在校本科生或研究生",
+    "具备编程基础",
+    "能保证实习时间"
+   ],
+   "plusReq": [
+    "有项目或竞赛经历",
+    "有相关实习经历"
+   ],
+   "selfLearn": [
+    "准备一份技术项目作品集",
+    "熟悉常用开发工具与协作流程"
+   ],
+   "fitWho": "希望在上海积累技术实习经历的在校生",
+   "tips": "投递前确认具体岗位方向并突出项目经历。"
+  },
+  {
+   "id": "j58",
+   "company": "踏歌智行",
+   "title": "大模型实习生（实习）",
+   "type": "实习",
+   "loc": "北京",
+   "deadline": "尽快投递",
+   "salary": "",
+   "positions": [
+    "大模型实习生"
+   ],
+   "link": "https://github.com/jinliqiuzhi/2027-AI-LLM-Jobs",
+   "source": "GitHub·2027-AI-LLM-Jobs",
+   "date": "2026-12-30",
+   "summary": "踏歌智行在北京招聘大模型方向实习生，面向在校生参与大模型相关研发。适合希望积累大模型实习经历的同学。",
+   "cls": "软件工程类",
+   "plain": "可参与大模型研发实践，提升算法实习履历。",
+   "courses": "机器学习、深度学习、自然语言处理",
+   "hardReq": [
+    "在校本科生或研究生",
+    "具备Python与深度学习基础",
+    "对大模型技术有学习热情"
+   ],
+   "plusReq": [
+    "有大模型项目经历",
+    "有开源贡献"
+   ],
+   "selfLearn": [
+    "学习大模型基础与微调流程",
+    "整理个人项目作品集"
+   ],
+   "fitWho": "想进入大模型方向的在校生",
+   "tips": "投递时说明可实习时间与项目经历。"
+  },
+  {
+   "id": "j57",
+   "company": "湖北星辰技术",
+   "title": "AI算法工程师【2027届校招】",
+   "type": "校招",
+   "loc": "武汉",
+   "deadline": "尽快投递",
+   "salary": "",
+   "positions": [
+    "AI算法工程师"
+   ],
+   "link": "https://github.com/jinliqiuzhi/2027-AI-LLM-Jobs",
+   "source": "GitHub·2027-AI-LLM-Jobs",
+   "date": "2026-12-30",
+   "summary": "湖北星辰技术在武汉面向2027届毕业生招聘AI算法工程师。岗位方向为人工智能算法研发，适合本科应届生投递。",
+   "cls": "软件工程类",
+   "plain": "为2027届本科生提供AI算法校招入口，积累算法工程经验。",
+   "courses": "机器学习、深度学习、数据结构与算法",
+   "hardReq": [
+    "2027届本科及以上应届生",
+    "具备Python编程能力",
+    "掌握机器学习基础"
+   ],
+   "plusReq": [
+    "有AI项目或竞赛经历",
+    "有实习经历"
+   ],
+   "selfLearn": [
+    "巩固算法与数据结构",
+    "完成一个端到端AI项目"
+   ],
+   "fitWho": "2027届想从事AI算法工作的本科生",
+   "tips": "准备算法题与项目复盘，尽早投递。"
+  },
+  {
+   "id": "j56",
+   "company": "小米",
+   "title": "大模型推理优化实习生（实习）",
+   "type": "实习",
+   "loc": "北京",
+   "deadline": "尽快投递",
+   "salary": "",
+   "positions": [
+    "大模型推理优化实习生"
+   ],
+   "link": "https://github.com/jinliqiuzhi/2027-AI-LLM-Jobs",
+   "source": "GitHub·2027-AI-LLM-Jobs",
+   "date": "2026-12-30",
+   "summary": "小米在北京招聘大模型推理优化实习生，聚焦模型推理性能优化方向。适合有系统、编译或高性能计算基础的在校生。",
+   "cls": "软件工程类",
+   "plain": "可积累大模型推理与性能优化经验，契合AI基础设施岗位。",
+   "courses": "计算机系统、操作系统、并行计算",
+   "hardReq": [
+    "在校本科生或研究生",
+    "熟悉C++或Python",
+    "了解深度学习推理流程"
+   ],
+   "plusReq": [
+    "有CUDA或推理框架经验",
+    "有性能优化项目经历"
+   ],
+   "selfLearn": [
+    "学习vLLM/TensorRT等推理框架",
+    "实践量化、KV Cache等优化技术"
+   ],
+   "fitWho": "对AI基础设施与性能优化感兴趣的在校生",
+   "tips": "突出系统与性能优化相关项目经历。"
+  },
+  {
+   "id": "j55",
+   "company": "小米",
+   "title": "大模型算法实习生（实习）",
+   "type": "实习",
+   "loc": "北京",
+   "deadline": "尽快投递",
+   "salary": "",
+   "positions": [
+    "大模型算法实习生"
+   ],
+   "link": "https://github.com/jinliqiuzhi/2027-AI-LLM-Jobs",
+   "source": "GitHub·2027-AI-LLM-Jobs",
+   "date": "2026-12-30",
+   "summary": "小米在北京招聘大模型算法方向实习生，参与大模型算法研发工作。面向具备机器学习基础的在校生，适合积累大模型工程与算法经验。",
+   "cls": "软件工程类",
+   "plain": "可接触大模型算法研发，增强算法岗实习竞争力。",
+   "courses": "机器学习、深度学习、自然语言处理",
+   "hardReq": [
+    "在校本科生或研究生",
+    "掌握Python与深度学习框架",
+    "具备大模型或NLP相关基础"
+   ],
+   "plusReq": [
+    "有算法竞赛或论文成果",
+    "有开源项目贡献"
+   ],
+   "selfLearn": [
+    "学习大模型微调与评测方法",
+    "完成一个可展示的大模型应用项目"
+   ],
+   "fitWho": "希望进入大模型算法方向的在校生",
+   "tips": "投递时附上项目代码与实验说明。"
+  },
+  {
+   "id": "j54",
+   "company": "阿里巴巴",
+   "title": "多模态大模型算法实习生-日常（实习）",
+   "type": "实习",
+   "loc": "杭州",
+   "deadline": "尽快投递",
+   "salary": "",
+   "positions": [
+    "多模态大模型算法实习生"
+   ],
+   "link": "https://github.com/jinliqiuzhi/2027-AI-LLM-Jobs",
+   "source": "GitHub·2027-AI-LLM-Jobs",
+   "date": "2026-12-30",
+   "summary": "阿里巴巴在杭州招聘多模态大模型算法方向日常实习生，面向在校生参与多模态大模型研发。适合有深度学习与多模态基础的同学争取大厂实习经历。",
+   "cls": "软件工程类",
+   "plain": "可积累多模态大模型算法工程经验，提升大厂实习背景。",
+   "courses": "机器学习、深度学习、计算机视觉",
+   "hardReq": [
+    "在校本科生或研究生",
+    "具备Python与深度学习基础",
+    "有多模态或大模型相关项目经历"
+   ],
+   "plusReq": [
+    "有论文、竞赛或开源项目",
+    "熟悉PyTorch/分布式训练"
+   ],
+   "selfLearn": [
+    "系统学习Transformer与多模态模型",
+    "复现开源多模态项目并整理作品集"
+   ],
+   "fitWho": "有深度学习基础、想进入大模型算法方向的在校生",
+   "tips": "尽早投递并突出多模态项目与代码链接。"
+  },
   {
    "id": "j53",
    "company": "亚太卫星宽带通信（深圳）",
@@ -4598,208 +4800,6 @@
    ],
    "fitWho": "希望进入大厂技术岗、对AI或安全方向感兴趣的在校生",
    "tips": "技术行岗位方向多，投递前明确一个主攻方向并针对性准备项目经历"
-  },
-  {
-   "id": "j35",
-   "company": "京东",
-   "title": "京东技术行 实习生招募（AI/大模型、云计算/大数据、搜索推荐广告、安全）",
-   "type": "实习",
-   "loc": "北京",
-   "deadline": "搜索官方公众号",
-   "salary": "",
-   "positions": [
-    "AI/大模型类",
-    "云计算/大数据类",
-    "搜索推荐广告类",
-    "安全类"
-   ],
-   "link": "https://github.com/xixicc186/xixicc2027",
-   "source": "GitHub·xixicc2027",
-   "date": "2026-10-05",
-   "summary": "京东技术行面向不限年级学生招募实习生，方向包括AI/大模型、云计算/大数据、搜索推荐广告与安全类，地点北京。适合想进大厂技术线的在校生。",
-   "cls": "信息安全类",
-   "plain": "安全类岗位对信息安全专业学生是直接对口的大厂实习入口，可积累实战经验。",
-   "courses": "网络安全、操作系统、数据库",
-   "hardReq": [
-    "在校生，专业不限",
-    "具备对应方向基础技能"
-   ],
-   "plusReq": [
-    "有CTF或安全竞赛经历",
-    "有大数据/推荐系统项目经验"
-   ],
-   "selfLearn": [
-    "学习OWASP Top10与常见漏洞原理",
-    "用Hadoop/Spark跑通一个数据处理demo"
-   ],
-   "fitWho": "想进大厂技术岗、对安全或大数据感兴趣的在校生",
-   "tips": "通过官方公众号投递，简历突出项目与竞赛经历"
-  },
-  {
-   "id": "j34",
-   "company": "WorkMaster（高校招聘日历）",
-   "title": "WorkMaster 高校招聘日历（南京/上海/苏州周边33所高校宣讲会与招聘会）",
-   "type": "校招",
-   "loc": "南京、上海、苏州及周边",
-   "deadline": "网站随时查看，尽快投递",
-   "salary": "",
-   "positions": [
-    "校园宣讲会",
-    "招聘会岗位（见公告）"
-   ],
-   "link": "https://github.com/chidou59/workmaster",
-   "source": "GitHub·workmaster",
-   "date": "2026-09-16",
-   "summary": "WorkMaster统一采集南京、上海、苏州及周边33所高校公开的宣讲会与招聘会信息，可按日期查看岗位、专业、学历与薪资。适合长三角地区在校生集中检索校招机会。",
-   "cls": "通用技术类",
-   "plain": "可一站式获取长三角高校宣讲会与岗位信息，辅助软件工程学生规划投递。",
-   "courses": "职业规划、就业指导",
-   "hardReq": [
-    "在校生身份",
-    "关注长三角地区校招"
-   ],
-   "plusReq": [
-    "希望参加线下宣讲会与招聘会"
-   ],
-   "selfLearn": [
-    "定期浏览日历筛选目标岗位",
-    "提前准备简历与项目介绍"
-   ],
-   "fitWho": "长三角地区想参加宣讲会与招聘会的在校生",
-   "tips": "按日期筛选目标宣讲会并提前到场投递简历。"
-  },
-  {
-   "id": "j33",
-   "company": "拼多多",
-   "title": "拼多多 27届校招（云弧计划，含产品岗）",
-   "type": "校招",
-   "loc": "见公告",
-   "deadline": "尽快投递",
-   "salary": "",
-   "positions": [
-    "产品岗"
-   ],
-   "link": "https://github.com/ruyi1/campus-radar",
-   "source": "GitHub·campus-radar",
-   "date": "2026-09-30",
-   "summary": "拼多多27届校招云弧计划在招，含1个产品岗。适合关注电商产品方向的27届应届生。",
-   "cls": "通用技术类",
-   "plain": "电商大厂校招项目，产品方向学生可关注，技术岗需以官网为准。",
-   "courses": "产品设计基础、数据分析",
-   "hardReq": [
-    "27届应届生"
-   ],
-   "plusReq": [
-    "有产品实习或项目经历"
-   ],
-   "selfLearn": [
-    "研究电商产品案例",
-    "练习产品需求文档撰写"
-   ],
-   "fitWho": "想进电商大厂做产品的27届应届生",
-   "tips": "通过拼多多校招官网确认云弧计划具体岗位与投递方式"
-  },
-  {
-   "id": "j32",
-   "company": "京东",
-   "title": "京东技术行 实习（AI/大模型、云计算大数据、搜推广告、安全）",
-   "type": "实习",
-   "loc": "北京",
-   "deadline": "搜索官方公众号",
-   "salary": "",
-   "positions": [
-    "AI/大模型类",
-    "云计算/大数据类",
-    "搜索推荐广告类",
-    "安全类"
-   ],
-   "link": "https://github.com/xixicc186/xixicc2027",
-   "source": "GitHub·xixicc2027",
-   "date": "2026-09-26",
-   "summary": "京东技术行面向不限年级在校生招募技术实习生，方向含AI/大模型、云计算大数据、搜索推荐广告及安全类，工作地北京。适合想进大厂技术岗的同学。",
-   "cls": "信息安全类",
-   "plain": "大厂技术实习覆盖安全与AI方向，对软件与安全专业学生都是不错的跳板。",
-   "courses": "计算机网络、操作系统、信息安全、机器学习",
-   "hardReq": [
-    "在校生，专业不限",
-    "具备对应技术方向基础"
-   ],
-   "plusReq": [
-    "有安全或AI相关项目经验",
-    "有竞赛或开源经历"
-   ],
-   "selfLearn": [
-    "按方向补强基础（安全方向学Web安全/渗透）",
-    "准备一份针对性技术简历"
-   ],
-   "fitWho": "想进大厂技术实习的在校生",
-   "tips": "通过京东官方公众号投递，注意区分技术行与TET项目"
-  },
-  {
-   "id": "j31",
-   "company": "快手",
-   "title": "快手27届快Star技术项目（技术天才计划）",
-   "type": "校招",
-   "loc": "见公告",
-   "deadline": "尽快投递",
-   "salary": "",
-   "positions": [
-    "技术岗（快Star技术项目）"
-   ],
-   "link": "https://github.com/ruyi1/campus-radar",
-   "source": "GitHub·campus-radar",
-   "date": "2026-09-25",
-   "summary": "快手27届快Star技术项目在招，属于面向技术人才的特殊校招计划。适合算法与工程能力突出的2027届学生冲刺。",
-   "cls": "软件工程类",
-   "plain": "技术天才计划通常薪资与资源倾斜明显，适合技术拔尖学生重点冲刺。",
-   "courses": "数据结构与算法、机器学习、分布式系统",
-   "hardReq": [
-    "2027届毕业生",
-    "技术能力突出（算法/工程）"
-   ],
-   "plusReq": [
-    "有顶会论文或ACM等竞赛奖项",
-    "有大厂核心项目实习经历"
-   ],
-   "selfLearn": [
-    "强化算法竞赛训练",
-    "深入研究一个技术方向并产出成果"
-   ],
-   "fitWho": "技术拔尖、目标顶级技术项目的2027届学生",
-   "tips": "快Star为技术专项计划，门槛较高，建议同步准备常规批次。"
-  },
-  {
-   "id": "j30",
-   "company": "拼多多",
-   "title": "拼多多2027届校招（云弧计划，含产品岗）",
-   "type": "校招",
-   "loc": "见公告",
-   "deadline": "尽快投递",
-   "salary": "",
-   "positions": [
-    "产品岗"
-   ],
-   "link": "https://github.com/ruyi1/campus-radar",
-   "source": "GitHub·campus-radar",
-   "date": "2026-09-25",
-   "summary": "拼多多2027届校招云弧计划在招，当前放出1个产品岗。适合2027届希望进入电商大厂产品方向的学生关注。",
-   "cls": "通用技术类",
-   "plain": "电商大厂校招项目，产品岗对逻辑与数据能力要求高，值得提前准备。",
-   "courses": "产品设计、数据分析、用户研究",
-   "hardReq": [
-    "2027届毕业生",
-    "具备产品思维与数据分析基础"
-   ],
-   "plusReq": [
-    "有产品实习经历",
-    "有电商相关项目经验"
-   ],
-   "selfLearn": [
-    "学习Axure/Figma并做一份产品作品集",
-    "练习数据分析与SQL"
-   ],
-   "fitWho": "目标电商大厂产品岗的2027届学生",
-   "tips": "信息来自第三方汇总，请以拼多多官方校招渠道为准。"
   }
  ],
  "stats": [
