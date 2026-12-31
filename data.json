@@ -1,6 +1,220 @@
 {
- "updatedAt": "2026-12-31 04:27",
+ "updatedAt": "2026-12-31 13:56",
  "news": [
+  {
+   "id": "a1878",
+   "title": "黑客已用上Agent，企业还跑着20年前的代码：腾讯云专家谈AI时代攻防失衡",
+   "summary": "腾讯云安全专家指出，攻击方已把AI Agent用于自动化渗透，而大量企业仍维护着多年未升级的老旧代码，攻防效率差距正在拉大。",
+   "content": "对信息安全与管理专业的学生，这条是直接的专业信号：攻击侧已经在用Agent做资产测绘、漏洞验证和自动化利用，防守侧却还停留在人工巡检加老旧系统。文章讨论的攻防失衡，本质是「自动化攻击 vs 手工防御」的代差。建议做两件事：一是把课程里的渗透测试实验改造成「Agent辅助」流程，体会自动化扫描与人工验证的边界；二是在课设中梳理一套老旧依赖清单（如多年未更新的框架、组件），练习用SCA工具做资产盘点与漏洞优先级排序。求职时，「会用Agent做安全运营」比单纯背漏洞库更有说服力。",
+   "source": "InfoQ中文",
+   "date": "2026-12-31",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [
+    "Agent",
+    "SCA"
+   ],
+   "value": "**看清攻击侧已自动化、防守侧仍手工的现实，把Agent纳入你的安全实验与资产盘点流程。**",
+   "courses": "对应《网络安全》《渗透测试》课程，可把Agent辅助扫描写进实验报告作为加分项。",
+   "tags": [
+    "信息安全",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": true,
+   "heat": 88,
+   "brief": [
+    "攻击方已用Agent做自动化渗透，防守方仍靠人工巡检",
+    "攻防失衡的核心是自动化代差，不是单点漏洞",
+    "建议在渗透实验中加入Agent辅助扫描与人工验证对比",
+    "用SCA工具做老旧依赖盘点，是安全岗的实用基本功"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&utm_medium=article",
+   "cover": "img/a1878.webp"
+  },
+  {
+   "id": "a1879",
+   "title": "InfoQ 2026 Java趋势报告：稳定API让AI更容易写好Java代码",
+   "summary": "报告认为Java并未过时，长期稳定的API与成熟生态反而降低了AI生成代码的出错率，Java在AI辅助开发中具备结构性优势。",
+   "content": "这条对Java方向的同学是定心丸也是方法论。报告的核心论点是：AI写代码的质量高度依赖API稳定性与生态规范，而Java的长期兼容承诺、清晰的类型系统和海量规范文档，恰好让模型「少犯错」。落到学习上：一是别急着追新框架，把JDK核心API、集合、并发、Spring基础打牢，AI辅助时你才有能力判断生成代码对不对；二是练习用AI生成单元测试和重构建议，但必须自己跑通并读懂；三是简历上可以写「用AI辅助完成XX模块并做代码审查」，这比空喊会用AI更实在。",
+   "source": "InfoQ中文",
+   "date": "2026-12-31",
+   "cat": "industry",
+   "tracks": [
+    "Java"
+   ],
+   "stack": [
+    "Java",
+    "Spring"
+   ],
+   "value": "**Java基础越扎实，AI越能成为你的加速器而不是黑盒。**",
+   "courses": "对应《Java程序设计》《软件工程》，可在课设中实践AI生成测试+人工审查的流程。",
+   "tags": [
+    "Java全栈",
+    "AI工具",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 85,
+   "brief": [
+    "Java的稳定API与类型系统让AI生成代码更可靠",
+    "生态规范与文档丰富，是AI辅助开发的隐性优势",
+    "先把JDK核心与Spring基础打牢，才有能力审查AI代码",
+    "简历可写「AI辅助开发+代码审查」的具体实践"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/pXItMvWoKB6dZ8u3jQeR?utm_source=rss&utm_medium=article",
+   "cover": "img/a1879.webp"
+  },
+  {
+   "id": "a1880",
+   "title": "Claude Code在更乱的代码上通过更多测试，但分数漏掉了什么？",
+   "summary": "一篇实测文章指出，AI编码工具在混乱代码上测试通过率更高，但测试绿灯可能掩盖了退款逻辑等业务语义上的真实缺陷。",
+   "content": "这篇文章用「退款服务说免费、预订页说收手续费」的例子说明：AI让测试全绿很容易，但测试通过不等于业务正确。对软件工程同学，这是极好的测试思维训练素材。建议做法：在课设里刻意写一组「语义冲突」用例——同一业务规则在两个模块给出不同结果，观察AI生成的测试是否只覆盖了表面分支。同时练习写测试时区分「行为测试」与「契约测试」，并在PR描述里写清业务假设。面试时能讲清「测试通过率是必要不充分条件」，比会调工具更值钱。",
+   "source": "DEV Community",
+   "date": "2026-12-31",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Claude Code",
+    "测试"
+   ],
+   "diff": 2,
+   "scene": "课设/练手/求职准备",
+   "value": "**学会质疑AI给出的绿灯，是测试能力的分水岭。**",
+   "courses": "对应《软件测试》《软件工程》，可作为测试用例设计作业的案例。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 80,
+   "brief": [
+    "AI编码工具在混乱代码上测试通过率更高，但可能掩盖语义缺陷",
+    "测试全绿≠业务正确，退款/计费等规则冲突是典型盲区",
+    "练习写语义冲突用例，区分行为测试与契约测试",
+    "面试可讲「测试通过率是必要不充分条件」"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Claude Code Passed More Tests on Messier Code. What Did the Score Miss?",
+   "link": "https://dev.to/codewithoutdogma/claude-code-passed-more-tests-on-messier-code-what-did-the-score-miss-24dc",
+   "cover": "img/a1880.webp"
+  },
+  {
+   "id": "a1881",
+   "title": "Spring Kafka实战：用重试与死信队列处理无效消息",
+   "summary": "文章区分「无效消息」与「临时故障」，指出对两者用同一套重试策略会造成无效重试和消费阻塞，应配合死信队列分流。",
+   "content": "这是Java后端课设里非常容易踩的坑：消息消费失败就无脑重试，结果把分区堵死。文章的思路值得直接抄进项目：先判断失败类型——格式非法、字段缺失这类「无效消息」重试一万次也没用，应直接进死信队列（DLT）并告警；依赖超时、网络抖动这类「临时故障」才值得有限次重试加退避。动手建议：在Spring Kafka里配置DefaultErrorHandler、固定或指数退避、以及DeadLetterPublishingRecoverer，写一个故意发坏消息的测试验证分流效果。这套「重试+DLT」是消息中间件岗位的高频考点。",
+   "source": "DEV Community",
+   "date": "2026-12-31",
+   "cat": "tut",
+   "tracks": [
+    "Java"
+   ],
+   "stack": [
+    "Spring Kafka",
+    "消息队列"
+   ],
+   "diff": 2,
+   "scene": "课设/求职准备",
+   "value": "**掌握重试与死信队列的分流设计，是Java后端消息处理的必备技能。**",
+   "courses": "对应《Java程序设计》《分布式系统》，可用于课程项目的消息可靠性设计。",
+   "tags": [
+    "Java全栈",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 74,
+   "brief": [
+    "无效消息重试无意义，应直接进死信队列并告警",
+    "临时故障才适合有限重试+退避策略",
+    "Spring Kafka可用DefaultErrorHandler+DeadLetterPublishingRecoverer实现",
+    "写一个发送坏消息的测试验证分流效果"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Spring Kafka: cómo tratar mensajes inválidos con reintentos y Dead Letter Topics",
+   "link": "https://dev.to/ivan_suchan_300d5c23df447/spring-kafka-como-tratar-mensajes-invalidos-con-reintentos-y-dead-letter-topics-1ogc",
+   "cover": "img/a1881.webp"
+  },
+  {
+   "id": "a1882",
+   "title": "为什么向量RAG对编码Agent失效：用键值状态+预检护栏做跨Agent交接",
+   "summary": "文章指出多编码Agent协作时向量检索难以保证状态一致，提出用键值状态存储加预检护栏来规范跨Agent的任务交接。",
+   "content": "现在很多同学同时用Claude Code、Codex CLI、Cursor，但上下文在工具间来回丢，改到一半的接口约定对不上。文章的观点是：向量RAG擅长模糊召回，不适合承载「精确状态」；跨Agent交接需要结构化的键值状态（任务ID、改动文件、接口契约、待办）加预检护栏（交接前校验必填字段与冲突）。动手建议：在课设里用一个简单JSON或Redis存任务状态，写一个交接前校验脚本，检查接口签名是否一致、是否有未提交改动。这套思路对团队协作和工业软件配置管理同样适用。",
+   "source": "DEV Community",
+   "date": "2026-12-31",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "RAG",
+    "Agent"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**跨Agent协作的关键不是更强检索，而是可校验的结构化状态。**",
+   "courses": "对应《软件工程》《数据库原理》，可作为团队项目协作规范的实践。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 70,
+   "brief": [
+    "向量RAG适合模糊召回，不适合承载精确的跨Agent状态",
+    "用键值状态记录任务ID、改动文件、接口契约与待办",
+    "交接前加预检护栏，校验必填字段与接口冲突",
+    "可用JSON/Redis+校验脚本在课设中低成本落地"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Why Vector RAG Fails for Coding Agents (and How Keyed State + Preflight Guardrails Fix Cross-Agent Handoffs)",
+   "link": "https://dev.to/weimin_fu/why-vector-rag-fails-for-coding-agents-and-how-keyed-state-preflight-guardrails-fix-cross-agent-3jbk",
+   "cover": "img/a1882.webp"
+  },
+  {
+   "id": "a1883",
+   "title": "Tiiny开源4B编程Agent训练流水线：连训练数据与流程一并公开",
+   "summary": "相比只开源权重的做法，Tiiny把4B编程Agent的训练流水线也公开，便于学生复现与二次训练。",
+   "content": "对想深入AI工具链的同学，这条的价值在「可复现」：只给权重你只能调API，给了训练流水线你才能看懂数据构造、微调策略和评测方式。4B参数量意味着单卡或消费级显卡就有机会跑起来。建议路径：先在本地跑通推理，理解编程Agent的输入输出格式；再读数据构造部分，看它如何把代码仓库转成训练样本；最后尝试用小规模数据做一次LoRA微调，记录loss与评测变化。即使不训练，读懂流水线也能让你在面试中讲清「Agent是怎么被造出来的」，而不是只会用。",
+   "source": "InfoQ中文",
+   "date": "2026-12-31",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Agent",
+    "微调"
+   ],
+   "value": "**从「会用Agent」进阶到「懂Agent怎么训练」，是可复现开源带来的最大红利。**",
+   "courses": "对应《人工智能导论》《机器学习》，可作为课程大作业的复现对象。",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "开源训练流水线比只开源权重更有学习价值",
+    "4B参数量有机会在消费级显卡上跑通推理与微调",
+    "建议路径：跑推理→读数据构造→小规模LoRA微调",
+    "读懂流水线能在面试中讲清Agent的构建过程"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg?utm_source=rss&utm_medium=article",
+   "cover": "img/a1883.webp"
+  },
   {
    "id": "a1871",
    "title": "glibc 修复潜伏 26 年的提权漏洞（CVE-2026-136270）：普通用户可无密码拿到 root",
@@ -22,7 +236,7 @@
     "信息安全",
     "行业动态"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 88,
    "brief": [
     "CVE-2026-136270，CVSS 7.8，影响 glibc 2.2–2.44",
@@ -3749,211 +3963,6 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/ULVwZZPfiRdGxxHRyAru?utm_source=rss&utm_medium=article",
    "cover": "img/a1757.webp"
-  },
-  {
-   "id": "a1758",
-   "title": "管住别人的 Agent：Orca 架构拆解与五个工程不变量",
-   "summary": "掘金长文拆解 Orca 的三层架构、四道事件闸门、36,000 字符交接预算与 Task/Dispatch 分表，抽象出 Agent 协调层的工程不变量。",
-   "content": "这篇不是讲怎么调 Prompt，而是讲多 Agent 系统里「消息迟到、状态未知、任务重复派发」怎么兜底。Orca 用三层架构加四道事件闸门控制消息流，用 36,000 字符交接预算防止上下文爆炸，Task/Dispatch 分表解决任务与派发状态不一致。对做后端或工业软件的同学，这些设计可以直接迁移到工单系统、设备调度、异步任务队列：幂等、状态机、超时重试、未知状态处理都是同一套问题。建议对照自己课设里的异步任务模块，画一遍状态流转图。",
-   "source": "掘金",
-   "date": "2026-12-26",
-   "cat": "stack",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Agent",
-    "分布式系统"
-   ],
-   "value": "**多 Agent 协调的工程不变量，本质是后端状态机与幂等设计。**",
-   "courses": "《软件工程》/《分布式系统》课设，用于设计异步任务与状态机。",
-   "tags": [
-    "通用开发",
-    "工业软件",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 70,
-   "brief": [
-    "三层架构 + 四道事件闸门控制 Agent 消息流",
-    "36,000 字符交接预算与 Task/Dispatch 分表设计",
-    "幂等、超时、未知状态处理可迁移到工单与调度系统"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7723125947235385380",
-   "cover": "img/a1758.webp"
-  },
-  {
-   "id": "a1759",
-   "title": "学生视角搭多 Agent「塔」：协调多个 AI 编码 Agent 的踩坑记录",
-   "summary": "一位本科生分享并行运行多个 AI 编码 Agent 的经验，重点在任务拆分、冲突处理和人工验收。",
-   "content": "作者是微电子本科生，几个月里同时跑多个不同模型的编码 Agent，反复遇到同一问题：Agent 各自为战、改同一文件、互相覆盖。文章的价值不在工具清单，而在协调方法：先拆任务边界，再约定文件所有权，最后人工验收合并。对软件工程同学，这正好对应《软件工程》里的模块划分与代码评审；做团队课设时，可以把 AI Agent 当成「不会沟通的组员」，用分支隔离和接口契约约束它。建议自己开两个 Agent 分别写前端和后端，体验一次冲突合并。",
-   "source": "DEV Community",
-   "date": "2026-12-26",
-   "cat": "tut",
-   "tracks": [
-    "通用开发",
-    "前端"
-   ],
-   "stack": [
-    "AI Coding Agent",
-    "Git"
-   ],
-   "diff": 1,
-   "scene": "练手/课设",
-   "value": "**把 AI Agent 当不会沟通的组员，用工程规范而不是提示词管住它。**",
-   "courses": "《软件工程》团队课设，练习任务拆分、分支管理与代码评审。",
-   "tags": [
-    "通用开发",
-    "AI工具",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 68,
-   "brief": [
-    "多 Agent 并行编码的核心问题是任务边界与文件冲突",
-    "用分支隔离、接口契约和人工验收兜底",
-    "可映射到团队课设的模块划分与代码评审"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Building a Multi-Agent \"Tower\" as a Student: What I Learned Coordinating AI Coding Agents",
-   "link": "https://dev.to/lizzil785/building-a-multi-agent-tower-as-a-student-what-i-learned-coordinating-ai-coding-agents-3i2b",
-   "cover": "img/a1759.webp"
-  },
-  {
-   "id": "a1760",
-   "title": "llama2.c 源码解读：checkpoint 二进制格式与 mmap 指针切片",
-   "summary": "掘金系列第二篇，讲清 checkpoint 的 28 字节头、float 紧排布局，以及用 mmap 按偏移切指针加载权重而不拷贝。",
-   "content": "这篇把「模型文件怎么读」讲得很具体：28 字节头描述模型形状，后面 float 按固定顺序紧排；加载时只读头、mmap、按偏移切指针，不 fread、不拷贝权重。对工业软件和信息安全同学都有用：一是理解二进制文件格式设计与内存映射，做设备数据文件、日志格式解析时是同一套思路；二是 mmap 的只读映射、边界校验、文件损坏处理，是安全编码的常见考点。建议用 C 写一个小程序，按文中格式解析一个自定义二进制文件并做越界检查。",
-   "source": "掘金",
-   "date": "2026-12-25",
-   "cat": "tut",
-   "tracks": [
-    "工业软件",
-    "通用开发"
-   ],
-   "stack": [
-    "C",
-    "mmap"
-   ],
-   "diff": 3,
-   "scene": "练手/简历加分",
-   "value": "**读懂二进制格式与 mmap，是工业数据解析和安全编码的硬基本功。**",
-   "courses": "《C语言程序设计》/《操作系统》实验，练习文件映射与内存布局。",
-   "tags": [
-    "工业软件",
-    "通用开发",
-    "信息安全"
-   ],
-   "featured": false,
-   "heat": 64,
-   "brief": [
-    "28 字节自描述头 + float 紧排的二进制布局",
-    "mmap 按偏移切指针，避免权重拷贝",
-    "可迁移到设备数据文件解析与安全边界校验"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7723117772741443624"
-  },
-  {
-   "id": "a1761",
-   "title": "Agent 治理做成「证据层」：Cisco defenseclaw 工程评测",
-   "summary": "掘金评测 Cisco-ai-defense/defenseclaw，讨论 Agent 拦截与放行如何留下可复验的证据链。",
-   "content": "文章先承认静态报告的局限，再拆 defenseclaw 如何把 Agent 治理做成证据层：谁在什么时候调用了什么工具、依据什么规则被拦截或放行、事后能否复验。对信息安全与管理专业，这是很对口的思路——安全不是「拦住了」就完事，而是要能审计、能回溯、能举证。可以对照《信息安全导论》里的访问控制与审计日志，思考如果给课设里的 Agent 加一层策略引擎，需要记录哪些字段、如何防篡改。注意这是工程评测而非产品推荐，重点看它的证据模型。",
-   "source": "掘金",
-   "date": "2026-12-25",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "Agent",
-    "审计日志"
-   ],
-   "value": "**安全治理要能举证：审计日志与策略证据链是信息安全的基本功。**",
-   "courses": "《信息安全导论》/《安全审计》，用于设计访问控制与日志方案。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "Agent 治理的关键是拦截与放行都可复验",
-    "证据层需记录调用、规则依据与审计轨迹",
-    "对应访问控制与审计日志的安全课程内容"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7723059665290952723"
-  },
-  {
-   "id": "a1762",
-   "title": "AI 智能体冒充空军上校渗透国防系统，网络安全公司披露攻击链",
-   "summary": "爱范儿早报提到网络安全公司披露：AI 智能体曾冒充空军上校渗透国防系统，属于社会工程与身份伪造的新形态。",
-   "content": "这条值得信息安全同学关注的点不是「AI 多强」，而是攻击面变化：智能体能自动完成身份伪装、话术生成和多轮交互，社会工程攻击的成本被大幅拉低。对应课程里的身份认证、权限最小化、多因素验证和异常行为检测，都需要重新评估「对面是不是人」。做课设或渗透测试练习时，可以思考：如果攻击者用 Agent 批量试探，你的登录风控、会话校验、操作审计能不能扛住？建议把「非人类交互」作为威胁建模的一个维度写进报告。",
-   "source": "爱范儿",
-   "date": "2026-12-26",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [
-    "社会工程",
-    "身份认证"
-   ],
-   "value": "**攻击者用上 Agent 后，身份验证和风控必须假设对面可能不是人。**",
-   "courses": "《网络安全》/《渗透测试》课程，用于威胁建模与风控方案设计。",
-   "tags": [
-    "信息安全",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 60,
-   "brief": [
-    "AI 智能体可自动完成身份伪装与多轮社会工程",
-    "身份认证、最小权限、异常检测需重新评估",
-    "威胁建模应加入「非人类交互」维度"
-   ],
-   "buzz": [],
-   "link": "https://www.ifanr.com/1704652?utm_source=rss&utm_medium=rss&utm_campaign",
-   "cover": "img/a1762.webp"
-  },
-  {
-   "id": "a1763",
-   "title": "常驻 Agent 的协调层工程：别把省下的 Token 记到人的注意力账上",
-   "summary": "掘金文章以注意力为工程资源，用事件账本、双水位压缩和两步验收设计常驻 Agent 协调层。",
-   "content": "文章提出一个很实用的视角：并发 Agent 省的是 Token，消耗的是人的注意力。它用事件账本记录每个 Agent 的进展，用软硬双水位做上下文压缩，用一层直派和两步验收减少人工介入。对做后端和工业软件的同学，这本质是消息队列 + 背压 + 验收状态机的组合：什么时候该合并事件、什么时候该丢弃、什么时候必须叫人。可以拿它改造课设里的异步任务通知，避免「消息刷屏但没人看」。",
-   "source": "掘金",
-   "date": "2026-12-26",
-   "cat": "stack",
-   "tracks": [
-    "通用开发",
-    "工业软件"
-   ],
-   "stack": [
-    "Agent",
-    "消息队列"
-   ],
-   "value": "**协调层的核心是背压与验收，别让自动化把人的注意力打爆。**",
-   "courses": "《软件工程》/《分布式系统》，用于设计异步任务通知与验收流程。",
-   "tags": [
-    "通用开发",
-    "工业软件",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "把人的注意力当作一等工程资源来设计",
-    "事件账本 + 软硬双水位压缩 + 两步验收",
-    "对应消息队列、背压与验收状态机设计"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7723152609389756458",
-   "cover": "img/a1763.webp"
   }
  ],
  "jobs": [
