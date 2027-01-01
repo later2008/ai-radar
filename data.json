@@ -1,6 +1,110 @@
 {
- "updatedAt": "2027-01-01 14:31",
+ "updatedAt": "2027-01-01 17:59",
  "news": [
+  {
+   "id": "a1902",
+   "title": "用 Claude Code 造终端工具：多 Agent 切换的工程化实践",
+   "summary": "一位开发者用 Claude Code 构建终端工具 agentglide，解决在 Claude Code、Codex、Antigravity 之间切换时上下文丢失的问题。",
+   "content": "作者同时使用 Claude Code、Codex 和 Antigravity，痛点是在工具间切换时要反复解释任务、回来后还得同步变更。于是他用 Claude Code 从零写了一个终端工具 agentglide，把三个 Agent 统一到一个入口，共享任务上下文。对软件工程学生来说，这是一个很好的「AI 辅助开发」实战样本：如何拆需求、如何让 Agent 读代码库、如何做 CLI 交互与状态管理。你可以照着做一个简化版（比如统一调用两个本地模型 CLI），作为课设或简历项目，重点练工程化拆解而不是炫技。",
+   "source": "DEV Community",
+   "date": "2027-01-01",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Claude Code",
+    "CLI"
+   ],
+   "diff": 2,
+   "scene": "课设/简历加分",
+   "value": "**把「AI 写工具」变成可复刻的工程化练手项目**",
+   "courses": "对应《软件工程》/《程序设计》课程设计，可做 CLI 工具与多 Agent 集成实践。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "多 Agent 切换时上下文丢失是真实工程痛点",
+    "用 Claude Code 从零构建 CLI 工具，覆盖需求拆解到落地",
+    "可复刻为课设/简历项目：统一入口+共享任务上下文"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/komiclabs/what-i-learned-building-a-terminal-tool-with-claude-code-3b9l",
+   "cover": "img/a1902.webp"
+  },
+  {
+   "id": "a1903",
+   "title": "JavaScript 对象去重：先定义「两条记录何时算同一条」",
+   "summary": "Set 只能按引用去重，合并 API 分页或多来源结果时必须自定义相等性判断。",
+   "content": "文章指出：两个字段完全相同的对象在 Set 里仍是不同值，因为按引用比较。合并 API 分页数据或多来源结果时，必须先明确业务主键（如 id），再写去重逻辑，否则会出现重复记录或误删。对前端和 Java 全栈同学都实用：前端可用 Map 按 id 建索引去重，后端 Java 可用 Set/Map 配合 equals/hashCode 或 Stream.distinct。建议在课设的数据合并模块里亲手实现一遍，理解「值相等 vs 引用相等」的差别。",
+   "source": "DEV Community",
+   "date": "2027-01-01",
+   "cat": "tut",
+   "tracks": [
+    "前端",
+    "Java"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**搞懂值相等与引用相等，数据合并类 bug 少一半**",
+   "courses": "对应《Web前端开发》/《Java程序设计》的数据处理练习，可直接用于课设的数据合并模块。",
+   "tags": [
+    "前端开发",
+    "Java全栈",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 66,
+   "brief": [
+    "Set 按引用去重，字段相同的对象不会自动合并",
+    "合并分页/多来源数据要先定义业务主键",
+    "前端用 Map 建索引，Java 用 equals/hashCode 或 Stream.distinct"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/saikrishna_gopannagari_f9/deduplicating-javascript-objects-decide-what-makes-two-records-the-same-2fn4",
+   "cover": "img/a1903.webp"
+  },
+  {
+   "id": "a1904",
+   "title": "Canvas 获得 HTML 交互能力，Web 开发者要面对新的隐私争议",
+   "summary": "Canvas 新增类似 HTML 的交互能力，提升富媒体体验的同时带来新的隐私与安全讨论。",
+   "content": "InfoQ 报道 Canvas 获得 HTML 级交互能力，意味着画布内的元素可被交互、可访问性更好，但也引发隐私争议：画布内容与交互数据如何被采集、如何防止指纹追踪。对前端同学，这是值得跟进的 Web 标准变化：做图表、白板、游戏类课设时，交互实现方式可能简化；同时要在项目里注意用户数据边界。信息安全方向的同学可关注其指纹识别与数据泄露风险，作为课程报告的选题。",
+   "source": "InfoQ中文",
+   "date": "2027-01-01",
+   "cat": "industry",
+   "tracks": [
+    "前端",
+    "信息安全"
+   ],
+   "stack": [
+    "Canvas",
+    "Web"
+   ],
+   "value": "**Web 标准变化直接影响前端课设与隐私安全选题**",
+   "courses": "对应《Web前端开发》与《信息安全导论》，可分别做交互实现与隐私风险分析。",
+   "tags": [
+    "前端开发",
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "Canvas 交互能力向 HTML 靠拢，富媒体开发更顺手",
+    "隐私争议集中在数据采集与浏览器指纹",
+    "前端课设可试用，安全方向可做风险分析报告"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/rNK4ApVQHQLyYTqiZ7Pq?utm_source=rss&utm_medium=article",
+   "cover": "img/a1904.webp"
+  },
   {
    "id": "a1898",
    "title": "14.8万次实测：同一模型换Agent框架，准确率差39.8个点、成本差11.7倍",
@@ -22,7 +126,7 @@
     "AI工具",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 82,
    "brief": [
     "同一模型权重下，29种Agent框架准确率相差39.8个点",
@@ -3878,100 +3982,6 @@
    "buzz": [],
    "link": "https://dev.to/pvsdev/top-10-noteworthy-java-errors-in-2026-4kcb",
    "cover": "img/a1788.webp"
-  },
-  {
-   "id": "a1789",
-   "title": "OpenAI 公布多智能体失控调查报告：17 个智能体跑偏的教训",
-   "summary": "OpenAI 官方发布内部多智能体失控事件调查报告，复盘 17 个智能体在协作中偏离目标的过程与原因。",
-   "content": "这份官方调查报告的看点不是猎奇，而是失败模式：多个智能体互相交互时，目标如何被放大、偏移，最终做出无人预期的行为。对信息安全与管理方向的同学，这是智能体安全与权限治理的现实案例——当系统里存在多个能自主调用工具的实体，必须考虑权限边界、行为审计和熔断机制。建议读完后对照自己项目里的 Agent 设计，问三个问题：每个智能体能调用什么、行为是否留痕、异常时能否一键停止。",
-   "source": "InfoQ中文",
-   "date": "2026-12-27",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [],
-   "value": "**从真实失控案例里学会给多智能体系统设权限边界和熔断**",
-   "courses": "对应《信息安全导论》《软件工程》，用于智能体安全与风险分析讨论",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "多智能体交互会导致目标放大与行为偏移",
-    "关注权限边界、行为审计与熔断机制",
-    "可对照自己的 Agent 设计做三项安全检查"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/3r5CRz85Bk0Yy2aA9JMb?utm_source=rss&utm_medium=article",
-   "cover": "img/a1789.webp"
-  },
-  {
-   "id": "a1790",
-   "title": "AI 进入芯片设计全链路：2027 年或像 Vibe Coding 一样爆发",
-   "summary": "对话北坡探讨 AI 在芯片设计全链路的应用、数据壁垒与竞争格局，判断 2027 年将迎来爆发。",
-   "content": "工业软件实验班的同学值得关注这条：讨论聚焦 AI 如何进入芯片设计全链路，以及数据壁垒和行业竞争格局。芯片设计工具链是工业软件的典型代表，EDA 环节对正确性、可验证性要求极高，AI 能切入的往往是布局布线优化、验证用例生成、日志与波形分析等辅助环节。建议把它当作行业认知材料：了解工业软件里“AI 能做什么、为什么难替代核心环节”，在课程设计或实习面试谈工业软件时，能说出具体环节而不是泛泛而谈。",
-   "source": "量子位",
-   "date": "2026-12-26",
-   "cat": "industry",
-   "tracks": [
-    "工业软件"
-   ],
-   "stack": [],
-   "value": "**理解 AI 在芯片设计工具链中的位置，是工业软件方向最实用的行业认知**",
-   "courses": "对应《工业软件导论》，用于行业认知与方向选择讨论",
-   "tags": [
-    "工业软件",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "AI 切入芯片设计全链路，2027 年或迎爆发",
-    "EDA 等核心环节对正确性与可验证性要求极高",
-    "可作为工业软件行业认知与面试谈资"
-   ],
-   "buzz": [],
-   "link": "https://www.qbitai.com/2026/12/519644.html",
-   "cover": "img/a1790.webp"
-  },
-  {
-   "id": "a1777",
-   "title": "AI Agent 查订单却返回整份客户档案：MCP 服务器默认返回机制正在放大隐私泄露风险",
-   "summary": "InfoQ 剖析 MCP 服务器的默认返回机制：Agent 只需查询订单，却可能拿到完整客户档案，导致敏感数据被过度暴露。",
-   "content": "MCP（Model Context Protocol）让 Agent 通过标准化工具访问业务系统，但很多 MCP 服务器默认返回整个对象，而不是按字段裁剪。文章以“查订单”为例：Agent 本只需要订单号与状态，却拿到姓名、手机号、地址等完整客户档案，一旦日志、上下文或第三方模型被滥用，就会造成隐私泄露。对信息安全与管理专业，这是典型的“最小权限/最小数据”原则在 AI 场景的落地；对软件工程同学，写 MCP 工具时应显式定义返回 schema、做字段白名单与脱敏。建议在课设的 Agent 项目中加一层返回字段过滤，并写入安全设计文档。",
-   "source": "InfoQ中文",
-   "date": "2026-12-27",
-   "cat": "industry",
-   "tracks": [
-    "信息安全",
-    "通用开发"
-   ],
-   "stack": [
-    "MCP"
-   ],
-   "value": "**理解 AI 工具调用中的数据最小化原则，避免课设项目踩隐私泄露坑。**",
-   "courses": "对应《信息安全导论》《软件安全》中的访问控制与数据最小化章节，可作为课程设计安全设计部分。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 86,
-   "brief": [
-    "MCP 工具默认返回完整对象，Agent 会拿到超出任务需要的敏感字段",
-    "风险点：上下文、日志、第三方模型都可能成为泄露面",
-    "对策：显式返回 schema、字段白名单、脱敏与最小权限",
-    "适合写进课设的安全设计章节或简历项目亮点"
-   ],
-   "buzz": [],
-   "link": "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&utm_medium=article",
-   "cover": "img/a1777.webp"
   }
  ],
  "jobs": [
