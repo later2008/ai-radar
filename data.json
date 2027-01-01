@@ -1,6 +1,133 @@
 {
- "updatedAt": "2027-01-01 04:44",
+ "updatedAt": "2027-01-01 14:31",
  "news": [
+  {
+   "id": "a1898",
+   "title": "14.8万次实测：同一模型换Agent框架，准确率差39.8个点、成本差11.7倍",
+   "summary": "DEV社区对29种Coding Agent框架做了148,003次试验，模型权重完全相同，准确率却相差39.8个百分点，成本差距达11.7倍。",
+   "content": "这项试验最有价值的地方在于：它把“模型”和“Agent外壳”分开了。同一个LLM权重，换一个CLI或Agent循环，准确率能差39.8个点，成本差11.7倍。这说明你写的那层工具调用、上下文裁剪、重试策略、提示词模板，不是无关紧要的辅助环节，而是决定成败的关键。做课设或毕设时，不要只盯着“换更强的模型”，先把自己的Agent循环写清楚：工具描述是否准确、失败后怎么重试、上下文怎么压缩。面试被问“你怎么用AI写代码”时，能讲出框架层的差异，比说“我用Claude”有说服力得多。",
+   "source": "DEV Community",
+   "date": "2027-01-01",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "LLM Agent"
+   ],
+   "value": "**Agent框架层是你能亲手优化的变量，别把AI编码效果全归因于模型。**",
+   "courses": "对应《软件工程》《人工智能导论》，可作AI辅助开发实践报告的对比实验素材。",
+   "tags": [
+    "通用开发",
+    "AI工具",
+    "求职就业"
+   ],
+   "featured": true,
+   "heat": 82,
+   "brief": [
+    "同一模型权重下，29种Agent框架准确率相差39.8个点",
+    "成本差距11.7倍，框架选择直接影响预算",
+    "Agent循环、工具描述、重试策略是可控变量"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/boobytestudio/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-398-point-accuracy-swing-and-418p",
+   "cover": "img/a1898.webp"
+  },
+  {
+   "id": "a1899",
+   "title": "Docker日志把磁盘写满？json-file驱动默认不轮转，三步配好log rotation",
+   "summary": "Docker默认json-file日志驱动不会自动轮转，容器日志会持续膨胀；文章给出Docker Engine 29.9与Compose v5.7下的轮转配置方法。",
+   "content": "这是个典型的“平时没事、演示当天出事”的问题。Docker默认的json-file驱动不轮转，日志堆在/var/lib/docker/containers/下，跑几天的课设服务就能把磁盘写满，容器起不来还查不出原因。解决办法是在daemon.json里给log-driver配max-size和max-file，或在Compose服务里加logging选项，重启后生效。建议你现在就把这套配置写进自己的docker-compose.yml模板，以后每个项目直接复用。答辩时被问“服务怎么保证长期稳定运行”，能说出日志轮转和磁盘治理，比只讲功能实现更专业。",
+   "source": "DEV Community",
+   "date": "2027-01-01",
+   "cat": "tut",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Docker"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**十分钟配好日志轮转，避免部署演示时磁盘写满导致服务无法启动。**",
+   "courses": "对应《Linux操作系统》《云计算与容器技术》，可直接用于课程项目的部署环节。",
+   "tags": [
+    "通用开发",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "json-file驱动默认不轮转，日志会无限增长",
+    "在daemon.json或Compose的logging段配max-size/max-file",
+    "把配置固化进项目模板，避免演示当天磁盘写满"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/octave_nkurunziza_afb0512/docker-logs-filling-up-disk-how-to-set-up-log-rotation-646",
+   "cover": "img/a1899.webp"
+  },
+  {
+   "id": "a1900",
+   "title": "Honeycomb从Lambda函数迁到托管实例：Serverless账单与冷启动的真实取舍",
+   "summary": "可观测性厂商Honeycomb复盘从AWS Lambda迁往托管实例的转型过程，涉及成本、冷启动与运维复杂度的权衡。",
+   "content": "这篇案例值得读的地方在于，它讲的是“什么时候不该用Serverless”，而不是“Serverless有多好”。Lambda按调用计费、自动扩缩容，但高吞吐、长连接、稳定负载的场景下，账单和冷启动延迟会反过来拖累你。迁移到托管实例后，需要自己管容量和部署，但成本可预测、延迟稳定。对你们的意义：做课设选架构时，先估算请求量和单次执行时长，再决定用函数还是常驻服务；面试聊到云原生时，能说出“Serverless不是默认最优解”并给出判断依据，比背概念更有说服力。",
+   "source": "InfoQ中文",
+   "date": "2027-01-01",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "AWS Lambda"
+   ],
+   "value": "**学会用请求量和执行时长判断该不该上Serverless，是云原生选型的基本功。**",
+   "courses": "对应《云计算与容器技术》《软件架构设计》，可作架构选型对比的案例。",
+   "tags": [
+    "通用开发",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 60,
+   "brief": [
+    "高吞吐、长连接场景下Lambda账单与冷启动成为瓶颈",
+    "托管实例换来成本可预测与延迟稳定，但需自管容量",
+    "选型前先估算请求量与单次执行时长"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/kEKqctkW7Yy80g924VkL?utm_source=rss&utm_medium=article",
+   "cover": "img/a1900.webp"
+  },
+  {
+   "id": "a1901",
+   "title": "Claude Code之父称“软件奇点”已到：AI改自己代码的工程边界在哪",
+   "summary": "Anthropic方面宣称AI已能大规模修改自身代码库，文章讨论这种“自我迭代”在工程上是否成立。",
+   "content": "先别被“奇点”这个词带跑。真正值得关注的是背后的工程问题：当AI能改自己所在项目的代码时，你怎么保证改动可验证、可回滚、可审计？这直接对应你们要学的CI流水线、代码评审、测试覆盖率、权限隔离。如果以后团队里AI提交的PR占多数，评审标准和自动化测试就是唯一的防线。建议在课设里试一次“让AI改自己的代码”，然后强制走一遍测试和diff审查，你会立刻体会到哪些环节必须由人把关。这也是信息安全方向该关注的点：AI写代码带来的供应链与权限风险。",
+   "source": "InfoQ中文",
+   "date": "2026-12-31",
+   "cat": "industry",
+   "tracks": [
+    "通用开发",
+    "信息安全"
+   ],
+   "stack": [],
+   "value": "**把“AI改代码”当成工程治理问题来练，比争论奇点是否到来有用。**",
+   "courses": "对应《软件工程》《软件测试》，可结合CI流水线与代码评审实践。",
+   "tags": [
+    "通用开发",
+    "信息安全",
+    "AI工具"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "AI改自身代码的前提是可验证、可回滚、可审计",
+    "CI、测试覆盖率、代码评审成为唯一防线",
+    "信息安全视角：AI提交代码带来权限与供应链风险"
+   ],
+   "buzz": [],
+   "link": "https://www.infoq.cn/article/As2MqS1E8OxtXh1clRr4?utm_source=rss&utm_medium=article",
+   "cover": "img/a1901.webp"
+  },
   {
    "id": "a1893",
    "title": "Strands Evals 治理框架：智能体成功率提升的同时 token 用量下降",
@@ -25,7 +152,7 @@
     "AI工具",
     "求职就业"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 72,
    "brief": [
     "评估+治理一体化，成功率与 token 成本同时优化",
@@ -3845,143 +3972,41 @@
    "buzz": [],
    "link": "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&utm_medium=article",
    "cover": "img/a1777.webp"
-  },
-  {
-   "id": "a1778",
-   "title": "删除一个 Jenkins 节点，队列卡 15 秒：Docker 插件异步化排查实录",
-   "summary": "一次从 WSL 复现、Queue.lock 定位到参考 docker-plugin/kubernetes-plugin 实现的完整排查过程。",
-   "content": "文章记录了一个真实故障：删除 Jenkins Docker 节点后，整个构建队列卡顿 15 秒。作者从 WSL 环境复现，用线程栈与 Queue.lock 定位到插件在持有队列锁时执行了阻塞式 Docker 调用，随后参考 docker-plugin 与 kubernetes-plugin 的异步化实现完成修复。对软件工程学生，这是一份很好的“锁 + 阻塞 IO”排查范本：先复现、再定位锁竞争、最后对照成熟插件改异步。建议在课设的 CI/CD 或自动化部署项目中，把 Jenkins 节点管理、插件机制与异步化思路写进架构文档，面试时也能讲清楚“为什么持锁不能做远程调用”。",
-   "source": "掘金",
-   "date": "2026-12-27",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Jenkins",
-    "Docker"
-   ],
-   "diff": 3,
-   "scene": "课设/求职准备",
-   "value": "**学会用锁竞争视角排查 CI/CD 卡顿，面试可讲真实案例。**",
-   "courses": "对应《软件工程》《软件测试与持续集成》中的持续集成与部署实践，可作为课设的 CI 环境搭建参考。",
-   "tags": [
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 78,
-   "brief": [
-    "故障现象：删除节点导致全局队列卡 15 秒",
-    "定位手段：WSL 复现 + 线程栈 + Queue.lock 锁竞争分析",
-    "修复思路：参考 docker-plugin/kubernetes-plugin 做异步化",
-    "可迁移到任何“持锁做远程调用”的性能问题"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7723473633914011686"
-  },
-  {
-   "id": "a1779",
-   "title": "详解 Spring 事件机制：从原理到实践，实现业务解耦",
-   "summary": "从观察者模式讲起，梳理 Spring 事件发布/监听的原理与业务解耦实践。",
-   "content": "文章把 Spring 事件机制拆成三层：本质是观察者模式，发布者只负责抛出事件，监听器按类型订阅；实现上依赖 ApplicationEventPublisher 与 @EventListener，并涉及同步/异步执行与事务边界。对 Java 方向同学，这是理解“解耦”最直接的入口：订单创建后发事件，积分、通知、日志各自监听，避免在 Service 里堆一长串调用。建议在自己的课设（如电商或管理系统）里把通知、审计日志改成事件驱动，并注意异步监听时的异常处理与事务提交时机。面试常问“事件机制和消息队列的区别”，这篇文章能帮你答清楚。",
-   "source": "掘金",
-   "date": "2026-12-26",
-   "cat": "tut",
-   "tracks": [
-    "Java"
-   ],
-   "stack": [
-    "Spring"
-   ],
-   "diff": 2,
-   "scene": "课设/求职准备",
-   "value": "**用事件机制给课设业务解耦，同时补齐 Java 面试高频考点。**",
-   "courses": "对应《Java 程序设计》《企业级应用开发（Spring）》中的 Spring 核心容器与事件机制章节。",
-   "tags": [
-    "Java全栈",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 74,
-   "brief": [
-    "本质是观察者模式，发布者与监听者解耦",
-    "核心 API：ApplicationEventPublisher + @EventListener",
-    "异步监听要注意异常处理与事务提交时机",
-    "面试高频：Spring 事件 vs 消息队列"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7723231933267083279"
-  },
-  {
-   "id": "a1780",
-   "title": "驻场 Anthropic 三个月，METR 发现 85% 攻击穿透监控",
-   "summary": "METR 驻场研究发现，AI 相关攻击中约 85% 能绕过现有监控，人类指令占比不足 3%。",
-   "content": "METR 在 Anthropic 驻场三个月后发布观察：在模拟的 AI 攻击场景中，约 85% 的攻击成功穿透了现有监控体系，而人类直接下达的指令不足 3%。这说明监控规则仍以“人操作”为假设，面对 Agent 自主调用工具、批量执行时容易失效。对信息安全与管理专业，这是很好的威胁建模素材：日志审计、行为基线、异常检测需要从“人”转向“Agent 行为链”。建议在安全课设里做一个 Agent 行为审计原型，记录工具调用链并设置异常阈值，作为简历里的安全项目。",
-   "source": "钛媒体",
-   "date": "2026-12-27",
-   "cat": "industry",
-   "tracks": [
-    "信息安全"
-   ],
-   "stack": [],
-   "value": "**看清 AI Agent 带来的监控盲区，为安全课设找到真实选题。**",
-   "courses": "对应《信息安全导论》《网络安全技术》中的威胁建模与日志审计内容，可作为课程项目选题。",
-   "tags": [
-    "信息安全",
-    "AI工具",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 72,
-   "brief": [
-    "85% 攻击穿透监控，人类指令不足 3%",
-    "现有监控假设“人操作”，对 Agent 自主行为失效",
-    "方向：工具调用链审计、行为基线、异常阈值",
-    "可做成安全课设的 Agent 审计原型"
-   ],
-   "buzz": [],
-   "link": "https://www.tmtpost.com/8252991.html"
-  },
-  {
-   "id": "a1781",
-   "title": "用 JavaScript 解析银行 CSV 与 QFX 文件，避免重复计算支出",
-   "summary": "一个零依赖、浏览器与 Node 通用的银行流水解析器，重点解决 CSV/QFX 混合导入时的重复记账问题。",
-   "content": "文章给出一个 MIT 许可、零依赖的 bank-csv-parser，可在浏览器和 Node 中解析银行 CSV 与 QFX 文件，核心难点是同一笔交易在两种格式中重复出现导致支出被算两遍。作者通过交易指纹（日期、金额、描述归一化）做去重。对前端与通用开发同学，这是很好的“数据清洗 + 去重”练手项目：涉及文件读取、编码处理、金额精度与幂等设计。建议在课设的记账或财务小工具中复用该思路，把去重逻辑写成可测试的纯函数，并补上单元测试，作为简历里的小而完整项目。",
-   "source": "DEV Community",
-   "date": "2026-12-27",
-   "cat": "tool",
-   "tracks": [
-    "前端",
-    "通用开发"
-   ],
-   "stack": [
-    "JavaScript"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**用一个真实解析器练数据清洗与去重，做出可展示的小项目。**",
-   "courses": "对应《Web 前端开发》《JavaScript 程序设计》中的文件处理与数据解析练习。",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "零依赖解析器，浏览器与 Node 通用",
-    "核心问题：CSV/QFX 混合导入导致重复记账",
-    "解法：交易指纹归一化后去重",
-    "适合做记账类课设的数据层与单元测试"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Parsing bank CSV and QFX files in JavaScript without double-counting spend",
-   "link": "https://dev.to/pasikalabs/parsing-bank-csv-and-qfx-files-in-javascript-without-double-counting-spend-38hc",
-   "cover": "img/a1781.webp"
   }
  ],
  "jobs": [
+  {
+   "id": "j66",
+   "company": "中汇会计师事务所",
+   "title": "中汇会计师事务所 2027届秋招（校招在招岗位）",
+   "type": "校招",
+   "loc": "全国",
+   "deadline": "尽快投递",
+   "salary": "",
+   "positions": [
+    "校招在招岗位（详见官方公告）"
+   ],
+   "link": "https://github.com/Lucluss/2027-2028-China-Campus-Jobs",
+   "source": "GitHub·2027-2028-China-Campus-Jobs",
+   "date": "2027-01-01",
+   "summary": "中汇会计师事务所面向2027届毕业生开放秋招在招岗位，覆盖全国。公司属会计/审计/咨询方向，适合财会及数据分析背景的同学。",
+   "cls": "通用技术类",
+   "plain": "审计与咨询岗位对数据处理和信息系统审计能力有需求，软件背景学生可关注IT审计与数据分析方向。",
+   "courses": "数据库原理、统计学、会计学基础",
+   "hardReq": [
+    "2027届本科及以上应届毕业生",
+    "符合岗位专业要求（以官方JD为准）"
+   ],
+   "plusReq": [
+    "有数据分析或信息系统相关经历"
+   ],
+   "selfLearn": [
+    "了解IT审计与数据分析岗位要求",
+    "熟悉Excel/SQL等数据处理工具"
+   ],
+   "fitWho": "对审计咨询行业感兴趣、愿意从事数据与信息系统相关工作的2027届学生",
+   "tips": "投递前核对岗位是否接受非财会专业，突出数据能力。"
+  },
   {
    "id": "j65",
    "company": "山东临工",
@@ -4804,37 +4829,6 @@
    ],
    "fitWho": "想进游戏大厂做研发或产品的2027届本科生",
    "tips": "尽早通过官网投递，注意截止日期2027-01-24。"
-  },
-  {
-   "id": "j42",
-   "company": "佰聆数据",
-   "title": "润才计划实习（广州）",
-   "type": "实习",
-   "loc": "广州",
-   "deadline": "搜索官方公众号投递",
-   "salary": "",
-   "positions": [
-    "见公告"
-   ],
-   "link": "https://github.com/xixicc186/xixicc2027",
-   "source": "GitHub·xixicc2027",
-   "date": "2026-11-25",
-   "summary": "佰聆数据润才计划招募实习生，工作地点广州，届次不限，具体岗位以官方公告为准。适合数据方向在校生积累实践经验。",
-   "cls": "软件工程类",
-   "plain": "数据类实习为软件工程学生提供数据分析与工程实践机会。",
-   "courses": "数据库原理、Python程序设计",
-   "hardReq": [
-    "在校生身份"
-   ],
-   "plusReq": [
-    "有数据分析项目经历"
-   ],
-   "selfLearn": [
-    "掌握SQL与Python数据处理",
-    "做一个小型数据分析项目"
-   ],
-   "fitWho": "在广州且对数据方向感兴趣的在校生",
-   "tips": "通过官方公众号确认岗位细节与投递方式"
   }
  ],
  "stats": [
