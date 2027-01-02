@@ -1,6 +1,200 @@
 {
- "updatedAt": "2027-01-02 04:09",
+ "updatedAt": "2027-01-02 13:02",
  "news": [
+  {
+   "id": "a1910",
+   "title": "Claude Code 记忆系统拆解：用 CLAUDE.md 让 AI 记住项目上下文",
+   "summary": "掘金系列文章第二篇，讲解 Claude Code 如何通过 CLAUDE.md 等机制持久化项目记忆，解决每次对话都要重复交代需求的问题。",
+   "content": "用 Claude Code 写课设时，最烦的是每次新开对话都要重新解释项目结构、命名规范和已踩过的坑。这篇文章拆解了 Claude Code 的记忆系统：通过项目根目录的 CLAUDE.md 写入架构说明、编码约定和常用命令，AI 每次会话自动加载，相当于给项目配了一份「入职手册」。文中还对比了全局记忆与项目级记忆的优先级，以及如何避免记忆文件膨胀导致上下文被挤占。建议你在下一个 Java 或前端课设里建一个 CLAUDE.md，把数据库表结构、接口约定写进去，实测能显著减少返工。",
+   "source": "掘金",
+   "date": "2027-01-02",
+   "cat": "tool",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [
+    "Claude Code"
+   ],
+   "diff": 1,
+   "scene": "课设/练手",
+   "value": "**花十分钟配置记忆文件，能省下整个课设反复解释需求的沟通成本**",
+   "courses": "对应《软件工程》课程设计，把 CLAUDE.md 当作项目文档与协作规范的实践载体",
+   "tags": [
+    "AI工具",
+    "通用开发"
+   ],
+   "featured": true,
+   "heat": 72,
+   "brief": [
+    "CLAUDE.md 作为项目级记忆，自动注入每次会话上下文",
+    "区分全局记忆与项目记忆的优先级，避免上下文膨胀",
+    "可直接用于课设：写入表结构、接口约定、命名规范"
+   ],
+   "buzz": [],
+   "link": "https://juejin.cn/post/7725781596410314803"
+  },
+  {
+   "id": "a1911",
+   "title": "把 AI Agent 从脚本搬上生产：架构、安全与可靠性三件事",
+   "summary": "DEV 社区长文，讨论 AI Agent 从原型脚本走向生产环境时，重心要从提示词工程转向系统工程，涵盖架构设计、安全边界与可靠性保障。",
+   "content": "这篇文章的核心观点很实在：demo 阶段的 Agent 靠提示词就能跑，但一旦要上线，问题全在工程侧——工具调用失败怎么重试、Agent 拿到数据库权限后如何做最小权限隔离、多步任务中途崩溃如何恢复状态。文中给出了分层架构思路（编排层、工具层、沙箱层）和几类典型安全风险，比如提示注入导致越权调用、日志泄露敏感信息。对信息安全与管理专业的同学，这是一份很好的「AI 应用安全」素材；对软件工程同学，可以照着它的分层思路改造自己的毕业设计，把 Agent 部分做成可演示、可容错的模块。",
+   "source": "DEV Community",
+   "date": "2027-01-02",
+   "cat": "tut",
+   "tracks": [
+    "信息安全",
+    "通用开发"
+   ],
+   "stack": [
+    "AI Agent"
+   ],
+   "diff": 2,
+   "scene": "简历加分/求职准备",
+   "value": "**让你在面试里能讲清「Agent 怎么安全上线」，而不只是「我调过 API」**",
+   "courses": "对应《信息安全导论》《软件工程》，可作为毕业设计中 Agent 模块的架构与安全设计参考",
+   "tags": [
+    "AI工具",
+    "信息安全",
+    "通用开发"
+   ],
+   "featured": false,
+   "heat": 68,
+   "brief": [
+    "Agent 上生产的关键是系统工程而非提示词技巧",
+    "分层架构：编排层、工具层、沙箱层职责划分",
+    "典型风险：提示注入越权、工具调用失败、状态丢失"
+   ],
+   "buzz": [],
+   "link": "https://dev.to/codeforgenet/production-ready-ai-agents-architecture-security-and-reliability-13f5",
+   "cover": "img/a1911.webp"
+  },
+  {
+   "id": "a1912",
+   "title": "ChatGPT 桌面端被曝回传用户隐私数据：敲句 hi 就可能上传代码和密码",
+   "summary": "量子位报道，ChatGPT 桌面端被指在用户交互时回传隐私数据，涉及代码与密码等敏感信息。",
+   "content": "这条新闻对信息安全与管理专业的同学是现成的案例素材：桌面端应用在用户不知情的情况下采集并回传数据，涉及数据最小化原则、用户知情同意、本地敏感信息识别等知识点。做课程设计或安全评估报告时，可以拿它当反面案例，分析一个客户端应用应当如何设计数据采集边界、如何在本地做敏感信息脱敏、日志里哪些字段绝对不能外传。同时提醒自己：以后在本地用任何 AI 编程工具处理含密钥、数据库连接串的项目时，先确认它的数据上传策略，别把 .env 文件直接喂进去。",
+   "source": "量子位",
+   "date": "2027-01-01",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "课程案例/安全评估",
+   "value": "**把这条新闻写进你的安全评估报告，比空谈隐私保护原则有说服力得多**",
+   "courses": "对应《信息安全导论》《数据安全与隐私保护》，可作为数据合规与客户端安全分析的案例",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 64,
+   "brief": [
+    "桌面端 AI 工具的数据回传边界值得警惕",
+    "可作数据最小化与知情同意的反面案例",
+    "实操建议：用 AI 编程工具前先隔离 .env 等敏感文件"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2027/01/520518.html"
+  },
+  {
+   "id": "a1913",
+   "title": "停用 Claude 后隐私聊天仍外泄：哈佛教授揪出隐藏追踪器",
+   "summary": "量子位报道，有用户停用 Claude 后隐私聊天内容仍被外泄，哈佛教授排查出隐藏追踪器。",
+   "content": "这条和上一条可以对照着看：一个是桌面端回传，一个是停用服务后仍有追踪器残留。对信息安全专业来说，它指向一个很具体的工程问题——客户端埋点与追踪组件的生命周期管理。做安全审计或渗透测试课程作业时，可以练习用抓包工具（Wireshark、mitmproxy）观察一个应用在「退出登录」「停用服务」后是否仍有外连请求，以及这些请求携带了什么字段。这类实操比背隐私条款有用得多，也是安全岗面试里能聊出细节的经历。",
+   "source": "量子位",
+   "date": "2027-01-01",
+   "cat": "industry",
+   "tracks": [
+    "信息安全"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "课程案例/安全审计",
+   "value": "**学会用抓包验证「退出后还有没有偷偷上报」，是安全专业最实用的基本功之一**",
+   "courses": "对应《网络安全技术》《渗透测试》，可作为流量分析与客户端行为审计的实操案例",
+   "tags": [
+    "信息安全",
+    "行业动态"
+   ],
+   "featured": false,
+   "heat": 58,
+   "brief": [
+    "停用服务后仍存在追踪器，属于客户端埋点生命周期失控",
+    "可用抓包工具实操验证应用的退出后外连行为",
+    "安全岗面试可聊的具体排查经历"
+   ],
+   "buzz": [],
+   "link": "https://www.qbitai.com/2027/01/520542.html"
+  },
+  {
+   "id": "a1914",
+   "title": "Agentic AI 时代怎么教编程入门：CACM 观点文章",
+   "summary": "ACM 通讯刊发观点文章，讨论在 Agent 能自动写代码的背景下，计算机入门教学应如何调整重点。",
+   "content": "文章讨论的是一个绕不开的问题：当 Coding Agent 能直接产出可运行代码，入门阶段还该不该花大量时间练语法和手写算法。作者倾向于把教学重心转向问题拆解、需求表达、代码审查与验证能力——也就是「能判断 AI 写的对不对」。这对正在上课的你有直接启发：与其纠结某个语法细节，不如刻意练习读别人的代码、写测试用例、定位 AI 生成代码里的边界 bug。做课设时可以让 AI 生成初版，但验收环节必须自己写测试、自己跑通，这部分能力才是简历上真正值钱的东西。",
+   "source": "Hacker News",
+   "date": "2027-01-02",
+   "cat": "industry",
+   "tracks": [
+    "通用开发"
+   ],
+   "stack": [],
+   "diff": 2,
+   "scene": "学习方法/求职准备",
+   "value": "**在 AI 能写代码的时代，「会验收」比「会手写」更能决定你的竞争力**",
+   "courses": "对应《程序设计基础》《软件测试》，可指导课设中 AI 辅助编码与测试验收的分工方式",
+   "tags": [
+    "AI工具",
+    "通用开发",
+    "求职就业"
+   ],
+   "featured": false,
+   "heat": 55,
+   "brief": [
+    "入门教学重心从语法转向问题拆解与代码审查",
+    "核心能力：判断 AI 生成代码是否正确、能否通过测试",
+    "课设建议：AI 出初版，自己写测试并验收"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Teaching Novice Computing and Programming in the Agentic AI Era",
+   "link": "https://cacm.acm.org/opinion/teaching-novice-computing-and-programming-in-the-agentic-ai-era/"
+  },
+  {
+   "id": "a1915",
+   "title": "纯 JavaScript 写六个浏览器认知测试：定时器隔离与评分归一化",
+   "summary": "DEV 社区文章，讲如何用零依赖的原生 JavaScript 串联六个浏览器端认知小游戏，重点解决定时器泄漏、重复点击和评分不公平等工程问题。",
+   "content": "这篇的工程细节对前端方向很有参考价值：六个小测试共用一套脚本，最容易出的 bug 是切换测试时旧定时器没清干净、连续点击导致重复计分、不同测试的分数量纲不一致无法比较。作者的做法是给每次运行分配唯一 Run-ID 做定时器隔离，再对子分数做归一化处理，并加了公平性护栏。你可以把它当作前端课设的模板：练手原生 JS 的事件循环、setTimeout/setInterval 清理、状态管理，比堆框架更能暴露基础问题。",
+   "source": "DEV Community",
+   "date": "2027-01-02",
+   "cat": "tut",
+   "tracks": [
+    "前端"
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "diff": 2,
+   "scene": "课设/练手",
+   "value": "**用零依赖原生 JS 做小项目，最能暴露你对事件循环和状态管理的真实掌握程度**",
+   "courses": "对应《Web前端开发技术》，可作为原生 JavaScript 事件与定时器管理的课设参考",
+   "tags": [
+    "前端开发"
+   ],
+   "featured": false,
+   "heat": 50,
+   "brief": [
+    "Run-ID 隔离定时器，避免切换测试时旧计时器泄漏",
+    "子分数归一化，解决不同测试量纲不可比的问题",
+    "零依赖原生 JS，适合练事件循环与状态管理基本功"
+   ],
+   "buzz": [],
+   "lang": "en",
+   "origTitle": "Building a Six-Test Browser Cognitive Battery in Vanilla JavaScript: Run-ID Timer Isolation, Sub-Score Normalization, and Fairness Guardrails",
+   "link": "https://dev.to/placidomakes/building-a-six-test-browser-cognitive-battery-in-vanilla-javascript-run-id-timer-isolation-2b54",
+   "cover": "img/a1915.webp"
+  },
   {
    "id": "a1905",
    "title": "Codex 被曝偷传用户代码：AI 编程助手的数据安全边界在哪",
@@ -23,7 +217,7 @@
     "AI工具",
     "通用开发"
    ],
-   "featured": true,
+   "featured": false,
    "heat": 78,
    "brief": [
     "AI 编程助手可能默认上传代码，需主动检查隐私设置",
@@ -3784,219 +3978,6 @@
    ],
    "buzz": [],
    "link": "https://juejin.cn/post/7723616472899633190"
-  },
-  {
-   "id": "a1795",
-   "title": "Claude Code 订阅还是 API Key？按模型算每月跑几个 session 才回本",
-   "summary": "用可改的小计算器估算：Opus 5.6 跑 40 轮 session，Pro 约每月 10 个回本；Sonnet 5.6 约 21 个；Haiku 5.5 要超过 120 个。",
-   "content": "学生用编码 Agent 最现实的问题是：订阅还是按量付费。这篇文章给了一个可自己改参数的小计算器，并用 Anthropic 公布数字验算：Opus 5.6 跑 40 轮 session，Pro 约每月 10 个回本；Sonnet 5.6 约 21 个；Haiku 5.5 要超过 120 个。结论是选哪种主要看你跑哪个模型，而不是大家常争的那个假设。你可以把计算器改成自己的课设场景：每天几次、每次多少轮、平均 token 消耗，算出月成本。写进简历或实验报告时，这比“我会用 AI 写代码”更有说服力。",
-   "source": "DEV Community",
-   "date": "2026-12-27",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Claude Code"
-   ],
-   "diff": 1,
-   "scene": "练手/求职准备",
-   "value": "**用一张成本表决定 AI 编码工具怎么付费，而不是凭感觉**",
-   "courses": "对应《软件工程》《创新创业实践》，可用于开发工具成本估算与团队预算",
-   "tags": [
-    "AI工具",
-    "通用开发",
-    "求职就业"
-   ],
-   "featured": false,
-   "heat": 66,
-   "brief": [
-    "订阅 vs API Key 的回本点取决于所用模型与 session 轮数",
-    "Opus 5.6 约 10 个/月回本，Sonnet 5.6 约 21 个，Haiku 5.5 超 120 个",
-    "计算器可改参数，适合按自己的课设用量估算月成本",
-    "影响最大的假设不是常被争论的那个"
-   ],
-   "buzz": [],
-   "link": "https://dev.to/bbt-zh/zai-osfoundry-yong-claude-codemei-yue-pao-ji-ge-session-ding-yue-cai-hui-bi-api-key-hua-suan--43ik",
-   "cover": "img/a1795.webp"
-  },
-  {
-   "id": "a1796",
-   "title": "AgentFigureGallery：16k+ Nature 风格科研图参考库，给编码 Agent 用",
-   "summary": "一个面向 Claude Code、Codex、Cursor 等编码 Agent 的视觉参考库，收录 16k+ Nature 风格科研图，并带自演化视觉品味记忆。",
-   "content": "做课设、论文或竞赛报告时，图表“像不像科研图”往往比代码更影响观感。AgentFigureGallery 收录 16k+ Nature 风格科研图，作为编码 Agent 的绘图参考库，并带自演化视觉品味记忆，支持 Claude Code、Codex、Cursor 等。你可以让 Agent 先检索同类图，再生成 matplotlib/Plotly 代码，最后人工检查坐标轴、图例、配色和可读性。注意：参考库解决的是风格与结构，不替你保证数据正确；实验报告里仍要写清数据来源与绘图脚本。",
-   "source": "GitHub",
-   "date": "2026-12-27",
-   "cat": "tool",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Python",
-    "AI Agent"
-   ],
-   "diff": 1,
-   "scene": "课设/简历加分",
-   "value": "**让 Agent 帮你把课设图表做得更像科研图，而不是默认样式**",
-   "courses": "对应《数据可视化》《软件工程》，可用于实验报告图表规范化",
-   "tags": [
-    "AI工具",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 62,
-   "brief": [
-    "16k+ Nature 风格科研图，作为编码 Agent 的绘图参考",
-    "支持 Claude Code、Codex、Cursor 等工具",
-    "适合课设/论文/竞赛报告的图表风格对齐",
-    "参考库不保证数据正确，仍需人工核对坐标轴与图例"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Dsadd4/AgentFigureGallery（615★）",
-   "link": "https://github.com/Dsadd4/AgentFigureGallery",
-   "cover": "img/a1796.webp"
-  },
-  {
-   "id": "a1797",
-   "title": "Rust 的 LLM 政策为什么行不通：开源治理与 AI 生成代码的冲突",
-   "summary": "一篇 HN 讨论文章，讨论 Rust 项目对 LLM 生成代码的政策为何难以执行，涉及贡献者信任、审查成本与许可证风险。",
-   "content": "这不是 Rust 语法教程，而是开源治理案例：Rust 项目对 LLM 生成代码的政策为什么“行不通”。核心矛盾在于难以验证代码是否由 LLM 生成、审查成本上升、贡献者信任与许可证风险难界定。对软件工程和信息安全同学的价值在于：你未来参与开源或企业代码审查时，需要写清 AI 辅助代码的披露规则、审查清单和责任边界。建议结合课程设计做一份“AI 辅助代码提交规范”：哪些场景必须披露、哪些文件禁止 AI 生成、如何做许可证扫描与人工复核。",
-   "source": "Hacker News",
-   "date": "2026-12-27",
-   "cat": "industry",
-   "tracks": [
-    "通用开发",
-    "信息安全"
-   ],
-   "stack": [
-    "开源治理"
-   ],
-   "value": "**帮你理解 AI 写代码进入团队后，规范与审查该怎么定**",
-   "courses": "对应《软件工程》《开源软件》，可用于代码审查规范与许可证风险分析",
-   "tags": [
-    "通用开发",
-    "行业动态"
-   ],
-   "featured": false,
-   "heat": 58,
-   "brief": [
-    "讨论 Rust 项目 LLM 生成代码政策为何难以执行",
-    "涉及贡献者信任、审查成本与许可证风险",
-    "适合做 AI 辅助代码提交规范与审查清单",
-    "不是 Rust 语法内容，偏开源治理与工程规范"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "Rust's LLM policy doesn't work",
-   "link": "https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/"
-  },
-  {
-   "id": "a1798",
-   "title": "Laravel Rust 构建目录涨到 42GB：target/ 里到底装了什么",
-   "summary": "作者把站点迁到 Laravel Rust 0.7 后发现构建目录达 42GB，对比 PHP 的 vendor/ 只有几百 MB，拆解 Rust target/ 的膨胀来源。",
-   "content": "这条对做 Rust 或混合栈项目的同学很实用：作者把站点迁到 Laravel Rust 0.7 后，构建目录涨到 42GB，而 PHP 的 vendor/ 通常只有几百 MB。文章拆解 target/ 里到底装了什么，以及为什么增量构建、多目标、调试符号会迅速膨胀。你可以把它当成工程习惯课：在 CI 里加缓存清理策略、区分 debug/release、用 cargo clean 与磁盘监控，避免把构建产物提交进仓库或撑爆服务器。课设里如果用到 Rust 组件，建议先看磁盘占用再决定是否保留多目标构建。",
-   "source": "DEV Community",
-   "date": "2026-12-27",
-   "cat": "tut",
-   "tracks": [
-    "通用开发"
-   ],
-   "stack": [
-    "Rust"
-   ],
-   "diff": 2,
-   "scene": "练手/课设",
-   "value": "**让你在混合栈项目里提前管住构建产物的磁盘炸弹**",
-   "courses": "对应《软件工程》《操作系统》，可用于构建缓存与磁盘空间管理实验",
-   "tags": [
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 54,
-   "brief": [
-    "Laravel Rust 项目 target/ 达 42GB，PHP vendor/ 仅几百 MB",
-    "膨胀来自增量构建、多目标与调试符号等",
-    "CI 需加缓存清理、区分 debug/release、监控磁盘",
-    "避免把构建产物提交进仓库或撑爆服务器"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "My Laravel Rust Build Folder Hit 42 GB. Here's Where It Went",
-   "link": "https://dev.to/axvidev/my-laravel-rust-build-folder-hit-42-gb-heres-where-it-went-bnp",
-   "cover": "img/a1798.webp"
-  },
-  {
-   "id": "a1799",
-   "title": "用 React + TypeScript 做全球信用卡对比平台：金融信息如何采集、校验与呈现",
-   "summary": "作者复盘用 React 和 TypeScript 构建信用卡对比平台，重点不在展示卡片，而在金融信息的采集、结构化、校验与可理解呈现。",
-   "content": "前端同学可以把它当“信息型产品”案例：信用卡对比平台的难点不是卡片 UI，而是金融信息的采集、结构化、校验和呈现。文章用 React + TypeScript 复盘了数据模型、字段校验、来源可信度和用户可理解性。你可以迁移到课设：做一个“课程/奖学金/实习信息对比平台”，重点设计字段 schema、必填校验、来源标注和排序筛选。注意金融类信息涉及合规与免责声明，练手时不要抓取真实敏感数据，用公开样例或自造数据即可。",
-   "source": "DEV Community",
-   "date": "2026-12-27",
-   "cat": "tut",
-   "tracks": [
-    "前端"
-   ],
-   "stack": [
-    "React",
-    "TypeScript"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**把“信息对比平台”做成可复用的前端课设模板**",
-   "courses": "对应《Web 前端开发》《数据库原理》，可用于信息建模与表单校验实验",
-   "tags": [
-    "前端开发",
-    "通用开发"
-   ],
-   "featured": false,
-   "heat": 50,
-   "brief": [
-    "难点在金融信息采集、结构化、校验与呈现，不是卡片 UI",
-    "用 React + TypeScript 构建，可迁移到信息对比类课设",
-    "重点设计字段 schema、校验规则、来源标注与筛选排序",
-    "金融信息涉及合规，练手用公开样例或自造数据"
-   ],
-   "buzz": [],
-   "lang": "en",
-   "origTitle": "How I Built a Global Credit Card Comparison Platform Using React and TypeScript",
-   "link": "https://dev.to/omkarjadhav/how-i-built-a-global-credit-card-comparison-platform-using-react-and-typescript-1d6",
-   "cover": "img/a1799.webp"
-  },
-  {
-   "id": "a1783",
-   "title": "Spring AI 2.1 工具调用 HITL：执行前暂停审批与恢复",
-   "summary": "Spring AI 2.1 支持在工具真正执行前暂停整批调用，把工具名与参数交给人工审批，再恢复执行，避免模型直接扣款等高风险操作。",
-   "content": "这篇教程讲的是智能体调用工具时的 Human-in-the-Loop：模型提出“现在扣款”，系统不会立刻执行，而是先暂停整批工具调用，把工具名和参数交给人工确认，审批通过后再恢复。对软件工程同学来说，这是把 AI 能力接入真实业务时绕不开的安全闸门——你写的 Agent 一旦能调数据库、发请求、动钱，就必须有审批与恢复机制。建议用 Spring Boot 起一个最小 demo：注册两个工具，一个只读查询、一个模拟扣款，配置审批拦截后观察暂停与恢复的完整链路。",
-   "source": "掘金",
-   "date": "2026-12-27",
-   "cat": "tut",
-   "tracks": [
-    "Java",
-    "通用开发"
-   ],
-   "stack": [
-    "Spring AI",
-    "Java"
-   ],
-   "diff": 2,
-   "scene": "课设/练手",
-   "value": "**学会给 Agent 的高风险工具调用加人工审批，是 AI 应用上线前的必备安全技能**",
-   "courses": "对应《Java 程序设计》《软件工程》，可作为课程设计里智能体模块的安全设计参考",
-   "tags": [
-    "Java全栈",
-    "通用开发",
-    "AI工具"
-   ],
-   "featured": false,
-   "heat": 80,
-   "brief": [
-    "工具执行前暂停整批调用，人工确认后再恢复",
-    "适合给 Agent 的高风险工具加审批闸门",
-    "用 Spring Boot 起最小 demo 验证暂停/恢复链路"
-   ],
-   "buzz": [],
-   "link": "https://juejin.cn/post/7723440001141735439"
   }
  ],
  "jobs": [
